@@ -310,7 +310,8 @@ P['flujo'] = [
 P['estructura'] = [
     {'t': 'h1', 'x': 'Estructura y armaduras'},
     {'t': 'p', 'x': 'Planilla de armaduras por elemento (' + re.search(r'\(([^)]*)\)', os.path.basename(F_ARM)).group(1) + ') y la memoria de cálculo. ADN 420, H-25. Pesos teóricos sin desperdicio ni ataduras: sumar entre 5 y 8 %.', 'c': 'mut'},
-    {'t': 'kpis', 'items': [{'n': 'Acero adoptado (bases en A, platea en B)', 'v': txt(adopt).replace(',0', '') + ' kg'}, {'n': 'Alternativa con bases en A y B', 'v': txt(alt) + ' kg'}]},
+    {'t': 'kpis', 'items': ([{'n': 'Acero adoptado (bases en A, platea en B)', 'v': txt(adopt).replace(',0', '') + ' kg'}, {'n': 'Alternativa con bases en A y B', 'v': txt(alt) + ' kg'}] if adopt is not None else
+                            [{'n': x[0] + ', sin desperdicio', 'v': txt(x[6]) + ' kg'} for x in arm_res if str(x[0]).lower().startswith('total')][:1])},
     {'t': 'tabla', 'cols': [{'n': 'Hoja'}, {'n': 'Ø6', 'k': 'n'}, {'n': 'Ø8', 'k': 'n'}, {'n': 'Ø10', 'k': 'n'}, {'n': 'Ø12', 'k': 'n'}, {'n': 'Ø16', 'k': 'n'}, {'n': 'Total kg', 'k': 'n'}], 'filas': arm_res, 'stack': True},
     {'t': 'h2', 'x': 'Cambios contra la planilla V04'},
     {'t': 'lista', 'items': cambios},
