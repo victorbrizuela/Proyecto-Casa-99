@@ -51,6 +51,7 @@ details{margin-top:10px}.ettxt{font-size:13px;line-height:1.35;min-height:3.9em;
  input[type=range]{height:36px}.corte label{min-height:44px;font-size:15px}input[type=checkbox]{width:22px;height:22px}#sel button{min-height:44px}#tabs a{min-height:44px}}
 #paseo .pbar{position:fixed;top:calc(var(--tb) + 8px);left:8px;right:8px;max-width:640px;z-index:9;background:var(--pan);border:2px solid #1e88e5;border-radius:14px;padding:8px 10px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;backdrop-filter:blur(6px)}
 #paseo .pbar span{font-size:13px;color:var(--mut);flex:1 1 200px}
+#paseo.chica .pbar{padding:4px 8px;max-width:420px;opacity:.82}#paseo.chica .pbar span,#paseo.chica .pbar strong{display:none}#paseo .pbar:hover span{display:inline}
 #joy{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(30,136,229,.16);border:2px solid rgba(30,136,229,.55);z-index:9;touch-action:none;display:none;align-items:center;justify-content:center}
 #joyp{width:58px;height:58px;border-radius:50%;background:rgba(30,136,229,.75);pointer-events:none}
 @media (pointer:coarse){#joy{display:flex}}
@@ -551,7 +552,7 @@ function golpe(o,d,L){const G=PASEO.G;if(!G)return Infinity;const {T9,cel,M}=G;G
  for(const t of G.big)prueba(t);return best;}
 const _po=new THREE.Vector3(),_pd=new THREE.Vector3(),_pm=new THREE.Vector3();
 function libre(x,z,dx,dz){const L=Math.hypot(dx,dz);if(L<1e-6)return true;_pd.set(dx/L,0,dz/L);
- for(const h of [0.55,1.0,1.55]){_po.set(x,PASEO.piso+h,z);if(golpe(_po,_pd,L+0.28)<Infinity)return false;}return true;}
+ for(const h of [0.55,1.0,1.55]){_po.set(x,PASEO.piso+h,z);if(golpe(_po,_pd,L+0.3)<Infinity)return false;}return true;}
 function sueloEn(x,z){_po.set(x,PASEO.piso+0.55,z);_pd.set(0,-1,0);const t=golpe(_po,_pd,6);return t<Infinity?_po.y-t:null;}
 function camPaseo(){const cp=Math.cos(PASEO.pitch);C.position.set(PASEO.pos.x,PASEO.piso+1.6,PASEO.pos.z);
  _pm.set(Math.sin(PASEO.yaw)*cp,Math.sin(PASEO.pitch),-Math.cos(PASEO.yaw)*cp).add(C.position);T.copy(_pm);C.up.set(0,1,0);C.lookAt(T);C.updateMatrixWorld();}
@@ -568,14 +569,20 @@ function pasear(k){const dt=Math.min(0.05,(k-(PASEO.t||k))/1000);PASEO.t=k;const
 function entrarPaseo(){if(PASEO.on||!cargado)return;anim=null;carga.textContent='Preparando el recorrido…';
  setTimeout(()=>{PASEO.G=armarGrid();PASEO.guard={p:C.position.clone(),t:T.clone(),fov:C.fov};
   PASEO.pos.set(-10.9,0,-3.35);PASEO.yaw=Math.PI/2;PASEO.pitch=-0.05;PASEO.piso=0;const f=sueloEn(PASEO.pos.x,PASEO.pos.z);if(f!==null)PASEO.piso=f;
-  PASEO.on=true;PASEO.t=0;document.body.classList.add('paseo');pdiv.hidden=false;C.fov=65;C.updateProjectionMatrix();camPaseo();carga.textContent='';},30);}
+  PASEO.on=true;PASEO.t=0;PASEO.zoom=1;document.body.classList.add('paseo');pdiv.hidden=false;fovPaseo();camPaseo();carga.textContent='';avisoPaseo();},30);}
+// ojo humano: unos 90° a lo ancho de la pantalla (lente de unos 18 mm), sin pasar de 80° a lo alto en pantallas angostas; la ruedita acerca desde ahí
+function fovPaseo(){const a=Math.max(0.3,C.aspect||1),h=90*Math.PI/180;let v=2*Math.atan(Math.tan(h/2)/a)*180/Math.PI;v=Math.min(80,Math.max(40,v));
+ C.fov=2*Math.atan(Math.tan(v*Math.PI/360)/(PASEO.zoom||1))*360/Math.PI;C.updateProjectionMatrix();}
+addEventListener('resize',()=>{if(PASEO.on)fovPaseo();});
+// la barra de arriba se achica sola a los pocos segundos para no tapar la vista
+let avisoT=null;function avisoPaseo(){pdiv.classList.remove('chica');clearTimeout(avisoT);avisoT=setTimeout(()=>pdiv.classList.add('chica'),7000);}
 function salirPaseo(){if(!PASEO.on)return;PASEO.on=false;if(document.pointerLockElement===cv)try{document.exitPointerLock();}catch(_){}document.body.classList.remove('bloq');PASEO.teclas.clear();PASEO.joy.x=PASEO.joy.y=0;document.body.classList.remove('paseo');pdiv.hidden=true;
  const g=PASEO.guard;C.fov=g.fov;C.updateProjectionMatrix();C.position.copy(g.p);T.copy(g.t);mirar();PASEO.G=null;}
 document.getElementById('b-paseo').onclick=entrarPaseo;document.getElementById('caminar').onclick=entrarPaseo;document.getElementById('p-salir').onclick=salirPaseo;
 const ptxt=document.getElementById('ptxt');
 function textoPaseo(){ptxt.textContent=tactil?'Caminá con el círculo de abajo y mirá arrastrando el dedo.':document.pointerLockElement===cv?'Mové el mouse para mirar, W A S D o flechas para caminar, Shift corre. Los escalones se suben solos. Esc suelta el mouse.':'Hacé clic en la vista para mirar con el mouse, como en un juego. W A S D o flechas para caminar, Shift corre.';}
 textoPaseo();
-document.addEventListener('pointerlockchange',()=>{const b=document.pointerLockElement===cv;document.body.classList.toggle('bloq',b);textoPaseo();});
+document.addEventListener('pointerlockchange',()=>{const b=document.pointerLockElement===cv;document.body.classList.toggle('bloq',b);textoPaseo();if(PASEO.on)avisoPaseo();});
 document.addEventListener('mousemove',e=>{if(!PASEO.on||document.pointerLockElement!==cv)return;let mx=e.movementX||0,my=e.movementY||0;
  if(Math.abs(mx)>150||Math.abs(my)>150)return;   // algunos navegadores mandan saltos sueltos al capturar el mouse
  const k=.0019*PASEO.sens;PASEO.yaw+=mx*k;PASEO.pitch=Math.max(-1.3,Math.min(1.3,PASEO.pitch-my*k));});
