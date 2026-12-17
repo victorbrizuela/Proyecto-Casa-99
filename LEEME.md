@@ -30,6 +30,8 @@ Once pestañas:
 - **Encuadrar lo seleccionado**: tecla **F**, o tocá dos veces el elemento.
 - **Soltar la selección**: Esc.
 - El panel de opciones prende y apaga capas, cambia la etapa de obra y hace cortes.
+- **Corte:** elegís horizontal, frente-fondo, de costado o caja de corte, y arrastrás las flechas azules (o la barra). "Ver el otro lado" invierte qué mitad se ve.
+- **Recorrer a pie:** camina a 1,60 m de altura, choca con muros y barandas y sube escaleras. En la compu: flechas o W A S D, arrastrar para mirar, Shift corre, Esc sale. En el celular: el círculo de abajo para caminar y el dedo para mirar.
 
 ## Cómo abrirla en tu computadora
 
