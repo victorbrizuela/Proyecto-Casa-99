@@ -24,7 +24,7 @@ Después entrá a `http://localhost:8000`.
 | El aspecto, los colores, el visor 3D o los controles | `fuente/plantilla.html`, y después regenerar `index.html` (ver abajo). Para algo chico se puede tocar `index.html` directo, pero se pierde al regenerar. |
 | Cómo se dibujan las pestañas (el código que lee `datos.json`) | `fuente/doc.js`, y después regenerar `index.html`. |
 | El modelo 3D (muros, losas, instalaciones, detalle) | `edificio.json`, `instalaciones.json` y `detalle.json`. Salen del modelo del proyecto; no se editan a mano. |
-| Cambios al modelo después del 15-12 (portón, medidores, revoques, techo B…) | `fuente/cambios/*.json`, aplicados con `fuente/parche_modelo.py` (ver paso 2). |
+| Cambios al modelo después del 15-12 (portón, medidores, revoques, techo B…) | `fuente/cambios/*.json` (edificio) y `fuente/cambios_inst/*.json` (instalaciones), aplicados con `fuente/parche_modelo.py` (ver paso 2). |
 | Cosas que van solo en la página (puertas balcón semiabiertas, toldo y mesitas del local) | `fuente/tanda2_pagina.py` escribe `fuente/cambios/2026-12-17_tanda2_pagina.json`; las figuras salen de `fuente/geo.py`. No van al IFC ni al cómputo. |
 | Los árboles del entorno | Cada árbol se elige y se oculta entero (tronco, ramas y copa). El número de árbol de cada triángulo lo agrega `fuente/arboles.py` a `edificio.json` (ver paso 2). |
 | Una lámina de planos | `planos/` (imagen grande y su miniatura `t-...`). `planos/origen.json` dice de qué PDF salió cada juego. |
@@ -66,6 +66,12 @@ Nunca subas la contraseña, el `datos_completo.json` ni los CSV con precios. Es 
 ```
 python3 fuente/parche_modelo.py fuente/base/edificio_15-12-26.json edificio.json fuente/cambios/*.json
 python3 fuente/arboles.py edificio.json
+```
+
+`instalaciones.json` se arma igual, desde `fuente/base/instalaciones_15-12-26.json` más `fuente/cambios_inst/*.json` (por ahora, la bajada pluvial de la cochera llevada a la medianera):
+
+```
+python3 fuente/parche_modelo.py fuente/base/instalaciones_15-12-26.json instalaciones.json fuente/cambios_inst/*.json
 ```
 
 Si llega un `edificio.json` nuevo armado entero desde el IFC, reemplazá el de `fuente/base/`, borrá los cambios que ya trae y corré los dos pasos igual.
