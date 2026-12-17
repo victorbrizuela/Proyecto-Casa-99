@@ -24,6 +24,7 @@ Después entrá a `http://localhost:8000`.
 | El aspecto, los colores, el visor 3D o los controles | `fuente/plantilla.html`, y después regenerar `index.html` (ver abajo). Para algo chico se puede tocar `index.html` directo, pero se pierde al regenerar. |
 | Cómo se dibujan las pestañas (el código que lee `datos.json`) | `fuente/doc.js`, y después regenerar `index.html`. |
 | El modelo 3D (muros, losas, instalaciones, detalle) | `edificio.json`, `instalaciones.json` y `detalle.json`. Salen del modelo del proyecto; no se editan a mano. |
+| Cambios al modelo después del 15-12 (portón, medidores, revoques, techo B…) | `fuente/cambios/*.json`, aplicados con `fuente/parche_modelo.py` (ver paso 2). |
 | Los árboles del entorno | Cada árbol se elige y se oculta entero (tronco, ramas y copa). El número de árbol de cada triángulo lo agrega `fuente/arboles.py` a `edificio.json` (ver paso 2). |
 | Una lámina de planos | `planos/` (imagen grande y su miniatura `t-...`). `planos/origen.json` dice de qué PDF salió cada juego. |
 | Las fichas de aberturas | `aberturas/` |
@@ -46,11 +47,14 @@ CASA99_PLANILLAS=/ruta/a/la/carpeta/del/proyecto python3 fuente/datos.py .
 
 ### 2. La página (`index.html`)
 
-Si cambiaste `edificio.json` por uno nuevo del modelo, primero numerá los árboles (si no, cada rama se elige por separado):
+`edificio.json` se arma desde el modelo del 15-12-26 (`fuente/base/edificio_15-12-26.json`) más los cambios que se le hicieron después al IFC (`fuente/cambios/*.json`, uno por tanda, los escribe el script que cambió el IFC). Después se numeran los árboles (si no, cada rama se elige por separado):
 
 ```
+python3 fuente/parche_modelo.py fuente/base/edificio_15-12-26.json edificio.json fuente/cambios/*.json
 python3 fuente/arboles.py edificio.json
 ```
+
+Si llega un `edificio.json` nuevo armado entero desde el IFC, reemplazá el de `fuente/base/`, borrá los cambios que ya trae y corré los dos pasos igual.
 
 Se puede correr más de una vez sin problema. Después armá la página:
 
