@@ -169,7 +169,7 @@ for r in filas(E['Potencia'], 4):
 # ---------------- planos ----------------
 PZ = PF + '/casa99-instalaciones/piezas/'
 def ult(pat):
-    c = glob.glob(PZ + pat)
+    c = glob.glob(PZ + pat) or glob.glob(PZ + 'SUPERADOS/' + pat)   # si otro trabajo movió la última versión a SUPERADOS mientras arma la nueva
     return max(c, key=lambda f: (int(re.search(r'V(\d+)', os.path.basename(f)).group(1)), os.path.getmtime(f)))
 def ver(f): return 'V' + re.search(r'V(\d+)', os.path.basename(f)).group(1)
 _jc, _is, _ds = ult('CASA 99 - V* JUEGO COMPLETO DE LAMINAS*.pdf'), ult('CASA 99 - V* LAMINAS SANITARIAS*.pdf'), ult('CASA 99 - DETALLES SANITARIOS V*.pdf')
