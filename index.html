@@ -532,10 +532,14 @@ async function pagina(k){doc.textContent='';doc.appendChild(el('p','mut','Cargan
  if(!hecho[k]){const s=el('div');(DATOS.pestanas[k]||[]).forEach(b=>s.appendChild(bloque(b)));
   const pie=el('p','mut chico','Datos tomados el '+DATOS.actualizado+' de: '+DATOS.fuentes.join(' · '));s.appendChild(pie);hecho[k]=s;}
  doc.textContent='';doc.appendChild(hecho[k]);}
+/* si el 3D no arrancó (navegador sin WebGL), las pestañas de datos tienen que andar igual */
+let HAY3D=true;try{activo;}catch(e){HAY3D=false;}
 function ruta(){let k=(location.hash||'#3d').slice(1);if(!TABS.some(t=>t[0]===k))k='3d';
  nav.querySelectorAll('a').forEach(a=>{const on=a.dataset.k===k;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'});});
- const en3d=k==='3d';document.body.classList.toggle('en3d',en3d);activo=en3d;
- if(en3d){requestAnimationFrame(()=>{rs();});cargar3d();}else{scrollTo(0,0);pagina(k);}}
+ const en3d=k==='3d'&&HAY3D;document.body.classList.toggle('en3d',en3d);if(HAY3D)activo=en3d;
+ if(en3d){requestAnimationFrame(()=>{rs();});cargar3d();}
+ else if(k==='3d'){doc.textContent='';doc.appendChild(el('p',null,'Este navegador no puede mostrar el modelo 3D (necesita WebGL, que está apagado o no está disponible). Las otras pestañas funcionan igual.'));}
+ else{scrollTo(0,0);pagina(k);}}
 addEventListener('hashchange',ruta);ruta();
 
 </script>
