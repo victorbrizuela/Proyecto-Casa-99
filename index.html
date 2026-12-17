@@ -664,6 +664,7 @@ const ENVP=(()=>{const cara=(a,b,vent)=>{const c=document.createElement('canvas'
   if(vent){x.fillStyle='rgba(255,255,250,.95)';x.fillRect(vent,34,34,40);x.fillStyle='rgba(255,255,255,.55)';x.fillRect(vent+40,40,16,30);}return c;};
  const t=new THREE.CubeTexture([cara('#e9e6df','#5d574f',20),cara('#e9e6df','#5d574f',70),cara('#ffffff','#f1ede4'),cara('#3e3a35','#3e3a35'),cara('#e9e6df','#5d574f',45),cara('#e9e6df','#5d574f')]);t.needsUpdate=true;return t;})();
 const matPulido=new THREE.MeshPhongMaterial({color:0xffffff,specular:0x2a2826,shininess:45,reflectivity:.18,envMap:ENVP,combine:THREE.MixOperation,side:THREE.DoubleSide});
+const matTerr=matPulido.clone();   /* terreno de patios y cocheras: mismo hormigón pulido, aparte para que la transparencia de las primeras etapas no toque el piso */
 /* planta baja: el modelo no tiene contrapiso; en el recorrido se dibuja el piso pulido bajo todo lo techado (la sombra de la losa del 1º) */
 let PISOPB=null;
 function pisoPB(){if(PISOPB)return;const C=/^(capa|maciza|vigueta|viga|vborde|cielo_rev)$/,out=[];
@@ -677,7 +678,7 @@ function pisoPB(){if(PISOPB)return;const C=/^(capa|maciza|vigueta|viga|vborde|ci
  PISOPB=new THREE.Mesh(g,matPulido);PISOPB.userData={cat:'pisopul_pb'};S.add(PISOPB);}
 function ponerTexturas(){
  Object.values(MATP).forEach(m=>{const gr=m.userData.gr,k=gr==='rev'?'revoque':(gr==='mad'?'madera':'hormigon');m.map=TXR[k]||TXP[gr==='rev'?'yeso':(gr==='mad'?'madera':'hormigon')];m.normalMap=TXR[k+'_n']||null;m.needsUpdate=true;});
- if(TXR.pulido){matPulido.map=TXR.pulido;matPulido.color.setHex(0xffffff);}else{matPulido.map=TXP.pulido;matPulido.color.setHex(0x7a7067);}matPulido.needsUpdate=true;
+ if(TXR.pulido){matPulido.map=TXR.pulido;matPulido.color.setHex(0xffffff);}else{matPulido.map=TXP.pulido;matPulido.color.setHex(0x7a7067);}matPulido.needsUpdate=true;matTerr.map=matPulido.map;matTerr.color.copy(matPulido.color);matTerr.needsUpdate=true;
  if(TXR.madera){matHoja.map=TXR.madera;matHoja.normalMap=TXR.madera_n||null;matHoja.color.setHex(0xfff4ea);}else{matHoja.map=TXP.madera;matHoja.color.setHex(0xc99a68);}matHoja.needsUpdate=true;}
 /* loza blanca con brillo y acero/cromo que refleja el cielo, para los artefactos */
 const MATX={i_art:new THREE.MeshPhongMaterial({color:0xf6f6f3,specular:0x5a5a5a,shininess:90,reflectivity:.12,envMap:ENVP,combine:THREE.MixOperation,side:THREE.DoubleSide}),
@@ -686,7 +687,7 @@ function aspectoPaseo(p){aspecto(p||ASP.real,p);}
 function aspecto(on,paseo){const act=planos();
  if(on)cargarTexturas();
  objs.forEach(o=>{const c=o.userData.cat;if(!o.isMesh||o.isInstancedMesh||!(c==='pisopul'||c==='terreno'||GRUPO_P[c]||MATX[c]))return;
-  if(on){if(!o.userData.mat0){o.userData.mat0=o.material;if(!MATX[c])uvsPaseo(o.geometry);}o.material=MATX[c]||(c==='pisopul'||c==='terreno'?matPulido:matPaseo(c));o.material.clippingPlanes=act;}
+  if(on){if(!o.userData.mat0){o.userData.mat0=o.material;if(!MATX[c])uvsPaseo(o.geometry);}o.material=MATX[c]||(c==='pisopul'?matPulido:(c==='terreno'?matTerr:matPaseo(c)));o.material.clippingPlanes=act;}
   else if(o.userData.mat0){o.material=o.userData.mat0;o.material.clippingPlanes=act;delete o.userData.mat0;}});
  if(on)ponerTexturas();
  objs.forEach(o=>{const m=o.material;if(!m||Array.isArray(m)||o.isInstancedMesh)return;const c=o.userData.cat,P=PAL[c];
@@ -708,7 +709,7 @@ const SOMBRA_OK=!CEL0()&&ALTA;function CEL0(){return matchMedia('(pointer:coarse
 let sombraLista=false;function sombras(v){if(!R.shadowMap)return;v=v&&SOMBRA_OK&&!PASEO.on;R.shadowMap.enabled=v;sol.castShadow=v;
  if(v&&!sombraLista){sombraLista=true;R.shadowMap.type=THREE.PCFSoftShadowMap;sol.shadow.mapSize.set(2048,2048);const sc=sol.shadow.camera;sc.left=-22;sc.right=22;sc.top=22;sc.bottom=-22;sc.near=1;sc.far=90;sol.shadow.bias=-0.0018;sol.shadow.normalBias=0.06;sol.shadow.radius=2;sol.position.set(-18,30,14);S.add(sol.target);sol.target.position.set(0,4,0);}
  objs.forEach(o=>{if(o.isMesh&&!o.isLineSegments){o.castShadow=v&&!/^(terreno|calle|vereda|ent_calle|ent_emp)/.test(o.userData.cat);o.receiveShadow=v;}});
- if(PISOPB){PISOPB.receiveShadow=v;}objs.forEach(o=>{if(o.material&&!Array.isArray(o.material))o.material.needsUpdate=true;});matPulido.needsUpdate=true;Object.values(MATX).forEach(m=>m.needsUpdate=true);}
+ if(PISOPB){PISOPB.receiveShadow=v;}objs.forEach(o=>{if(o.material&&!Array.isArray(o.material))o.material.needsUpdate=true;});matPulido.needsUpdate=true;matTerr.needsUpdate=true;Object.values(MATX).forEach(m=>m.needsUpdate=true);}
 
 /* puertas: cada hoja se arma suelta con su bisagra; E, clic o el botón la abren y la cierran; cerrada no se puede atravesar */
 const PUERTAS=[];let pApunta=null;
@@ -803,7 +804,7 @@ addEventListener('blur',()=>PASEO.teclas.clear());
 let activo=false,cargado=false;
 (function loop(k){requestAnimationFrame(loop);if(!activo)return;if(anim)anim(k||performance.now());
  if(pivM.visible){const d=C.position.distanceTo(piv);pivM.scale.setScalar(Math.max(0.02,d*0.009));pivM.position.copy(piv);}
- hl.forEach(m=>{m.visible=m.userData.src.visible;});if(PASEO.on)pasear(k||performance.now());if(kFlechas.length)escalarK();flotK();R.render(S,C);})();
+ hl.forEach(m=>{m.visible=m.userData.src.visible;});if(PASEO.on)pasear(k||performance.now());if(kFlechas.length)escalarK();flotK();if(PASEO.on&&R.shadowMap&&R.shadowMap.enabled)sombras(false);R.render(S,C);})();
 const CEL=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<760;
 async function cargar3d(){if(cargado)return;cargado=true;carga.textContent='Cargando el edificio…';
  try{agregar(await bajar('edificio.json','Cargando el edificio…'));
