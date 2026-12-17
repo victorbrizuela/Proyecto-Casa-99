@@ -394,7 +394,7 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>vista(b.dataset.v
 document.getElementById('inicio').onclick=()=>vista('frente');
 const pan=document.getElementById('panel'),tg=document.getElementById('tog');
 function abrir(v){pan.classList.toggle('cerrado',!v);tg.textContent=v?'Ocultar':'Mostrar';}
-tg.onclick=()=>abrir(pan.classList.contains('cerrado'));if(innerWidth<760)abrir(false);
+tg.onclick=()=>abrir(pan.classList.contains('cerrado'));if(innerWidth<760){abrir(false);pan.querySelectorAll('details').forEach(d=>d.open=false);}
 const tactil=matchMedia('(pointer:coarse)').matches;
 document.getElementById('ayuda').innerHTML=tactil?
  'Un dedo gira alrededor del punto que tocás. Dos dedos acercan hacia donde pellizcás y mueven. Tocá una pieza para elegirla y usá Ocultar o Aislar. Doble toque acerca.':
@@ -421,11 +421,16 @@ let activo=false,cargado=false;
 (function loop(k){requestAnimationFrame(loop);if(!activo)return;if(anim)anim(k||performance.now());
  if(pivM.visible){const d=C.position.distanceTo(piv);pivM.scale.setScalar(Math.max(0.02,d*0.009));pivM.position.copy(piv);}
  hl.forEach(m=>{m.visible=m.userData.src.visible;});R.render(S,C);})();
+const CEL=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<760;
 async function cargar3d(){if(cargado)return;cargado=true;carga.textContent='Cargando el edificio…';
  try{agregar(await bajar('edificio.json','Cargando el edificio…'));
   ctr.copy(caja.getCenter(new THREE.Vector3()));tam=caja.getSize(new THREE.Vector3()).length();
   rs();vista('frente');aplicar();cortes();carga.classList.add('chico');
-  for(const [f,t] of [['instalaciones.json','Cargando las instalaciones…'],['detalle.json','Cargando juntas, telgopor y hierros…']]){agregar(await bajar(f,t));aplicar();cortes();}
+  agregar(await bajar('instalaciones.json','Cargando las instalaciones…'));aplicar();cortes();
+  if(CEL){carga.textContent='';const bd=document.createElement('button');bd.textContent='Cargar juntas, telgopor y hierros (3,7 MB)';bd.style.marginTop='10px';
+   bd.onclick=async()=>{bd.disabled=true;try{agregar(await bajar('detalle.json','Cargando juntas, telgopor y hierros…'));aplicar();cortes();bd.remove();}catch(e){bd.disabled=false;}carga.textContent='';};
+   document.getElementById('cats').parentNode.after(bd);}
+  else{agregar(await bajar('detalle.json','Cargando juntas, telgopor y hierros…'));aplicar();cortes();}
   carga.textContent='';
  }catch(e){carga.textContent=location.protocol==='file:'?'El navegador no deja leer el modelo abriendo el archivo directo. Abrí la carpeta con un servidor (ver LEEME.md).':'No se pudo cargar el modelo: '+e.message;}}
 aplicar();
