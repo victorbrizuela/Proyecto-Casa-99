@@ -55,8 +55,10 @@ details{margin-top:10px}.ettxt{font-size:13px;line-height:1.35;min-height:3.9em;
 #joyp{width:58px;height:58px;border-radius:50%;background:rgba(30,136,229,.75);pointer-events:none}
 @media (pointer:coarse){#joy{display:flex}}
 body.paseo #panel,body.paseo #inicio,body.paseo #sel,body.paseo #ocultos,body.paseo #tijera,body.paseo #kflot{display:none!important}
-#tijera{position:fixed;left:calc(10px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:7;width:58px;height:58px;border-radius:16px;background:var(--pan);border:2px solid #1e88e5;color:#1e88e5;font-size:26px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;cursor:grab;backdrop-filter:blur(6px);padding:0;user-select:none}
-#tijera small{font-size:10px;font-weight:600;margin-top:2px}#tijera.on{background:#1e88e5;color:#fff}#tijera:active{cursor:grabbing}
+#tijera{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(50% - 30px);transform:translateY(-50%);z-index:7;width:58px;height:58px;border-radius:16px;background:var(--pan);border:2px solid #1e88e5;color:#1e88e5;font-size:26px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;cursor:grab;backdrop-filter:blur(6px);padding:0;user-select:none}
+#caminar{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(50% + 38px);z-index:7;width:58px;height:58px;border-radius:16px;background:var(--pan);border:2px solid #1e88e5;color:#1e88e5;font-size:24px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(6px);padding:0}
+body.paseo #caminar{display:none!important}
+#tijera small,#caminar small{font-size:10px;font-weight:600;margin-top:2px}#tijera small{font-size:10px;font-weight:600;margin-top:2px}#tijera.on{background:#1e88e5;color:#fff}#tijera:active{cursor:grabbing}
 #kfant{position:fixed;z-index:20;pointer-events:none;font-size:30px;display:none;transform:translate(-50%,-50%)}
 #kflot{position:fixed;z-index:7;display:none;gap:6px;transform:translate(12px,-50%)}#kflot button{background:#1e88e5;color:#fff;border:0;font-weight:600;min-height:36px;padding:4px 10px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 #pmira{position:fixed;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;z-index:8;pointer-events:none;display:none}#pmira:before,#pmira:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}#pmira:before{left:6px;top:0;width:2px;height:14px}#pmira:after{top:6px;left:0;height:2px;width:14px}
@@ -115,7 +117,7 @@ ul.lista{padding-left:20px;max-width:860px}ul.lista li{margin:4px 0}
 <div id="sel" role="status"><div class="fila"><div><div id="seln"></div><div id="seld"></div></div></div>
  <div class="chips"><button id="b-ocultar">Ocultar (H)</button><button id="b-aislar">Aislar (I)</button><button id="b-encuadrar">Encuadrar (F)</button><button id="b-soltar" aria-label="Soltar la selección">Soltar ✕</button></div></div>
 <button id="ocultos">Mostrar todo (M)</button>
-<button id="tijera" title="Arrastrá hasta una pared o un piso para cortar ahí" aria-label="Corte: arrastrá hasta una pared o un piso">✂<small>Corte</small></button><div id="kfant">✂</div>
+<button id="tijera" title="Arrastrá hasta una pared o un piso para cortar ahí" aria-label="Corte: arrastrá hasta una pared o un piso">✂<small>Corte</small></button><button id="caminar" title="Recorrer a pie" aria-label="Recorrer a pie">🚶<small>A pie</small></button><div id="kfant">✂</div>
 <div id="kflot"><button id="kf-vuelta">⇄ Ver el otro lado</button><button id="kf-sacar" aria-label="Sacar el corte">✕</button></div>
 <div id="paseo" hidden><div class="pbar"><strong>Recorrido a pie</strong><span id="ptxt"></span><label id="psens">Giro <input type="range" id="psen" min="0.4" max="2.5" step="0.1" value="1" aria-label="Velocidad de giro"></label><button id="p-salir">Salir del recorrido</button></div><div id="pmira"></div><div id="joy" aria-label="Caminar"><div id="joyp"></div></div></div>
 <div id="panel">
@@ -569,7 +571,7 @@ function entrarPaseo(){if(PASEO.on||!cargado)return;anim=null;carga.textContent=
   PASEO.on=true;PASEO.t=0;document.body.classList.add('paseo');pdiv.hidden=false;C.fov=65;C.updateProjectionMatrix();camPaseo();carga.textContent='';},30);}
 function salirPaseo(){if(!PASEO.on)return;PASEO.on=false;if(document.pointerLockElement===cv)try{document.exitPointerLock();}catch(_){}document.body.classList.remove('bloq');PASEO.teclas.clear();PASEO.joy.x=PASEO.joy.y=0;document.body.classList.remove('paseo');pdiv.hidden=true;
  const g=PASEO.guard;C.fov=g.fov;C.updateProjectionMatrix();C.position.copy(g.p);T.copy(g.t);mirar();PASEO.G=null;}
-document.getElementById('b-paseo').onclick=entrarPaseo;document.getElementById('p-salir').onclick=salirPaseo;
+document.getElementById('b-paseo').onclick=entrarPaseo;document.getElementById('caminar').onclick=entrarPaseo;document.getElementById('p-salir').onclick=salirPaseo;
 const ptxt=document.getElementById('ptxt');
 function textoPaseo(){ptxt.textContent=tactil?'Caminá con el círculo de abajo y mirá arrastrando el dedo.':document.pointerLockElement===cv?'Mové el mouse para mirar, W A S D o flechas para caminar, Shift corre. Los escalones se suben solos. Esc suelta el mouse.':'Hacé clic en la vista para mirar con el mouse, como en un juego. W A S D o flechas para caminar, Shift corre.';}
 textoPaseo();
