@@ -618,7 +618,8 @@ const matPulido=new THREE.MeshPhongMaterial({color:0xffffff,specular:0x2a2826,sh
 const matTerr=matPulido.clone();   /* terreno de patios y cocheras: mismo hormigón pulido, aparte para que la transparencia de las primeras etapas no toque el piso */
 /* planta baja: el modelo no tiene contrapiso; en el recorrido se dibuja el piso pulido bajo todo lo techado (la sombra de la losa del 1º) */
 let PISOPB=null;
-function pisoPB(){if(PISOPB)return;const C=/^(capa|maciza|vigueta|viga|vborde|cielo_rev)$/,out=[];
+function pisoPB(){return;   /* ya no hace falta: el terreno es el piso pulido de PB. Esta copia de los fondos de viguetas se pisaba consigo misma y hacía rayas bajo la losa */
+ if(PISOPB)return;const C=/^(capa|maciza|vigueta|viga|vborde|cielo_rev)$/,out=[];
  objs.forEach(o=>{if(!o.isMesh||o.isInstancedMesh||!C.test(o.userData.cat)||!o.geometry)return;const a=o.geometry.attributes.position.array;
   for(let t=0;t+8<a.length;t+=9){const y0=a[t+1],y1=a[t+4],y2=a[t+7];if(y0<2.2||y0>2.85||Math.abs(y1-y0)>.01||Math.abs(y2-y0)>.01)continue;
    const ux=a[t+3]-a[t],uz=a[t+5]-a[t+2],vx=a[t+6]-a[t],vz=a[t+8]-a[t+2];if(Math.abs(ux*vz-uz*vx)<1e-6)continue;
