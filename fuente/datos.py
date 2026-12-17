@@ -7,13 +7,17 @@ import openpyxl
 
 PF = os.environ.get('CASA99_PLANILLAS', '/mnt/project-files')  # carpeta con las planillas del proyecto
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/user/art'
-F_LIBRO = sorted(glob.glob(PF + '/casa99-computo-etapas/CASA 99 - COMPUTO, PRESUPUESTO Y FLUJO*.xlsx'), key=os.path.getmtime)[-1]
+F_LIBRO = PF + '/casa99-computo-etapas/CASA 99 - COMPUTO.xlsx'  # nombre fijo desde el 17-12-26; las versiones viejas van a superados/
+if not os.path.exists(F_LIBRO): F_LIBRO = sorted(glob.glob(PF + '/casa99-computo-etapas/CASA 99 - COMPUTO, PRESUPUESTO Y FLUJO*.xlsx'), key=os.path.getmtime)[-1]
 F_FLUJO = sorted(glob.glob(PF + '/casa99-flujo/CASA 99 - FLUJO DE FONDOS*.xlsx'), key=os.path.getmtime)[-1]  # el de 3 etapas, solo para compras a adelantar y equipos
 F_ARM = sorted(glob.glob(PF + '/casa99-estructura/CASA 99 - PLANILLA DE ARMADURAS*.xlsx'), key=os.path.getmtime)[-1]
 F_MEM = sorted(glob.glob(PF + '/casa99-estructura/CASA 99 - MEMORIA DE CALCULO*.html'), key=os.path.getmtime)[-1]
 F_ELEC = sorted(glob.glob(PF + '/casa99-instalaciones/electrica/etapa1/CASA 99 - MATERIALES ELECTRICOS*.xlsx'), key=os.path.getmtime)[-1]
 F_DEC = PF + '/casa99-modelo/etapa5/CASA 99 - ETAPA 5 - DECISIONES Y SUPUESTOS.txt'
 
+def entre_par(f):
+    m = re.search(r'\(([^)]*)\)', os.path.basename(f))   # desde el 17-12-26 los archivos van con nombre simple, sin paréntesis
+    return m.group(1) if m else datetime.datetime.fromtimestamp(os.path.getmtime(f)).strftime('%d-%m-%y')
 def wb(f): return openpyxl.load_workbook(f, data_only=True)
 def filas(ws, desde=1):
     for r in ws.iter_rows(min_row=desde, values_only=True):
@@ -168,11 +172,14 @@ for r in filas(E['Potencia'], 4):
 
 # ---------------- planos ----------------
 PZ = PF + '/casa99-instalaciones/piezas/'
-def ult(pat):
-    c = glob.glob(PZ + pat) or glob.glob(PZ + 'SUPERADOS/' + pat)   # si otro trabajo movió la última versión a SUPERADOS mientras arma la nueva
-    return max(c, key=lambda f: (int(re.search(r'V(\d+)', os.path.basename(f)).group(1)), os.path.getmtime(f)))
-def ver(f): return 'V' + re.search(r'V(\d+)', os.path.basename(f)).group(1)
-_jc, _is, _ds = ult('CASA 99 - V* JUEGO COMPLETO DE LAMINAS*.pdf'), ult('CASA 99 - V* LAMINAS SANITARIAS*.pdf'), ult('CASA 99 - DETALLES SANITARIOS V*.pdf')
+def vnum(f):
+    m = re.search(r'V(\d+)', os.path.basename(f)); return int(m.group(1)) if m else 0
+def ult(*pats):
+    c = []
+    for pat in pats: c = c or glob.glob(PZ + pat) or glob.glob(PZ + 'SUPERADOS/' + pat)   # si otro trabajo movió la última versión a SUPERADOS mientras arma la nueva
+    return max(c, key=lambda f: (vnum(f), os.path.getmtime(f)))
+def ver(f): return ('V%d' % vnum(f)) if vnum(f) else datetime.datetime.fromtimestamp(os.path.getmtime(f)).strftime('%d-%m-%y')
+_jc, _is, _ds = ult('CASA 99 - V* JUEGO COMPLETO DE LAMINAS*.pdf'), ult('CASA 99 - V* LAMINAS SANITARIAS*.pdf'), ult('CASA 99 - DETALLES SANITARIOS V*.pdf', 'CASA 99 - DETALLES*.pdf')
 juegos = [('jc', 'Juego completo de láminas %s (con las municipales M-00 a M-05)' % ver(_jc), _jc),
           ('is', 'Láminas sanitarias %s (IS-01 a IS-08 y techos)' % ver(_is), _is),
           ('ds', 'Detalles sanitarios %s' % ver(_ds), _ds),
@@ -309,7 +316,7 @@ P['flujo'] = [
 ]
 P['estructura'] = [
     {'t': 'h1', 'x': 'Estructura y armaduras'},
-    {'t': 'p', 'x': 'Planilla de armaduras por elemento (' + re.search(r'\(([^)]*)\)', os.path.basename(F_ARM)).group(1) + ') y la memoria de cálculo. ADN 420, H-25. Pesos teóricos sin desperdicio ni ataduras: sumar entre 5 y 8 %.', 'c': 'mut'},
+    {'t': 'p', 'x': 'Planilla de armaduras por elemento (' + entre_par(F_ARM) + ') y la memoria de cálculo. ADN 420, H-25. Pesos teóricos sin desperdicio ni ataduras: sumar entre 5 y 8 %.', 'c': 'mut'},
     {'t': 'kpis', 'items': ([{'n': 'Acero adoptado (bases en A, platea en B)', 'v': txt(adopt).replace(',0', '') + ' kg'}, {'n': 'Alternativa con bases en A y B', 'v': txt(alt) + ' kg'}] if adopt is not None else
                             [{'n': x[0] + ', sin desperdicio', 'v': txt(x[6]) + ' kg'} for x in arm_res if str(x[0]).lower().startswith('total')][:1])},
     {'t': 'tabla', 'cols': [{'n': 'Hoja'}, {'n': 'Ø6', 'k': 'n'}, {'n': 'Ø8', 'k': 'n'}, {'n': 'Ø10', 'k': 'n'}, {'n': 'Ø12', 'k': 'n'}, {'n': 'Ø16', 'k': 'n'}, {'n': 'Total kg', 'k': 'n'}], 'filas': arm_res, 'stack': True},
