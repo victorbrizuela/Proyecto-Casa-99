@@ -126,7 +126,7 @@ ul.lista{padding-left:20px;max-width:860px}ul.lista li{margin:4px 0}
   <h2>Corte: arrastrá la tijera ✂ de la izquierda hasta una pared o un piso</h2>
   <div class="chips" id="kmodos"><button data-k="z">Horizontal</button><button data-k="x">Frente-fondo</button><button data-k="y">De costado</button><button data-k="caja">Caja de corte</button><button data-k="" class="on">Sin corte</button></div>
   <div id="kctl" hidden><div class="corte"><span id="kt"></span><input type="range" id="kr" min="0" max="1" step="0.01" value="0.5" aria-label="Posición del corte"></div>
-  <div class="chips"><button id="kinv">Ver el otro lado</button><button id="kver">Ocultar el plano</button></div></div>
+  <div class="chips"><button id="kinv">Ver el otro lado</button><button id="kver">Mostrar el plano</button></div></div>
   <div class="chips"><button data-v="frente">Frente</button><button data-v="fondo">Fondo</button><button data-v="arriba">Arriba</button><button data-v="abajo">Abajo</button><button data-v="barrio">Barrio</button></div>
   <div class="chips"><button id="b-paseo">Recorrer a pie</button></div>
   <h2>Obra paso a paso</h2>
@@ -389,14 +389,14 @@ addEventListener('resize',rs);
 R.localClippingEnabled=true;
 const EJE={x:0,y:2,z:1};                       // eje de la página para cada corte (x frente-fondo, y costado, z altura)
 const kr=document.getElementById('kr'),kt=document.getElementById('kt'),kctl=document.getElementById('kctl'),kinv=document.getElementById('kinv'),kver=document.getElementById('kver');
-const K={modo:'',v:{z:4.2,x:0.075,y:0.025},lado:{z:1,x:1,y:1},verPlano:true,cmin:null,cmax:null};
+const K={modo:'',v:{z:4.2,x:0.075,y:0.025},lado:{z:1,x:1,y:1},verPlano:false,cmin:null,cmax:null};
 const kGrupo=new THREE.Group();kGrupo.renderOrder=990;S.add(kGrupo);
 const kPlanoMat=new THREE.MeshBasicMaterial({color:0x1e88e5,transparent:true,opacity:.10,side:THREE.DoubleSide,depthWrite:false});
 const kLineaMat=new THREE.LineBasicMaterial({color:0x1e88e5,transparent:true,opacity:.9,depthTest:false});
 const kFlechaMat=new THREE.MeshBasicMaterial({color:0x1e88e5,depthTest:false,transparent:true,opacity:.95});
 const kFlechaAct=new THREE.MeshBasicMaterial({color:0xff6d00,depthTest:false,transparent:true,opacity:.95});
 const kProxyMat=new THREE.MeshBasicMaterial({visible:false});
-let kFlechas=[];                              // {g, eje, cual ('v' | 'min' | 'max')}
+let kFlechas=[],kArr=null,tijA=null;                              // {g, eje, cual ('v' | 'min' | 'max')}
 function vEje(v,a){return a===0?v.x:a===1?v.y:v.z;}
 function setEje(v,a,x){if(a===0)v.x=x;else if(a===1)v.y=x;else v.z=x;}
 function cajaCorte(){const b=caja.isEmpty()?new THREE.Box3(new THREE.Vector3(-10,-2,-6),new THREE.Vector3(11,15,6)):caja.clone();return b.expandByScalar(0.6);}
@@ -415,7 +415,7 @@ function rehacerK(){limpiarK();const b=cajaCorte(),c=b.getCenter(new THREE.Vecto
   const ed=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(...bx.getSize(new THREE.Vector3()).toArray())),kLineaMat);ed.position.copy(bc);ed.renderOrder=998;kGrupo.add(ed);
   [0,1,2].forEach(a=>['min','max'].forEach(cual=>{const f=flecha(a,cual);f.position.copy(bc);setEje(f.position,a,vEje(K['c'+cual],a));}));}
  else{const a=EJE[K.modo],val=K.v[K.modo];
-  if(K.verPlano){const w=a===0?[sz.z,sz.y]:a===1?[sz.x,sz.z]:[sz.x,sz.y];const pg=new THREE.PlaneGeometry(w[0],w[1]);
+  if(K.verPlano||kArr||(tijA&&tijA.mov)){const w=a===0?[sz.z,sz.y]:a===1?[sz.x,sz.z]:[sz.x,sz.y];const pg=new THREE.PlaneGeometry(w[0],w[1]);
    const m=new THREE.Mesh(pg,kPlanoMat);m.renderOrder=997;if(a===0)m.rotation.y=Math.PI/2;else if(a===1)m.rotation.x=-Math.PI/2;
    m.position.copy(c);setEje(m.position,a,val);kGrupo.add(m);
    const ln=new THREE.LineSegments(new THREE.EdgesGeometry(pg),kLineaMat);ln.rotation.copy(m.rotation);ln.position.copy(m.position);ln.renderOrder=998;kGrupo.add(ln);}
@@ -439,7 +439,7 @@ kinv.onclick=()=>{if(!K.modo||K.modo==='caja')return;K.lado[K.modo]*=-1;cortes()
 kver.onclick=()=>{K.verPlano=!K.verPlano;kver.textContent=K.verPlano?'Ocultar el plano':'Mostrar el plano';rehacerK();};
 // tijera: se arrastra desde la izquierda hasta una pared o un piso y el corte se acomoda solo
 const tij=document.getElementById('tijera'),kfant=document.getElementById('kfant'),kflot=document.getElementById('kflot');
-const _kn=new THREE.Vector3(),_kpv=new THREE.Vector3();let tijA=null;
+const _kn=new THREE.Vector3(),_kpv=new THREE.Vector3();
 function golpeCrudo(x,y){rayo(x,y);let hs;try{hs=rc.intersectObjects(VIS,false);}catch(e){return null;}const pl=(tijA&&tijA.pl)||[];return hs.find(h=>h.face&&!/^(ent_|mango_)/.test(h.object.userData.cat||'')&&pl.every(P=>P.distanceToPoint(h.point)>=-0.001))||null;}
 function corteEn(x,y){const h=golpeCrudo(x,y);if(!h)return false;_kn.copy(h.face.normal);if(_kn.dot(rc.ray.direction)>0)_kn.negate();
  const ax=[Math.abs(_kn.x),Math.abs(_kn.y),Math.abs(_kn.z)],a=ax.indexOf(Math.max(...ax)),s=vEje(_kn,a)>0?1:-1,p=vEje(h.point,a);
@@ -452,7 +452,7 @@ tij.addEventListener('pointermove',e=>{if(!tijA||e.pointerId!==tijA.id)return;if
  if(!tijA.mov)return;kfant.style.left=e.clientX+'px';kfant.style.top=e.clientY+'px';const k=performance.now();if(k-tijA.t>90){tijA.t=k;const r=tij.getBoundingClientRect();if(e.clientX>r.right+4)tijA.ok=corteEn(e.clientX,e.clientY);}});
 function tijSoltar(e){if(!tijA||e.pointerId!==tijA.id)return;const a=tijA;kfant.style.display='none';
  if(a.mov){const r=tij.getBoundingClientRect();if(e.clientX>r.right+4&&e.type==='pointerup')corteEn(e.clientX,e.clientY);}
- else if(K.modo)modoK('');else{carga.textContent='Arrastrá la tijera hasta una pared o un piso.';setTimeout(()=>{if(carga.textContent.startsWith('Arrastrá la tijera'))carga.textContent='';},2600);}tijA=null;}
+ else if(K.modo)modoK('');else{carga.textContent='Arrastrá la tijera hasta una pared o un piso.';setTimeout(()=>{if(carga.textContent.startsWith('Arrastrá la tijera'))carga.textContent='';},2600);}tijA=null;if(K.modo)rehacerK();}
 tij.addEventListener('pointerup',tijSoltar);tij.addEventListener('pointercancel',tijSoltar);
 document.getElementById('kf-vuelta').onclick=()=>{if(!K.modo||K.modo==='caja')return;K.lado[K.modo]*=-1;cortes();};
 document.getElementById('kf-sacar').onclick=()=>modoK('');
@@ -461,7 +461,7 @@ function flotK(){const f=K.modo&&K.modo!=='caja'&&!PASEO.on?kFlechas[0]:null;tij
  if(_kpv.z>1||Math.abs(_kpv.x)>1.1||Math.abs(_kpv.y)>1.1){kflot.style.display='none';return;}
  kflot.style.display='flex';kflot.style.left=Math.min(r.width-200,(_kpv.x+1)/2*r.width+r.left+24)+'px';kflot.style.top=((1-_kpv.y)/2*r.height+r.top)+'px';}
 // arrastre de las flechas
-let kArr=null;const _kp=new THREE.Vector3();
+const _kp=new THREE.Vector3();
 function tocarFlecha(x,y){if(!kFlechas.length)return null;rayo(x,y);const hs=rc.intersectObjects(kFlechas,true);if(!hs.length)return null;let o=hs[0].object;while(o&&!kFlechas.includes(o))o=o.parent;return o;}
 function paramEje(x,y,P0,d){rayo(x,y);const o=rc.ray.origin,u=rc.ray.direction,w=_kp.copy(o).sub(P0);const b=u.dot(d),den=1-b*b;if(den<1e-3)return null;return (w.dot(d)-b*w.dot(u))/den;}
 function empezarK(f,x,y){const a=f.userData.eje,d=new THREE.Vector3();setEje(d,a,1);const t0=paramEje(x,y,f.position.clone(),d);
@@ -471,7 +471,7 @@ function moverK(x,y){if(!kArr)return;const {f,a,d,P0,t0,v0}=kArr;let t=paramEje(
  if(f.userData.cual==='v'){K.v[K.modo]=nv;kr.value=nv;}
  else{if(f.userData.cual==='min')nv=Math.min(nv,vEje(K.cmax,a)-0.2);else nv=Math.max(nv,vEje(K.cmin,a)+0.2);setEje(K['c'+f.userData.cual],a,nv);}
  rehacerK();cortes();const g=kFlechas.find(q=>q.userData.eje===a&&q.userData.cual===f.userData.cual);if(g){g.traverse(m=>{if(m.material===kFlechaMat)m.material=kFlechaAct;});kArr.f=g;}}
-function soltarK(){if(kArr){kArr.f.traverse(m=>{if(m.material===kFlechaAct)m.material=kFlechaMat;});kArr=null;}}
+function soltarK(){if(kArr){kArr=null;rehacerK();}}   // el plano azul se ve solo mientras se arrastra
 
 /* recorrido a pie: ojos a 1,60 m, choca contra muros, barandas y columnas, sube escaleras */
 const PASEO={sens:1,on:false,yaw:Math.PI/2,pitch:0,pos:new THREE.Vector3(),piso:0,teclas:new Set(),joy:{x:0,y:0},guard:null,G:null,t:0};
