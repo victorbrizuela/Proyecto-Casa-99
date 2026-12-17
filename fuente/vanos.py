@@ -3,6 +3,8 @@
 
 Los muros de baños y cocinas se armaron ladrillo por ladrillo antes de abrir algunas puertas: el vano se cortó en el muro
 y en el revoque, pero los ladrillos y las juntas de mortero siguieron ahí (se veían como palitos grises sueltos en la puerta).
+Lo mismo con los trocitos de revoque de cantos que tapaban una puerta en los pisos 1 a 3 (rayitas blancas en la hoja)
+y una astilla de mesada.
 El vano de cada puerta sale de su hoja (categoría puerta_hoja de edificio.json): ancho y alto de la hoja, y 15 cm a cada lado
 en el espesor del muro.
 
@@ -69,7 +71,10 @@ def limpiar_grupos(Dx, cats, rotulo):
         q, i = leer(g)
         T = q[i]
         malo = np.zeros(len(i), bool)
-        for a, b in vanos: malo |= np.all((T > a - 1e-4) & (T < b + 1e-4), axis=(1, 2))
+        C = T.mean(1); chico = (T.max(1) - T.min(1)).max(1) < 0.25   # trocitos (juntas, cantos) que asoman un poco del vano
+        for a, b in vanos:
+            malo |= np.all((T > a - 1e-4) & (T < b + 1e-4), axis=(1, 2))
+            malo |= chico & np.all((C > a) & (C < b), axis=1)
         if not malo.any(): continue
         n += int(malo.sum())
         i2 = i[~malo]; usados = np.unique(i2)
@@ -94,7 +99,7 @@ def limpiar_ladr(Dx, rotulo):
 
 print(len(vanos), 'vanos de puerta')
 limpiar_ladr(E, 'edificio.json')
-limpiar_grupos(E, ('mortero', 'ladrillo', 'ladrillo_picar'), 'edificio.json')
+limpiar_grupos(E, ('mortero', 'ladrillo', 'ladrillo_picar', 'revoque', 'mesada'), 'edificio.json')
 limpiar_ladr(D, 'detalle.json')
 limpiar_grupos(D, ('mortero',), 'detalle.json')
 json.dump(E, open(f_edif, 'w'), separators=(',', ':'))

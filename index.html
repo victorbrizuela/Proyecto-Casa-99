@@ -616,7 +616,7 @@ const TXP=(()=>{let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
 // color (null: el de siempre) y textura de cada categoría en el recorrido
 const PAL={muro:[0xefebe4,'yeso'],muro_ex:[0xf2eee8,'yeso'],tabique:[0xf3f0ea,'yeso'],revoque:[0xf3f0ea,'yeso'],dintel:[0xf0ede7,'yeso'],col:[0xf0ede7,'yeso'],viga:[0xf0ede7,'yeso'],vborde:[0xeeebe5,'yeso'],
  encad:[0xd8d5ce,'hormigon'],techo_apoyo:[0xeeebe5,'yeso'],pintura:[null,'yeso'],cielo_rev:[0xf8f6f1,'yeso'],cielo_sus:[0xfbfbf8,'yeso'],
- capa:[0xc9c6bf,'hormigon'],maciza:[0xc9c6bf,'hormigon'],vigueta:[0xd6d3cc,'hormigon'],eps:[0xe9e7e1,'yeso'],pisopul:[0xbab7af,'pulido'],esc:[0xbcb9b2,'hormigon'],zocalo:[0xa6a39c,'hormigon'],
+ capa:[0xc9c6bf,'hormigon'],maciza:[0xc9c6bf,'hormigon'],vigueta:[0xd6d3cc,'hormigon'],eps:[0xe9e7e1,'yeso'],pisopul:[0xcac8c2,'pulido'],esc:[0xbcb9b2,'hormigon'],zocalo:[0xa6a39c,'hormigon'],
  ceramico:[0xf7f7f3,'ceramico'],puerta_marco:[0xd7dadd,null],pv1:[0x4d5258,null],mesada:[0xc6ccd1,null],porton:[0x707b81,null],baranda:[0x2e3033,null],
  vereda:[0xd2cfc8,'hormigon'],techo_mach:[0xffffff,'madera'],techo_mad:[0xd8b48a,'madera'],vidrio:[0xd9eef3,null]};
 function uvsPaseo(g){if(g.attributes.uv&&g.userData&&g.userData.uvp)return;const p=g.attributes.position,n=g.attributes.normal;if(!n)return;const uv=new Float32Array(p.count*2);
@@ -625,10 +625,18 @@ function uvsPaseo(g){if(g.attributes.uv&&g.userData&&g.userData.uvp)return;const
  g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.userData=g.userData||{};g.userData.uvp=1;}
 const amb=new THREE.AmbientLight(0xffffff,0);S.add(amb);
 const lampara=new THREE.PointLight(0xfff2de,0,9,1.6);S.add(lampara);
+/* piso de hormigón pulido: material brillante con reflejo (un cubo de fondo dibujado, liviano para el celular) y el brillo de la lámpara */
+const ENVP=(()=>{const cara=(a,b)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext&&c.getContext('2d');if(!x)return c;
+  const g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,64,64);return c;};
+ const lado=()=>cara('#fbfaf6','#8d877c'),t=new THREE.CubeTexture([lado(),lado(),cara('#ffffff','#f4f1ea'),cara('#6f6a61','#6f6a61'),lado(),lado()]);t.needsUpdate=true;return t;})();
+const matPulido=new THREE.MeshPhongMaterial({color:0xcac8c2,specular:0x6a6a66,shininess:90,reflectivity:.2,envMap:ENVP,combine:THREE.MixOperation,side:THREE.DoubleSide});
 function aspectoPaseo(on){
+ objs.forEach(o=>{if(o.userData.cat==='pisopul'&&o.isMesh&&!o.isInstancedMesh){if(on){if(!o.userData.mat0){o.userData.mat0=o.material;uvsPaseo(o.geometry);}o.material=matPulido;}
+   else if(o.userData.mat0){o.material=o.userData.mat0;delete o.userData.mat0;}}});
+ matPulido.map=TXP.pulido;matPulido.needsUpdate=true;
  objs.forEach(o=>{const m=o.material;if(!m||Array.isArray(m)||o.isInstancedMesh)return;const c=o.userData.cat,P=PAL[c];
   o.children.forEach(ch=>{if(ch.isLineSegments){if(on){ch.userData.v0=ch.visible;ch.visible=false;}else if(ch.userData.v0!==undefined)ch.visible=ch.userData.v0;}});
-  if(!P)return;
+  if(!P||m===matPulido)return;
   if(on){if(!m.userData.asp)m.userData.asp={c:m.color.getHex(),map:m.map,tr:m.transparent,op:m.opacity,dw:m.depthWrite};
    if(P[0]!==null)m.color.setHex(P[0]);
    if(P[1]&&TXP[P[1]]&&o.geometry){uvsPaseo(o.geometry);m.map=TXP[P[1]];}
