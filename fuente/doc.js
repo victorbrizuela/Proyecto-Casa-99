@@ -69,8 +69,27 @@ function bloque(b){
   case 'iframe':{const f=el('iframe','memoria');f.src=b.src;f.title=b.tit||'';f.loading='lazy';return f;}
  }return el('div');}
 const hecho={};
+/* pestañas con precios: vienen cifradas (AES-GCM, clave PBKDF2-SHA256) y se abren con la contraseña */
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function abrir(clave,silencio){const c=DATOS.cifrado;try{
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(clave),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(c.sal),iterations:c.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pl=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(c.iv)},key,b64(c.datos));
+  Object.assign(DATOS.pestanas,JSON.parse(new TextDecoder().decode(pl)));sessionStorage.setItem('c99c',clave);return true;
+ }catch(e){if(silencio)sessionStorage.removeItem('c99c');return false;}}
+function pedirClave(k){doc.textContent='';const f=el('form','clave');
+ f.appendChild(el('h2',null,'Sección con contraseña'));
+ f.appendChild(el('p','mut','Los cómputos, compras, etapas, flujo de fondos y eléctrica tienen precios y se ven con contraseña. El modelo 3D y el resto de las pestañas están abiertos.'));
+ const i=el('input');i.type='password';i.autocomplete='current-password';i.placeholder='Contraseña';i.setAttribute('aria-label','Contraseña');
+ const b=el('button',null,'Ver');b.type='submit';const m=el('p','t-bad');m.setAttribute('role','alert');
+ const fila=el('div','fila');fila.appendChild(i);fila.appendChild(b);f.appendChild(fila);f.appendChild(m);
+ f.onsubmit=async e=>{e.preventDefault();b.disabled=true;m.textContent='Abriendo…';
+  if(await abrir(i.value)){pagina(k);}else{m.textContent='Contraseña incorrecta.';b.disabled=false;i.select();}};
+ doc.appendChild(f);setTimeout(()=>i.focus(),50);}
 async function pagina(k){doc.textContent='';doc.appendChild(el('p','mut','Cargando…'));
  try{await datos();}catch(e){doc.textContent='';doc.appendChild(el('p',null,location.protocol==='file:'?'El navegador no deja leer los datos abriendo el archivo directo. Abrí la carpeta con un servidor (ver LEEME.md).':'No se pudieron cargar los datos: '+e.message));return;}
+ if(DATOS.privadas&&DATOS.privadas.includes(k)&&!DATOS.pestanas[k]){
+  const g=sessionStorage.getItem('c99c');if(g&&await abrir(g,true)){}else{pedirClave(k);return;}}
  if(!hecho[k]){const s=el('div');(DATOS.pestanas[k]||[]).forEach(b=>s.appendChild(bloque(b)));
   const pie=el('p','mut chico','Datos tomados el '+DATOS.actualizado+' de: '+DATOS.fuentes.join(' · '));s.appendChild(pie);hecho[k]=s;}
  doc.textContent='';doc.appendChild(hecho[k]);}

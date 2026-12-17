@@ -52,8 +52,8 @@ Ojo: la página tiene costos, nombres y datos de la obra. Si la publicás en una
 | Archivo o carpeta | Qué es |
 |---|---|
 | `index.html` | La página: el estilo, el 3D y el código que arma las pestañas. |
-| `datos.json` | Todo el contenido de las pestañas 2 a 11 (tablas, textos, listas). |
-| `datos/*.csv` | Las tablas principales en CSV (separadas por punto y coma, para abrir en Excel). Son una copia: la página lee `datos.json`. |
+| `datos.json` | Todo el contenido de las pestañas 2 a 11 (tablas, textos, listas). Las pestañas con precios (Etapas, Cómputo, Compras, Flujo, Eléctrica) van cifradas y se abren con contraseña; ver `fuente/cifrar_datos.py`. |
+| `datos/*.csv` | Las tablas sin precios en CSV (separadas por punto y coma, para abrir en Excel). Los CSV con precios ya no se publican. |
 | `memoria.html` | La memoria de cálculo estructural, que se abre desde la pestaña Estructura. |
 | `edificio.json`, `instalaciones.json`, `detalle.json` | El modelo 3D (geometría comprimida por grupo). |
 | `planos/` | Una imagen por lámina y su miniatura (`t-...`). `origen.json` dice de qué PDF salió cada juego. |

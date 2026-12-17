@@ -2,3 +2,12 @@ __pycache__/
 *.pyc
 .DS_Store
 fuente/privado.txt
+
+# datos con precios: no se publican en claro (van cifrados dentro de datos.json)
+datos_completo.json
+datos/computo.csv
+datos/compras.csv
+datos/costo_por_rubro_y_etapa.csv
+datos/flujo_*.csv
+datos/insumos.csv
+datos/electrica_materiales_e1.csv

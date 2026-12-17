@@ -20,7 +20,7 @@ Después entrá a `http://localhost:8000`.
 
 | Querés cambiar | Archivo |
 |---|---|
-| Un texto, una tabla, un precio o una fila de cualquier pestaña que no sea el 3D | `datos.json` (clave `pestanas`). Los CSV de `datos/` son solo una copia para Excel: la página no los lee. |
+| Un texto, una tabla, un precio o una fila de cualquier pestaña que no sea el 3D | `datos.json` (clave `pestanas`; las pestañas con precios van cifradas, ver el paso 1b). Los CSV de `datos/` son solo una copia para Excel: la página no los lee. |
 | El aspecto, los colores, el visor 3D o los controles | `fuente/plantilla.html`, y después regenerar `index.html` (ver abajo). Para algo chico se puede tocar `index.html` directo, pero se pierde al regenerar. |
 | Cómo se dibujan las pestañas (el código que lee `datos.json`) | `fuente/doc.js`, y después regenerar `index.html`. |
 | El modelo 3D (muros, losas, instalaciones, detalle) | `edificio.json`, `instalaciones.json` y `detalle.json`. Salen del modelo del proyecto; no se editan a mano. |
@@ -45,6 +45,19 @@ CASA99_PLANILLAS=/ruta/a/la/carpeta/del/proyecto python3 fuente/datos.py .
 ```
 
 `CASA99_PLANILLAS` es la carpeta donde están las subcarpetas del proyecto (`casa99-computo-etapas/`, `casa99-flujo/`, `casa99-estructura/`, `casa99-instalaciones/`, `casa99-modelo/`). Si no se indica, usa `/mnt/project-files`. Las rutas exactas de cada planilla están arriba de todo del script, y de cada una toma siempre la versión más nueva.
+
+### 1b. Las pestañas con precios van con contraseña
+
+Etapas, Cómputo, Compras, Flujo de fondos y Eléctrica tienen precios. En `datos.json` van cifradas (AES-GCM, clave derivada de la contraseña con PBKDF2-SHA256) y la página las abre en el navegador cuando alguien pone la contraseña. El modelo 3D y las otras pestañas quedan abiertas. Los CSV con precios ya no se suben (están en `.gitignore`).
+
+Después de correr `datos.py`, guardá el `datos.json` completo fuera del repositorio (por ejemplo como `datos_completo.json`) y cifralo así, con la contraseña en una variable de entorno:
+
+```
+pip install cryptography
+C99_CLAVE='la contraseña' python3 fuente/cifrar_datos.py datos_completo.json datos.json
+```
+
+Nunca subas la contraseña, el `datos_completo.json` ni los CSV con precios. Es una protección simple para que no lo vea cualquiera: las versiones viejas del repositorio todavía tienen los datos sin cifrar.
 
 ### 2. La página (`index.html`)
 
