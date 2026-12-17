@@ -144,6 +144,46 @@ def hormigon_visto(Dx):
     Dx['grupos'] = [g for g in Dx['grupos'] if 'q' not in g or len(base64.b64decode(g['i'])) > 0]
     print(f'hormigón visto: {m2:.1f} m2 de revoque sobre vigas y columnas y {nf} piezas de falsa viga se ven como hormigón')
 
+def cenefas_cielo(Dx):
+    """Los cielorrasos suspendidos (cielo_sus) quedaban como placas sueltas colgando 30 cm debajo de la losa.
+    En la página se les agrega la cenefa: una cara vertical de placa desde el contorno de cada cielorraso hasta
+    el cielorraso de la losa de arriba (Victor 17/12/26)."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    techos = []
+    for g in Dx['grupos']:
+        if g['cat'] in ('cielo_rev', 'capa', 'vigueta', 'maciza') and 'q' in g:
+            q, i = leer(g); techos.append(q[i])
+    techos = np.concatenate(techos); tc = techos.mean(1); tmin = techos[:, :, 1].min(1)
+    ml = 0.0; nuevos = []
+    for g in Dx['grupos']:
+        if g['cat'] != 'cielo_sus' or 'q' not in g: continue
+        q, i = leer(g); T = q[i]
+        if T[:, :, 1].max() - T[:, :, 1].min() > 0.05: continue      # no es una placa (p. ej. un cajón)
+        n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); a = np.linalg.norm(n, axis=1)
+        y1 = T[:, :, 1].max()
+        arriba = (np.abs(n[:, 1]) > 0.9 * a) & (a > 1e-9) & (np.abs(T[:, :, 1].mean(1) - y1) < 0.004)
+        if not arriba.any(): continue
+        U = unary_union([Polygon(t[:, [0, 2]]).buffer(0.002) for t in T[arriba]]).buffer(-0.002).simplify(0.005)
+        polis = getattr(U, 'geoms', [U])
+        V = []; I = []
+        for p in polis:
+            P = np.array(p.exterior.coords)[:, :2]; x0, z0 = P.min(0); x1, z1 = P.max(0)
+            sel = (tc[:, 0] > x0 - .05) & (tc[:, 0] < x1 + .05) & (tc[:, 2] > z0 - .05) & (tc[:, 2] < z1 + .05) & (tmin > y1 + .05) & (tmin < y1 + .6)
+            h = float(tmin[sel].min()) if sel.any() else y1 + 0.29
+            for anillo in [p.exterior] + list(p.interiors):
+                C = np.array(anillo.coords)[:, :2]
+                for (ax, az), (bx, bz) in zip(C[:-1], C[1:]):
+                    L = float(np.hypot(bx - ax, bz - az))
+                    if L < 1e-3: continue
+                    ml += L; k0 = len(V)
+                    V += [(ax, y1, az), (bx, y1, bz), (bx, h, bz), (ax, h, az)]
+                    I += [(k0, k0 + 1, k0 + 2), (k0, k0 + 2, k0 + 3)]
+        if V: nuevos.append((g, np.array(V), np.array(I)))
+    for g, V, I in nuevos:
+        q, i = leer(g); escribir(g, np.concatenate([q, V]), np.concatenate([i.astype(np.int64), I + len(q)]))
+    print(f'cenefas de cielorraso suspendido: {ml:.1f} m de borde')
+
 def revoque_exterior(Dx):
     """Revoque de afuera (fachadas, medianeras, patios, balcones) en color crema clarito y el de adentro blanco marfil
     (Victor 17/12/26). Una cara de revoque es de adentro si a 12 cm, para un lado o para el otro, hay un ambiente,
@@ -220,6 +260,7 @@ limpiar_grupos(E, ('mortero', 'ladrillo', 'ladrillo_picar', 'revoque', 'mesada')
 limpiar_ladr(D, 'detalle.json')
 limpiar_grupos(D, ('mortero',), 'detalle.json')
 hormigon_visto(E)
+cenefas_cielo(E)
 revoque_exterior(E)
 json.dump(E, open(f_edif, 'w'), separators=(',', ':'))
 json.dump(D, open(f_det, 'w'), separators=(',', ':'))
