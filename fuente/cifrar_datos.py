@@ -9,7 +9,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
 
-PRIVADAS = ['etapas', 'computo', 'compras', 'flujo', 'electrica']
+PRIVADAS = ['etapas', 'computo', 'flujo', 'electrica']
 ITER = 250000
 clave = os.environ.get('C99_CLAVE')
 if not clave: sys.exit('Falta la variable C99_CLAVE con la contraseña.')

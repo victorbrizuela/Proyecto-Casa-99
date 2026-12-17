@@ -4,19 +4,20 @@ Es una página web común, sin servidor propio ni cuenta de nada: un `index.html
 
 ## Qué tiene
 
-Once pestañas:
+Diez pestañas:
 
 1. **3D**: el modelo del edificio con las instalaciones.
 2. **Etapas**: las 7 etapas, con el costo de cada una y el costo por rubro.
 3. **Cómputo**: una sola lista larga, agrupada por rubro, con los precios de cada insumo.
-4. **Compras**: qué comprar y pagar en cada etapa, en el orden de la obra.
-5. **Flujo**: el flujo de fondos por las 7 etapas y cuándo termina cada una con un aporte fijo.
-6. **Estructura**: la planilla de armaduras y la memoria de cálculo.
-7. **Eléctrica**: los materiales de la etapa 1, la potencia y los planos.
-8. **Aberturas**: las fichas.
-9. **Planos**: vista previa de todas las láminas.
-10. **Normativa**: el control contra el código de Posadas.
-11. **Pendientes**: lo que falta decidir y lo ya decidido.
+4. **Flujo**: el flujo de fondos por las 7 etapas y cuándo termina cada una con un aporte fijo.
+5. **Estructura**: la planilla de armaduras y la memoria de cálculo.
+6. **Eléctrica**: los materiales de la etapa 1, la potencia y los planos.
+7. **Aberturas**: las fichas.
+8. **Planos**: vista previa de todas las láminas (V18).
+9. **Normativa**: el control contra el código de Posadas.
+10. **Pendientes**: lo que falta decidir y lo ya decidido.
+
+La pestaña de listas de compra por etapa se sacó el 17-12-26: manda la lista única del cómputo.
 
 ### Cómo se maneja el 3D
 
@@ -54,7 +55,7 @@ Ojo: la página tiene costos, nombres y datos de la obra. Si la publicás en una
 | Archivo o carpeta | Qué es |
 |---|---|
 | `index.html` | La página: el estilo, el 3D y el código que arma las pestañas. |
-| `datos.json` | Todo el contenido de las pestañas 2 a 11 (tablas, textos, listas). Las pestañas con precios (Etapas, Cómputo, Compras, Flujo, Eléctrica) van cifradas y se abren con contraseña; ver `fuente/cifrar_datos.py`. |
+| `datos.json` | Todo el contenido de las pestañas 2 a 10 (tablas, textos, listas). Las pestañas con precios (Etapas, Cómputo, Flujo, Eléctrica) van cifradas y se abren con contraseña; ver `fuente/cifrar_datos.py`. |
 | `datos/*.csv` | Las tablas sin precios en CSV (separadas por punto y coma, para abrir en Excel). Los CSV con precios ya no se publican. |
 | `memoria.html` | La memoria de cálculo estructural, que se abre desde la pestaña Estructura. |
 | `edificio.json`, `instalaciones.json`, `detalle.json` | El modelo 3D (geometría comprimida por grupo). |
@@ -75,12 +76,12 @@ Los datos no se escriben a mano: salen de las planillas del proyecto con dos scr
 
 Para cambiar algo chico (un texto, un color) también se puede editar directamente `index.html` o `datos.json`.
 
-## De dónde salen los datos (15-12-26)
+## De dónde salen los datos (17-12-26)
 
-- Cómputo, compras y flujo: el libro único "Cómputo, presupuesto y flujo por etapa (lista única, cálculo rev2, aporte 1,5 y 1 M)" del 15-12-26.
-- Estructura: la planilla de armaduras y la memoria de cálculo rev2 del 15-12-26.
+- Cómputo y flujo: "CASA 99 - COMPUTO.xlsx" del 17-12-26.
+- Estructura: la planilla de armaduras y la memoria de cálculo del 17-12-26.
 - Eléctrica: los materiales de la etapa 1 y la vista previa de IE-01, IE-02 y el unifilar del 15-12-26.
-- Planos: los juegos V16 del 15-12-26.
+- Planos: el juego completo V18 y las láminas sanitarias V18 del 17-12-26 (en el Drive vienen partidos en 7 y 4 PDF; `datos.py` los une).
 - Las compras a adelantar y la decisión de comprar o alquilar equipos todavía vienen del flujo del 14-12-26.
 
 Los precios marcados FALTANTE suman $0, así que los totales reales van a ser más altos.

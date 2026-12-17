@@ -1,6 +1,6 @@
 # Proyecto Casa 99
 
-Página web estática de la obra Casa 99: modelo 3D con instalaciones, etapas, cómputo, compras, flujo de fondos, estructura, eléctrica, aberturas, planos, normativa y pendientes.
+Página web estática de la obra Casa 99: modelo 3D con instalaciones, etapas, cómputo, flujo de fondos, estructura, eléctrica, aberturas, planos, normativa y pendientes.
 
 No tiene servidor ni base de datos. Es un `index.html` que lee archivos JSON que están al lado. Se publica con GitHub Pages desde la rama `main`, carpeta raíz.
 
@@ -48,7 +48,7 @@ CASA99_PLANILLAS=/ruta/a/la/carpeta/del/proyecto python3 fuente/datos.py .
 
 ### 1b. Las pestañas con precios van con contraseña
 
-Etapas, Cómputo, Compras, Flujo de fondos y Eléctrica tienen precios. En `datos.json` van cifradas (AES-GCM, clave derivada de la contraseña con PBKDF2-SHA256) y la página las abre en el navegador cuando alguien pone la contraseña. El modelo 3D y las otras pestañas quedan abiertas. Los CSV con precios ya no se suben (están en `.gitignore`).
+Etapas, Cómputo, Flujo de fondos y Eléctrica tienen precios. En `datos.json` van cifradas (AES-GCM, clave derivada de la contraseña con PBKDF2-SHA256) y la página las abre en el navegador cuando alguien pone la contraseña. El modelo 3D y las otras pestañas quedan abiertas. Los CSV con precios ya no se suben (están en `.gitignore`).
 
 Después de correr `datos.py`, guardá el `datos.json` completo fuera del repositorio (por ejemplo como `datos_completo.json`) y cifralo así, con la contraseña en una variable de entorno:
 
@@ -102,4 +102,4 @@ Junta `fuente/plantilla.html` (estilo y 3D) con `fuente/doc.js` (pestañas) y co
 
 ## Versión
 
-Modelo y datos del 15-12-26.
+Modelo y datos del 17-12-26 (planos V18).

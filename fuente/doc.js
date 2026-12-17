@@ -1,5 +1,5 @@
 /* ---------- pestañas y páginas de datos ---------- */
-const TABS=[['3d','Modelo 3D'],['etapas','Etapas'],['computo','Cómputo'],['compras','Compras'],['flujo','Flujo de fondos'],['estructura','Estructura'],['electrica','Eléctrica'],['aberturas','Aberturas'],['planos','Planos'],['normativa','Normativa'],['pendientes','Pendientes']];
+const TABS=[['3d','Modelo 3D'],['etapas','Etapas'],['computo','Cómputo'],['flujo','Flujo de fondos'],['estructura','Estructura'],['electrica','Eléctrica'],['aberturas','Aberturas'],['planos','Planos'],['normativa','Normativa'],['pendientes','Pendientes']];
 const nav=document.getElementById('tabs'),doc=document.getElementById('doc');
 TABS.forEach(([k,n])=>{const a=document.createElement('a');a.href='#'+k;a.textContent=n;a.dataset.k=k;nav.appendChild(a);});
 let DATOS=null,pDatos=null;
@@ -79,7 +79,7 @@ async function abrir(clave,silencio){const c=DATOS.cifrado;try{
  }catch(e){if(silencio)sessionStorage.removeItem('c99c');return false;}}
 function pedirClave(k){doc.textContent='';const f=el('form','clave');
  f.appendChild(el('h2',null,'Sección con contraseña'));
- f.appendChild(el('p','mut','Los cómputos, compras, etapas, flujo de fondos y eléctrica tienen precios y se ven con contraseña. El modelo 3D y el resto de las pestañas están abiertos.'));
+ f.appendChild(el('p','mut','Los cómputos, etapas, flujo de fondos y eléctrica tienen precios y se ven con contraseña. El modelo 3D y el resto de las pestañas están abiertos.'));
  const i=el('input');i.type='password';i.autocomplete='current-password';i.placeholder='Contraseña';i.setAttribute('aria-label','Contraseña');
  const b=el('button',null,'Ver');b.type='submit';const m=el('p','t-bad');m.setAttribute('role','alert');
  const fila=el('div','fila');fila.appendChild(i);fila.appendChild(b);f.appendChild(fila);f.appendChild(m);
