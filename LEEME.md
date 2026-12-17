@@ -66,6 +66,7 @@ Ojo: la página tiene costos, nombres y datos de la obra. Si la publicás en una
 Los datos no se escriben a mano: salen de las planillas del proyecto con dos scripts de Python que están en `fuente/`.
 
 - `fuente/datos.py` lee las planillas y escribe `datos.json`, los CSV y las imágenes de `planos/`. Uso: `python3 fuente/datos.py CARPETA_DE_LA_PAGINA`. Necesita `openpyxl` y, para los planos, `pdftoppm`, `pdftotext` (poppler) y `convert` (ImageMagick). Las rutas de las planillas están arriba de todo del script; hoy apuntan a la carpeta del proyecto (`/mnt/project-files/...`) y hay que cambiarlas si las planillas están en otro lado. Siempre toma la versión más nueva de cada planilla.
+- `fuente/arboles.py` numera los árboles del entorno en `edificio.json` (cada triángulo de tronco, copa o palmera lleva su número de árbol), así en el 3D cada árbol se elige y se oculta entero. Correrlo cada vez que se reemplaza `edificio.json`: `python3 fuente/arboles.py edificio.json`.
 - `fuente/armar.py` arma el `index.html` a partir de `fuente/plantilla.html` (estilo y 3D) y `fuente/doc.js` (las pestañas), y le copia del visor 3D anterior los datos de categorías, niveles y etapas. Uso: `python3 fuente/armar.py fuente/visor_3d_anterior.html index.html`.
 
 Para cambiar algo chico (un texto, un color) también se puede editar directamente `index.html` o `datos.json`.

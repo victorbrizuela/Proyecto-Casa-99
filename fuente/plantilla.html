@@ -215,6 +215,10 @@ let hl=[];                    // mallas de resaltado
 let nOcultos=0,aislado=false;
 function partes(o){let r=PT.get(o);if(r)return r;
  const p=ORIG.get(o)||o.geometry.attributes.position.array,nt=p.length/9|0;
+ // árboles del entorno: cada triángulo trae su número de árbol (lo pone fuente/arboles.py)
+ if(o.userData.arb){const a=new Uint16Array(b64b(o.userData.arb));if(a.length===nt){const L=[];
+  for(let t=0;t<nt;t++){const k=a[t];const c=L[k]||(L[k]={tris:[],box:new THREE.Box3(),c:k});c.tris.push(t);for(let j=0;j<3;j++){const i=(t*3+j)*3;_v.set(p[i],p[i+1],p[i+2]);c.box.expandByPoint(_v);}}
+  r={tc:Int32Array.from(a),gr:L,arb:true};PT.set(o,r);return r;}}
  const par=new Int32Array(nt);for(let i=0;i<nt;i++)par[i]=i;
  const f=a=>{while(par[a]!==a){par[a]=par[par[a]];a=par[a];}return a;};
  const u=(a,b)=>{a=f(a);b=f(b);if(a!==b)par[b]=a;};
@@ -239,6 +243,9 @@ function itemDe(h){const o=h.object,u=o.userData;
  if(o.isInstancedMesh||u.cat.startsWith('mango_')){const os=u.cat.startsWith('mango_')?objs.filter(x=>x.userData.cat.startsWith('mango_')&&x.visible):objsDe(u);return [{objs:os,g:u}];}
  if(h.faceIndex==null||!o.geometry.attributes.position)return [{objs:[o],g:u}];
  const P=partes(o),c=P.gr[P.tc[h.faceIndex]];if(!c)return [{objs:[o],g:u}];
+ if(P.arb&&ARBOL.has(u.cat)){const k=P.tc[h.faceIndex],its=[];   // el árbol entero: tronco, ramas, copa y hojas
+  VIS.forEach(x=>{if(!ARBOL.has(x.userData.cat))return;const Q=partes(x),d=Q.arb&&Q.gr[k];if(d)its.push({o:x,tris:d.tris,box:d.box});});
+  if(its.length)return its;}
  const it=[{o,tris:c.tris,box:c.box}];
  if(ARBOL.has(u.cat)){const cc=c.box.getCenter(new THREE.Vector3());
   VIS.forEach(x=>{if(x===o||!ARBOL.has(x.userData.cat))return;const Q=partes(x);Q.gr.forEach(d=>{const dc=d.box.getCenter(_v);if(Math.hypot(dc.x-cc.x,dc.z-cc.z)<1.8)it.push({o:x,tris:d.tris,box:d.box});});});}

@@ -24,6 +24,7 @@ Después entrá a `http://localhost:8000`.
 | El aspecto, los colores, el visor 3D o los controles | `fuente/plantilla.html`, y después regenerar `index.html` (ver abajo). Para algo chico se puede tocar `index.html` directo, pero se pierde al regenerar. |
 | Cómo se dibujan las pestañas (el código que lee `datos.json`) | `fuente/doc.js`, y después regenerar `index.html`. |
 | El modelo 3D (muros, losas, instalaciones, detalle) | `edificio.json`, `instalaciones.json` y `detalle.json`. Salen del modelo del proyecto; no se editan a mano. |
+| Los árboles del entorno | Cada árbol se elige y se oculta entero (tronco, ramas y copa). El número de árbol de cada triángulo lo agrega `fuente/arboles.py` a `edificio.json` (ver paso 2). |
 | Una lámina de planos | `planos/` (imagen grande y su miniatura `t-...`). `planos/origen.json` dice de qué PDF salió cada juego. |
 | Las fichas de aberturas | `aberturas/` |
 | La memoria de cálculo estructural | `memoria.html` |
@@ -44,6 +45,14 @@ CASA99_PLANILLAS=/ruta/a/la/carpeta/del/proyecto python3 fuente/datos.py .
 `CASA99_PLANILLAS` es la carpeta donde están las subcarpetas del proyecto (`casa99-computo-etapas/`, `casa99-flujo/`, `casa99-estructura/`, `casa99-instalaciones/`, `casa99-modelo/`). Si no se indica, usa `/mnt/project-files`. Las rutas exactas de cada planilla están arriba de todo del script, y de cada una toma siempre la versión más nueva.
 
 ### 2. La página (`index.html`)
+
+Si cambiaste `edificio.json` por uno nuevo del modelo, primero numerá los árboles (si no, cada rama se elige por separado):
+
+```
+python3 fuente/arboles.py edificio.json
+```
+
+Se puede correr más de una vez sin problema. Después armá la página:
 
 ```
 python3 fuente/armar.py fuente/visor_3d_anterior.html index.html
