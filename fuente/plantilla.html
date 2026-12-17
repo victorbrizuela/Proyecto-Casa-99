@@ -179,7 +179,7 @@ const objs=[];const visCat={};const ASP={on:false,inst:false,guard:null,real:tru
 
 /*__CARGA__*/
 // Tanques y artefactos con sombreado suave (los cilindros no se ven a rayas): normales promediadas entre caras de menos de 30°.
-const SUAVE=new Set(['ped','i_art']);
+const SUAVE=new Set(['ped','i_art','i_art_met']);
 function suavizar(){objs.forEach(o=>{if(!o.isMesh||!o.userData||o.userData._suave||!SUAVE.has(o.userData.cat))return;o.userData._suave=1;
  const p=o.geometry.attributes.position.array,n=o.geometry.attributes.normal.array,F=p.length/9,fn=new Float32Array(F*3),H=new Map(),L=Math.cos(Math.PI/6);
  for(let f=0;f<F;f++){const a=f*9;const ux=p[a+3]-p[a],uy=p[a+4]-p[a+1],uz=p[a+5]-p[a+2],vx=p[a+6]-p[a],vy=p[a+7]-p[a+1],vz=p[a+8]-p[a+2];
@@ -248,7 +248,7 @@ function enfocar(h){if(!h)return;const d=C.position.clone().sub(T);const L=Math.
 /* ---------- selección, ocultar, aislar ---------- */
 const NIVC=['fundaciones','planta baja','1º piso','2º piso','3º piso','azotea'];
 const ARBOL=new Set(['ent_copa','ent_palma','ent_tronco']);
-const TOCAN=new Set(['pv1','baranda','puerta_marco','puerta_hoja','ent_reja','techo_mad','techo_apoyo','mesada','esc','ped','porton','chapa','vidrio','i_art']);
+const TOCAN=new Set(['pv1','baranda','puerta_marco','puerta_hoja','ent_reja','techo_mad','techo_apoyo','mesada','esc','ped','porton','chapa','vidrio','i_art','i_art_met']);
 const NOMBRE={};M.cats.forEach(c=>NOMBRE[c.id]=c.nombre);
 const PT=new WeakMap();      // malla -> {tc: grupo de cada triángulo, gr:[{tris,box,c}]}
 const ORIG=new Map();         // malla -> posiciones originales (para volver a mostrar)
@@ -348,16 +348,19 @@ addEventListener('keydown',e=>{if(!document.body.classList.contains('en3d'))retu
 /* ---------- punteros: un dedo o clic gira, dos dedos o botón derecho mueven, rueda o pellizco acercan ---------- */
 const ptrs=new Map();let modo=null,movido=false,dnT=0,dnX=0,dnY=0,pinch=null,ut=0,ux=0,uy=0,wT=0,wx=0,wy=0;
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(_){} ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});anim=null;
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(_){}const ahora=performance.now();
+ if(PASEO.on)ptrs.forEach((v,k)=>{if(ahora-(v.t||0)>4000)ptrs.delete(k);});   // dedos que el teléfono nunca soltó
+ ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,t:ahora,t0:ahora});anim=null;
  if(PASEO.on){if(document.pointerLockElement===cv&&pApunta){abrirPuerta(pApunta);return;}
-  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};modo='pzoom';return;}
+  if(ptrs.size===2&&[...ptrs.values()].every(v=>ahora-v.t0<260)){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};modo='pzoom';return;}
   modo='mirar';movido=true;if(e.pointerType==='mouse'&&document.pointerLockElement!==cv&&cv.requestPointerLock){try{const r=cv.requestPointerLock();if(r&&r.catch)r.catch(()=>{});}catch(_){}}return;}
  if(ptrs.size===1){const f=tocarFlecha(e.clientX,e.clientY);if(f){modo='corte';movido=true;dnT=performance.now();empezarK(f,e.clientX,e.clientY);return;}}
  if(ptrs.size===1){movido=false;dnT=performance.now();dnX=e.clientX;dnY=e.clientY;
   modo=(e.pointerType==='mouse'&&(e.button===2||e.button===1||e.shiftKey))?'mover':'girar';fijarPivote(e.clientX,e.clientY);}
  else if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2};modo='dos';movido=true;fijarPivote(pinch.x,pinch.y);}});
-cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;p.t=performance.now();
  if(modo==='pzoom'){if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch.d>10){PASEO.zoom=Math.min(3,Math.max(1,PASEO.zoom*d/pinch.d));fovPaseo();}pinch.d=d;}return;}
+ if(PASEO.on&&modo!=='pzoom'){modo='mirar';}
  if(modo==='mirar'){if(document.pointerLockElement===cv)return;const k=.0028*PASEO.sens/(PASEO.zoom||1);PASEO.yaw+=dx*k;PASEO.pitch=Math.max(-1.3,Math.min(1.3,PASEO.pitch-dy*k));return;}
  if(modo==='corte'){moverK(e.clientX,e.clientY);return;}
  if(!movido&&Math.hypot(e.clientX-dnX,e.clientY-dnY)>6)movido=true;if(!movido)return;
@@ -367,14 +370,14 @@ cv.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return
  else if(modo==='mover'){mover(dx,dy);}});
 function soltar(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);
  if(modo==='corte'){soltarK();if(ptrs.size===0)modo=null;return;}
- if(modo==='mirar'){if(ptrs.size===0)modo=null;return;}
+ if(modo==='mirar'||modo==='pzoom'){if(ptrs.size===0)modo=null;else if(PASEO.on)modo='mirar';return;}
  if(ptrs.size===0){pivM.visible=false;
   if(!movido&&modo!=='dos'&&performance.now()-dnT<500&&e.type==='pointerup'){const k=performance.now();
    if(k-ut<380&&Math.hypot(e.clientX-ux,e.clientY-uy)<40){ut=0;enfocar(ultHit);}
    else{ut=k;ux=e.clientX;uy=e.clientY;elegir(ultHit,e.ctrlKey||e.metaKey||e.shiftKey);}}
   modo=null;}
  else modo='nada';}
-cv.addEventListener('pointerup',soltar);cv.addEventListener('pointercancel',soltar);
+cv.addEventListener('pointerup',soltar);cv.addEventListener('pointercancel',soltar);cv.addEventListener('lostpointercapture',e=>{if(e.pointerType!=='mouse')soltar(e);});
 cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;if(PASEO.on){PASEO.zoom=Math.min(3,Math.max(1,(PASEO.zoom||1)*Math.exp(-Math.sign(e.deltaY)*Math.min(Math.abs(e.deltaY),120)*0.002)));fovPaseo();return;}const k=performance.now();
  if(k-wT>300||Math.hypot(e.clientX-wx,e.clientY-wy)>4){fijarPivote(e.clientX,e.clientY);wx=e.clientX;wy=e.clientY;}wT=k;
  let d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1);if(e.ctrlKey)d*=4;d=Math.max(-200,Math.min(200,d));acercar(Math.exp(d*0.0018),piv);},{passive:false});
@@ -532,8 +535,8 @@ function sueloEn(x,z){_po.set(x,PASEO.piso+0.55,z);_pd.set(0,-1,0);const t=golpe
 function camPaseo(){const cp=Math.cos(PASEO.pitch);C.position.set(PASEO.pos.x,PASEO.piso+1.6,PASEO.pos.z);
  _pm.set(Math.sin(PASEO.yaw)*cp,Math.sin(PASEO.pitch),-Math.cos(PASEO.yaw)*cp).add(C.position);T.copy(_pm);C.up.set(0,1,0);C.lookAt(T);C.updateMatrixWorld();}
 function pasear(k){const dt=Math.min(0.05,(k-(PASEO.t||k))/1000);PASEO.t=k;const tc=PASEO.teclas;
- let fw=(tc.has('w')||tc.has('arrowup')?1:0)-(tc.has('s')||tc.has('arrowdown')?1:0)-PASEO.joy.y,st=(tc.has('d')?1:0)-(tc.has('a')?1:0)+PASEO.joy.x;
- PASEO.yaw+=((tc.has('arrowright')?1:0)-(tc.has('arrowleft')?1:0))*1.2*PASEO.sens*dt;
+ let fw=(tc.has('w')||tc.has('arrowup')?1:0)-(tc.has('s')||tc.has('arrowdown')?1:0)-PASEO.joy.y,st=(tc.has('d')?1:0)-(tc.has('a')?1:0);
+ PASEO.yaw+=((tc.has('arrowright')?1:0)-(tc.has('arrowleft')?1:0))*1.2*PASEO.sens*dt+Math.sign(PASEO.joy.x)*PASEO.joy.x*PASEO.joy.x*1.6*PASEO.sens*dt;
  const v=(tc.has('shift')?3.2:1.4)*dt,s=Math.hypot(fw,st);if(s>1){fw/=s;st/=s;}
  if(s>0.05){const fx=Math.sin(PASEO.yaw),fz=-Math.cos(PASEO.yaw),rx=Math.cos(PASEO.yaw),rz=Math.sin(PASEO.yaw);
   const dx=(fx*fw+rx*st)*v,dz=(fz*fw+rz*st)*v,p=PASEO.pos;
@@ -556,7 +559,7 @@ function salirPaseo(){if(!PASEO.on)return;PASEO.on=false;if(document.pointerLock
  paseoSale();const g=PASEO.guard;C.fov=g.fov;C.updateProjectionMatrix();C.position.copy(g.p);T.copy(g.t);mirar();PASEO.G=null;}
 document.getElementById('b-paseo').onclick=entrarPaseo;document.getElementById('caminar').onclick=entrarPaseo;document.getElementById('p-salir').onclick=salirPaseo;
 const ptxt=document.getElementById('ptxt');
-function textoPaseo(){ptxt.textContent=tactil?'Caminá con el círculo, mirá arrastrando el dedo y pellizcá para acercar. ▲▼ cambian de piso y tocando el plano vas a ese lugar.':document.pointerLockElement===cv?'Mouse para mirar, W A S D para caminar, Shift corre, ruedita acerca. E o clic abre las puertas. Re Pág y Av Pág cambian de piso, o tocá el plano para ir a un lugar. Esc suelta el mouse.':'Hacé clic en la vista para mirar con el mouse, como en un juego. Tocá el plano de abajo para ir a un lugar. W A S D o flechas para caminar, Shift corre.';}
+function textoPaseo(){ptxt.textContent=tactil?'Con el círculo caminás (adelante y atrás) y girás (a los costados); también mirás arrastrando el dedo por la pantalla. Pellizcá para acercar. ▲▼ cambian de piso y tocando el plano vas a ese lugar.':document.pointerLockElement===cv?'Mouse para mirar, W A S D para caminar, Shift corre, ruedita acerca. E o clic abre las puertas. Re Pág y Av Pág cambian de piso, o tocá el plano para ir a un lugar. Esc suelta el mouse.':'Hacé clic en la vista para mirar con el mouse, como en un juego. Tocá el plano de abajo para ir a un lugar. W A S D o flechas para caminar, Shift corre.';}
 /* ---------- recorrido: aspecto de obra terminada (texturas y luz), puertas que se abren, zoom, minimapa y cambio de piso ---------- */
 const NIVZ=[0,2.8,5.6,8.4,11.2],NIVN=['Planta baja','1º piso','2º piso','3º piso','Terraza'];
 function ocultoPaseo(c){return /^(ladrillo|mortero$|arm$|excav$|puerta_hoja$)/.test(c)||(!ASP.inst&&/^i_(?!art|deco)/.test(c));}
@@ -622,11 +625,14 @@ function ponerTexturas(){
  Object.values(MATP).forEach(m=>{const gr=m.userData.gr,k=gr==='rev'?'revoque':(gr==='mad'?'madera':'hormigon');m.map=TXR[k]||TXP[gr==='rev'?'yeso':(gr==='mad'?'madera':'hormigon')];m.normalMap=TXR[k+'_n']||null;m.needsUpdate=true;});
  if(TXR.pulido){matPulido.map=TXR.pulido;matPulido.color.setHex(0xffffff);}else{matPulido.map=TXP.pulido;matPulido.color.setHex(0x7a7067);}matPulido.needsUpdate=true;
  if(TXR.madera){matHoja.map=TXR.madera;matHoja.normalMap=TXR.madera_n||null;matHoja.color.setHex(0xfff4ea);}else{matHoja.map=TXP.madera;matHoja.color.setHex(0xc99a68);}matHoja.needsUpdate=true;}
+/* loza blanca con brillo y acero/cromo que refleja el cielo, para los artefactos */
+const MATX={i_art:new THREE.MeshPhongMaterial({color:0xf6f6f3,specular:0x5a5a5a,shininess:90,reflectivity:.12,envMap:ENVP,combine:THREE.MixOperation,side:THREE.DoubleSide}),
+ i_art_met:new THREE.MeshPhongMaterial({color:0xc9cdd2,specular:0xffffff,shininess:120,reflectivity:.55,envMap:ENVP,combine:THREE.MixOperation,side:THREE.DoubleSide})};
 function aspectoPaseo(p){aspecto(p||ASP.real,p);}
 function aspecto(on,paseo){const act=planos();
  if(on)cargarTexturas();
- objs.forEach(o=>{const c=o.userData.cat;if(!o.isMesh||o.isInstancedMesh||!(c==='pisopul'||GRUPO_P[c]))return;
-  if(on){if(!o.userData.mat0){o.userData.mat0=o.material;uvsPaseo(o.geometry);}o.material=c==='pisopul'?matPulido:matPaseo(c);o.material.clippingPlanes=act;}
+ objs.forEach(o=>{const c=o.userData.cat;if(!o.isMesh||o.isInstancedMesh||!(c==='pisopul'||GRUPO_P[c]||MATX[c]))return;
+  if(on){if(!o.userData.mat0){o.userData.mat0=o.material;if(!MATX[c])uvsPaseo(o.geometry);}o.material=MATX[c]||(c==='pisopul'?matPulido:matPaseo(c));o.material.clippingPlanes=act;}
   else if(o.userData.mat0){o.material=o.userData.mat0;o.material.clippingPlanes=act;delete o.userData.mat0;}});
  if(on)ponerTexturas();
  objs.forEach(o=>{const m=o.material;if(!m||Array.isArray(m)||o.isInstancedMesh)return;const c=o.userData.cat,P=PAL[c];
