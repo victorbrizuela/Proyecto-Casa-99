@@ -1,0 +1,9 @@
+Texturas del recorrido virtual (achicadas y pasadas a gris para teñirlas con el color de cada material).
+
+Fotos de ambientCG (https://ambientcg.com), licencia CC0 (dominio público):
+- revoque.jpg, revoque_n.jpg: Plaster001 (revoque pintado, teñido blanco marfil en la página)
+- hormigon.jpg, hormigon_n.jpg: Concrete042A (hormigón visto)
+- madera.jpg, madera_n.jpg: Wood049 (puertas y madera del techo), girada para que la veta quede vertical
+- pulido.jpg: armada a partir de Concrete034 (manchas) y Terrazzo005 (árido), con granitos finos claros y oscuros,
+  gris pardo como la foto de referencia de Victor del 17/12/26; un paño de foto = 1 m.
+Las *_n.jpg son los normal maps (OpenGL) para el relieve.

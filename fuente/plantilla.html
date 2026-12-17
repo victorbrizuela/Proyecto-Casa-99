@@ -576,18 +576,37 @@ function uvsPaseo(g){if(g.attributes.uv&&g.userData&&g.userData.uvp)return;const
  g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.userData=g.userData||{};g.userData.uvp=1;}
 const amb=new THREE.AmbientLight(0xffffff,0);S.add(amb);
 const lampara=new THREE.PointLight(0xfff2de,0,9,1.6);S.add(lampara);
-/* piso de hormigón pulido: material brillante con reflejo (un cubo de fondo dibujado, liviano para el celular) y el brillo de la lámpara */
-const ENVP=(()=>{const cara=(a,b)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext&&c.getContext('2d');if(!x)return c;
-  const g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,64,64);return c;};
- const lado=()=>cara('#fbfaf6','#8d877c'),t=new THREE.CubeTexture([lado(),lado(),cara('#ffffff','#f4f1ea'),cara('#6f6a61','#6f6a61'),lado(),lado()]);t.needsUpdate=true;return t;})();
-const matPulido=new THREE.MeshPhongMaterial({color:0xcac8c2,specular:0x6a6a66,shininess:90,reflectivity:.2,envMap:ENVP,combine:THREE.MixOperation,side:THREE.DoubleSide});
+/* texturas reales (fotos CC0 de ambientCG, achicadas en lib/tex): se cargan al entrar al recorrido; mientras tanto, las dibujadas */
+const TXR={};let TXRpedido=false;
+const TXR_ARCH={revoque:[2,2],revoque_n:[2,2],hormigon:[1.5,1.5],hormigon_n:[1.5,1.5],pulido:[1,1],madera:[0.9,0.9],madera_n:[0.9,0.9]};   // metros por foto
+function cargarTexturas(){if(TXRpedido)return;TXRpedido=true;const ld=new THREE.TextureLoader();
+ Object.entries(TXR_ARCH).forEach(([k,[su,sv]])=>ld.load('lib/tex/'+k+'.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.set(1/su,1/sv);TXR[k]=t;ponerTexturas();}));}
+/* materiales del recorrido: revoque pintado blanco marfil, hormigón visto, hormigón pulido y madera, con relieve (normal map) y brillo */
+const MATP={};
+const GRUPO_P={muro:'rev',muro_ex:'rev',tabique:'rev',revoque:'rev',dintel:'rev',col:'rev',viga:'rev',vborde:'rev',techo_apoyo:'rev',eps:'rev',cielo_rev:'rev',cielo_sus:'rev',
+ encad:'hor',capa:'hor',maciza:'hor',vigueta:'hor',esc:'hor',zocalo:'hor',vereda:'hor',techo_mach:'mad',techo_mad:'mad'};
+const COLOR_P={cielo_rev:0xf8f4ea,cielo_sus:0xfaf7ef,muro_ex:0xf1ebdd,eps:0xe9e5dc,encad:0xd9d6d0,vigueta:0xdedbd5,zocalo:0xb4b0a9,vereda:0xd6d3cc,techo_mad:0xe0c09a};
+function matPaseo(c){if(MATP[c])return MATP[c];const gr=GRUPO_P[c];
+ const m=new THREE.MeshPhongMaterial({color:COLOR_P[c]!==undefined?COLOR_P[c]:(gr==='rev'?0xf4eddc:(gr==='mad'?0xffffff:0xeae7e1)),specular:gr==='mad'?0x1c1814:0x0c0c0c,shininess:gr==='mad'?24:6,side:THREE.DoubleSide,normalScale:new THREE.Vector2(.6,.6)});
+ m.userData.gr=gr;return MATP[c]=m;}
+const ENVP=(()=>{const cara=(a,b,vent)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext&&c.getContext('2d');if(!x)return c;
+  const g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,128,128);
+  if(vent){x.fillStyle='rgba(255,255,250,.95)';x.fillRect(vent,34,34,40);x.fillStyle='rgba(255,255,255,.55)';x.fillRect(vent+40,40,16,30);}return c;};
+ const t=new THREE.CubeTexture([cara('#e9e6df','#5d574f',20),cara('#e9e6df','#5d574f',70),cara('#ffffff','#f1ede4'),cara('#3e3a35','#3e3a35'),cara('#e9e6df','#5d574f',45),cara('#e9e6df','#5d574f')]);t.needsUpdate=true;return t;})();
+const matPulido=new THREE.MeshPhongMaterial({color:0xffffff,specular:0x8a8884,shininess:140,reflectivity:.32,envMap:ENVP,combine:THREE.MixOperation,side:THREE.DoubleSide});
+function ponerTexturas(){
+ Object.values(MATP).forEach(m=>{const gr=m.userData.gr,k=gr==='rev'?'revoque':(gr==='mad'?'madera':'hormigon');m.map=TXR[k]||TXP[gr==='rev'?'yeso':(gr==='mad'?'madera':'hormigon')];m.normalMap=TXR[k+'_n']||null;m.needsUpdate=true;});
+ if(TXR.pulido){matPulido.map=TXR.pulido;matPulido.color.setHex(0xffffff);}else{matPulido.map=TXP.pulido;matPulido.color.setHex(0x7a7067);}matPulido.needsUpdate=true;
+ if(TXR.madera){matHoja.map=TXR.madera;matHoja.normalMap=TXR.madera_n||null;matHoja.color.setHex(0xfff4ea);}else{matHoja.map=TXP.madera;matHoja.color.setHex(0xc99a68);}matHoja.needsUpdate=true;}
 function aspectoPaseo(on){
- objs.forEach(o=>{if(o.userData.cat==='pisopul'&&o.isMesh&&!o.isInstancedMesh){if(on){if(!o.userData.mat0){o.userData.mat0=o.material;uvsPaseo(o.geometry);}o.material=matPulido;}
-   else if(o.userData.mat0){o.material=o.userData.mat0;delete o.userData.mat0;}}});
- matPulido.map=TXP.pulido;matPulido.needsUpdate=true;
+ if(on)cargarTexturas();
+ objs.forEach(o=>{const c=o.userData.cat;if(!o.isMesh||o.isInstancedMesh||!(c==='pisopul'||GRUPO_P[c]))return;
+  if(on){if(!o.userData.mat0){o.userData.mat0=o.material;uvsPaseo(o.geometry);}o.material=c==='pisopul'?matPulido:matPaseo(c);}
+  else if(o.userData.mat0){o.material=o.userData.mat0;delete o.userData.mat0;}});
+ if(on)ponerTexturas();
  objs.forEach(o=>{const m=o.material;if(!m||Array.isArray(m)||o.isInstancedMesh)return;const c=o.userData.cat,P=PAL[c];
   o.children.forEach(ch=>{if(ch.isLineSegments){if(on){ch.userData.v0=ch.visible;ch.visible=false;}else if(ch.userData.v0!==undefined)ch.visible=ch.userData.v0;}});
-  if(!P||m===matPulido)return;
+  if(!P||m===matPulido||m.isMeshPhongMaterial)return;
   if(on){if(!m.userData.asp)m.userData.asp={c:m.color.getHex(),map:m.map,tr:m.transparent,op:m.opacity,dw:m.depthWrite};
    if(P[0]!==null)m.color.setHex(P[0]);
    if(P[1]&&TXP[P[1]]&&o.geometry){uvsPaseo(o.geometry);m.map=TXP[P[1]];}
@@ -598,7 +617,7 @@ function aspectoPaseo(on){
 
 /* puertas: cada hoja se arma suelta con su bisagra; E, clic o el botón la abren y la cierran; cerrada no se puede atravesar */
 const PUERTAS=[];let pApunta=null;
-const matHoja=new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide});const matManija=new THREE.MeshLambertMaterial({color:0x5b6166});
+const matHoja=new THREE.MeshPhongMaterial({color:0xffffff,specular:0x1c1814,shininess:24,side:THREE.DoubleSide});const matManija=new THREE.MeshLambertMaterial({color:0x5b6166});
 function armarPuertas(){
  objs.forEach(o=>{const u=o.userData;if(!o.isMesh||u.cat!=='puerta_hoja')return;const a=o.geometry.attributes.position.array,nT=a.length/9|0;
   const par=new Int32Array(nT);for(let t=0;t<nT;t++)par[t]=t;const raiz=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x];}return x;};const H=new Map();
@@ -614,7 +633,7 @@ function armarPuertas(){
    for(const s of [-1,1]){const mj=new THREE.Mesh(new THREE.BoxGeometry(ejeX?0.13:0.025,0.025,ejeX?0.025:0.13),matManija);   // manija de los dos lados
     const d=ancho-0.08;mj.position.set(ejeX?d-0.05:s*(esp/2+0.03),mn[1]+1.0,ejeX?s*(esp/2+0.03):d-0.05);g.add(mj);}
    S.add(g);PUERTAS.push({g,ejeX,mn,mx,cx:(mn[0]+mx[0])/2,cz:(mn[2]+mx[2])/2,ang:0,obj:0});});});
- matHoja.map=TXP.madera;matHoja.color.setHex(0xc99a68);matHoja.needsUpdate=true;}
+ ponerTexturas();}
 function sacarPuertas(){PUERTAS.forEach(p=>{S.remove(p.g);p.g.traverse(m=>{if(m.geometry)m.geometry.dispose();});});PUERTAS.length=0;pApunta=null;}
 function abrirPuerta(p){if(!p)return;if(p.obj){p.obj=0;return;}
  const n=p.ejeX?[0,1]:[1,0],s=Math.sign((PASEO.pos.x-p.cx)*n[0]+(PASEO.pos.z-p.cz)*n[1])||1,A=Math.PI*0.48;   // abre hacia el otro lado, lejos de uno
