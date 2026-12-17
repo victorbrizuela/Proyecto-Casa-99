@@ -1,0 +1,15 @@
+﻿Tema;Qué falta;Estado;Nota
+Tanques provisorios;Dónde van entre la etapa 1 y la definitiva;DECIDIDO;Victor 15-12: van apoyados arriba de la losa, sin complicarlo, porque son provisorios.
+Suelo;No hay estudio de suelos por ahora;DECIDIDO;Victor 15-12: usar los mejores datos publicados de tierra colorada. La planilla rev1 ya los usa (platea en B, bases con suelo-cemento en A).
+Infiltración;"Pozo o zanja; falta el ensayo de absorción";ABIERTO;"Victor 15-12: la napa no se ve en varios metros. Con eso se puede dimensionar; el ensayo de absorción sigue sin hacerse."
+Flujo de fondos;Pasado a las 7 etapas;DECIDIDO;Está en el libro único del 15-12 (hojas FLUJO y FLUJO APORTE), con aporte de 1,5 M y de 1 M por mes.
+Firma del calculista;Para el permiso;DECIDIDO;Victor 15-12: la tiene y va al final.
+Planillas en un solo libro;Juntar los Excel en una lista larga, con los insumos aparte;DECIDIDO;Hecho el 15-12: libro único de cómputo, presupuesto y flujo. Esta página lee de ahí.
+Hierro Ø16 del tensor C05;No está comprado ni con precio;ABIERTO;Cotizar.
+Biodigestores;Faltan 2 de los 4;ABIERTO;Sin precio (FALTANTE).
+Precios faltantes;Puerta-ventana PV2, ventana V1, portón, vidriera, techo de madera del B, membrana y vereda;ABIERTO;"Sin precio en las listas; ver la pestaña Cómputo."
+Gas;Caño Ø13 del modelo contra el mínimo Ø20 de Sigas;ABIERTO;Revisar la sección.
+Uniones de instalaciones;Uniones del modelo sin pieza real asignada;ABIERTO;Ver la planilla de uniones con pieza real.
+Vidrio de seguridad;Si las PV1 y barandas necesitan vidrio de seguridad;A VERIFICAR;
+EMSA;Factibilidad de suministro para el edificio completo;ABIERTO;El edificio completo supera los 50 kVA.
+Normativa;Altura de la casilla, cocheras, huella de escalera, incendio;ABIERTO;Ver la pestaña Normativa.

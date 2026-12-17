@@ -1,0 +1,335 @@
+﻿Id;Insumo;Unidad;Precio;Estado;Fuente y fecha;Filas;Costo en la lista
+M001;Juego de encofrado: placas fenólicas;placa;58490,0;VERIFICADO;12-10-26 Easy (nacional (precio web));1;366147,58
+M002;Juego de encofrado: puntales;un;56109,14;VERIFICADO;12-10-26 Suri SA (sin confirmar);1;448873,12
+M003;Juego de encofrado: tirantería;ml;4685,99;VERIFICADO;12-10-26 Maderwil (sin confirmar);1;764659,85
+M004;Vibrador usado;un;250000,0;SUPUESTO;simulación, hoja Supuestos (escenario corregido);1;250000,0
+M005;Andamio al arranque, 2 módulos;global;500000,0;SUPUESTO;simulación, hoja Supuestos (escenario corregido);1;500000,0
+M006;Herramienta menor y consumibles;depto;70000,0;SIN VERIFICAR;presupuesto, hoja Indirectos (sin fuente);6;1050000,0
+M007;Hormigón de limpieza bajo bases;global;250000,0;SUPUESTO;presupuesto anterior, sin desglose;1;283400,81
+M008;Cemento (bases y encadenados);bolsa;7590,0;VERIFICADO;12-10-26 Easy (nacional (precio web));1;3224734,61
+M009;Arena;m³;25000,0;DATO DE VICTOR;13-10-26 Victor (Posadas/Misiones (dato de Victor));25;1596852,82
+M010;Piedra;m³;35000,0;DATO DE VICTOR;13-10-26 Victor (Posadas/Misiones (dato de Victor));7;2613291,49
+M011;Hierro de fundación Ø6;barra;6267,75;VERIFICADO;12-10-26 NIMAT (sin confirmar);1;297866,93
+M012;Hierro de fundación Ø10;barra;16712,03;VERIFICADO;12-10-26 NIMAT (sin confirmar);1;456336,97
+M013;Hierro de fundación Ø12;barra;23835,55;VERIFICADO;12-10-26 NIMAT (sin confirmar);1;2290804,03
+M014;Hierro Ø16 del tensor de la base C05 (4Ø16);barra;;FALTANTE;sin fuente;1;0
+M015;Relleno del pozo absorbente existente (suelo-cemento compactado u hormigón pobre);m³;;FALTANTE;sin fuente;1;0
+MO01;Limpieza y preparación del terreno;día;40000,0;DATO DE VICTOR;13-10-26 Victor ($40.000 el día) (Posadas/Misiones (dato de Victor));1;40000,0
+MO02;Retroexcavadora;h;75000,0;SUPUESTO;presupuesto anterior, servicio local sin tarifa publicada;1;1007339,45
+MO03;Perfilado de pozos a pala;día;40000,0;DATO DE VICTOR;13-10-26 Victor ($40.000 el día) (Posadas/Misiones (dato de Victor));1;40000,0
+MO04;Armado de acero de fundación;día;35000,0;SIN VERIFICAR;presupuesto anterior, sin fuente;1;210000,0
+MO05;Colocación y nivelación de armaduras;global;90000,0;SIN VERIFICAR;presupuesto anterior;1;90000,0
+MO06;Hora de cuadrilla (oficial + ayudante);h;12500,0;DATO DE VICTOR;13-10-26 Victor (Posadas/Misiones (dato de Victor));43;26396358,34
+MO07;Ensayo de probetas;global;50000,0;SIN VERIFICAR;presupuesto anterior;1;50000,0
+M016;"Jabalina 5/8"" x 1,5 m con cable verde-amarillo, Genrod";un;72890,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;72890,0
+M017;Cámara de inspección para jabalina;un;;FALTANTE;sin fuente;1;0
+M018;Cable verde-amarillo 10 mm² de la barra PE a la jabalina;m;;FALTANTE;sin fuente;1;0
+M019;Tanques de biodigestor 3000BIO (4 módulos de 1.500 L, 2 equipos);un;;FALTANTE;sin fuente;1;0
+M020;Sistema de infiltración;global;;FALTANTE;sin fuente;1;0
+M021;Cámaras de inspección 60x60 (base, marco y tapa);un;59958,8;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;1;179876,4
+M022;Cámara de inspección 40x40;un;;FALTANTE;sin fuente;1;0
+M023;Colector pluvial enterrado PVC Ø110 (barras);barra;23229,3;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;1;116146,5
+M024;Colector pluvial enterrado PVC Ø160 (barras);barra;51893,6;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;1;155680,8
+M025;Bocas de desagüe pluvial 20x20 con rejilla;un;10158,6;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;1;30475,8
+M026;Ramales enterrados con tapón para el depto y el baño del local de PB;global;;FALTANTE;no está en el modelo: medir cuando se cierre la planta de PB;1;0
+M027;Termofusión Ø32: entrada de SAMSA hasta el pie del edificio (enterrada);m;4566,27;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;1;65206,34
+M028;Llave esférica Ø32 de entrada y maestra;un;24541,7;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;1;49083,4
+MO08;Zanjeo, cama de arena y tapado (red enterrada);m;;FALTANTE;se puede aprovechar la retro de las bases;1;0
+MO09;Plomero: red general enterrada, biodigestores y tanques provisorios;global;;FALTANTE;sin fuente;1;0
+M029;Cama de arena 5 cm bajo cada módulo de biodigestor;un;;FALTANTE;sin fuente;1;0
+M030;Acceso 60x60 a nivel de piso sobre cada módulo de biodigestor;un;;FALTANTE;sin fuente;1;0
+M031;Tapa Ø25 (llega desde el medidor);un;;FALTANTE;sin fuente;1;0
+M032;Cupla Ø110 PP doble enchufe (módulo a módulo);un;;FALTANTE;sin fuente;1;0
+M033;Codo 87°30' M-H Ø110 PP;un;;FALTANTE;sin fuente;5;0
+M034;Codo 45° M-H Ø110 PP;un;3700,0;VERIFICADO (web);12-12-26 Easy web (Tubohogar);6;77700,0
+M035;Cupla Ø110;un;;FALTANTE;sin fuente;1;0
+M036;Codo 45° Ø110;un;3700,0;VERIFICADO (web);12-12-26 Easy web (Tubohogar);2;51800,0
+M037;Ramal 45° Ø110x110;un;10340,0;VERIFICADO;12-10-26 Centro de Materiales (Gaona no lo publica);1;10340,0
+M038;Tapón Ø110;un;;FALTANTE;sin fuente;1;0
+M039;Caño PP Ø110, barra 4 m (cloaca);barra;23229,3;SUPUESTO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;1;46458,6
+M040;Caño PVC Ø110, barra 4 m (cloaca);barra;23229,3;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;7;696879,0
+M041;Caño PP Ø110, barra 4 m (efluente tratado);barra;23229,3;SUPUESTO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;1;69687,9
+M042;Caño PP Ø110, barra 4 m (infiltración);barra;23229,3;SUPUESTO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;1;116146,5
+M043;Caño PP perforado Ø110, barra 4 m (infiltración);barra;23229,3;SUPUESTO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;1;92917,2
+M044;Caño PVC Ø110, barra 4 m (previsión cloaca);barra;23229,3;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;1;69687,9
+M045;Codo 87°30' Ø110;un;;FALTANTE;sin fuente;3;0
+M046;Codo 87°30' con base Ø110;un;;FALTANTE;sin fuente;1;0
+M047;Caño PVC Ø110, barra 4 m (pluvial);barra;23229,3;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;6;394898,1
+M048;Cemento (H21 hecho en obra);bolsa;7590,0;VERIFICADO;12-10-26 Easy (nacional (precio web));6;6108760,03
+M049;Reposición de placas fenólicas (2 por planta de 161 m²);placa;58490,0;VERIFICADO;12-10-26 Easy (nacional (precio web));6;565603,73
+M050;Clavos, alambre y desmoldante;global;180000,0;SIN VERIFICAR;presupuesto anterior;6;871192,25
+M051;Hierro Ø6 (kg medidos ÷ 0.222 kg/m ÷ 12 m);barra;6267,75;VERIFICADO;12-10-26 NIMAT (sin confirmar);6;2939536,2
+M052;Hierro Ø8 (kg medidos ÷ 0.395 kg/m ÷ 12 m);barra;10693,44;VERIFICADO;12-10-26 NIMAT (sin confirmar);6;440677,71
+M053;Hierro Ø10 (kg medidos ÷ 0.617 kg/m ÷ 12 m);barra;16712,03;VERIFICADO;12-10-26 NIMAT (sin confirmar);6;3710025,96
+M054;Hierro Ø12 (kg medidos ÷ 0.888 kg/m ÷ 12 m);barra;23835,55;VERIFICADO;12-10-26 NIMAT (sin confirmar);6;9268984,82
+M055;Hierro Ø4,2 (malla o estribos de losa);barra 12 m;;FALTANTE;sin fuente;6;0
+M056;Alambre de atar y separadores;kg;9000,0;SIN VERIFICAR;presupuesto anterior, sin fuente;6;1318412,51
+M057;Viguetas pretensadas;ml;3813,95;VERIFICADO;12-10-26 El Amigo (sin confirmar);5;3707845,91
+M058;Bovedillas EPS;un;6450,0;DATO DE VICTOR;11-12-26 Victor (Posadas/Misiones (dato de Victor));5;8455950,0
+M059;Hormigón H30 elaborado, capa de compresión;m³;263175,54;VERIFICADO;12-10-26 Materiales Moreno (Buenos Aires (no hay precio de Posadas));5;9534849,81
+M060;Macrofibra estructural;kg;15928,72;VERIFICADO;12-10-26 Gili y Cía (sin confirmar);5;2654680,53
+M061;"Caño Ø32 (1 1/4"") del montante y líneas a A1, A2 y TSG";m;;FALTANTE;sin fuente;1;0
+M062;Caño Ø40 de reserva para E2 y E3 (2 caños hasta la losa +5,60);m;;FALTANTE;sin fuente;1;0
+M063;"Caño corrugado 3/4"" x 25 m, parte de techo (losa +5,60 y escalera)";rollo;13590,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;61155,0
+M064;Caja octogonal de embutir (10 bocas de techo + 2 de escalera);un;595,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;7140,0
+M065;"Caño corrugado 3/4"" de techo del local y de los comunes de PB bajo el bloque A";m;932,91;VERIFICADO;12-10-26 Electricidad MAVA, presupuesto anterior;1;43305,68
+M066;Cajas octogonales de techo del local (4) y de los comunes bajo el A (4);un;540,0;VERIFICADO;12-10-26 Electro Misiones (Posadas);1;4320,0
+M067;Camisa Ø125 para pase de caño por la losa;un;;SIN COSTO;sale de recortes de barras;5;0
+M068;Camisa Ø55 para pase de caño por la losa;un;;SIN COSTO;sale de recortes de barras;4;0
+M069;Camisa Ø65 para pase de caño por la losa;un;;SIN COSTO;sale de recortes de barras;5;0
+M070;Camisa Ø78 para pase de caño por la losa;un;;SIN COSTO;sale de recortes de barras;5;0
+M071;Boca de desagüe de balcón Ø63;un;;FALTANTE;sin fuente;4;0
+M072;Codo 87°30' Ø63;un;;FALTANTE;sin fuente;4;0
+M073;Caño PVC Ø63, barra 4 m (pluvial);barra;12559,4;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;4;50237,6
+M074;Ramal 87°30' 110x110 PP (montante);un;;FALTANTE;sin fuente;4;0
+M075;Ramal 45° 63x63 PP (en la montante);un;;FALTANTE;sin fuente;4;0
+M076;Codo 45° M-H Ø63 PP;un;;FALTANTE;sin fuente;5;0
+M077;Ramal 45° 110x63 PP;un;5078,95;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;4;106657,95
+M078;Pileta de patio poliangular 7 entradas Ø40 a 45°, salida 63 (con prolongación hasta el piso);un;;FALTANTE;sin fuente;4;0
+M079;Ramal 45° 63x50 PP;un;;FALTANTE;sin fuente;4;0
+M080;Codo 87°30' M-H Ø40 PP;un;;FALTANTE;sin fuente;6;0
+M081;Codo 45° M-H Ø40 PP;un;1500,0;VERIFICADO (web);11-11-26 Easy web;4;67500,0
+M082;Codo 87°30' M-H Ø50 PP;un;;FALTANTE;sin fuente;4;0
+M083;Ramal 45° 63x63 PP;un;;FALTANTE;sin fuente;2;0
+M084;Pileta de patio 4 entradas Ø50 salida 63 (tapa ciega: boca de acceso) + cupla reducción 50x40 en la entrada Ø40;un;;FALTANTE;sin fuente;2;0
+M085;Caño PVC Ø63, barra 4 m (ventilación);barra;12559,4;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;6;175831,6
+M086;Caño PVC Ø40, barra 4 m (cloaca);barra;8000,76;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;6;152014,44
+M087;Caño PVC Ø50, barra 4 m (cloaca);barra;;FALTANTE;sin fuente;6;0
+M088;Caño PVC Ø63, barra 4 m (cloaca);barra;12559,4;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;4;163272,2
+M089;Techo provisorio sobre la losa +5,60 del A (SikaTop);m²;16881,77;VERIFICADO;14-12-26 Rex (sin stock al consultar) (sin confirmar);1;1430223,55
+M090;Cordones del techo provisorio, parte del A;global;110000,0;SUPUESTO;14-12-26 definición de la etapa 1 (14-12-26);1;56100,0
+M091;Bajadas pluviales hasta +5,60, parte del A;global;230000,0;SUPUESTO;14-12-26 definición de la etapa 1 (14-12-26);1;117300,0
+M092;Tanque de 1.100 L provisorio, apoyado sobre la losa del 1º del A;un;318800,0;VERIFICADO;12-10-26 Easy (nacional (precio web));1;637600,0
+M093;Tapa y escotilla de la escalera en el 1º;global;246676,0;ESTIMADO;14-12-26 definición de la etapa 1 (14-12-26);1;246676,0
+M094;Escalera metálica PB → 1º;un;1120090,42;PAQUETE (presupuesto);13-10-26 presupuesto, hoja Escalera (4 escaleras: PB-1, 1-2, 2-3 y a la azotea) (precios Ropelato, Serrano, Insuma y otros);1;1120090,42
+M095;Ladrillo hueco del 12;un;300,0;DATO DE VICTOR;13-10-26 Victor (Misiones, producción local (dato de Victor));6;2671293,02
+M096;Klaukol Rapibrick, muro del 12;kg;1204,57;VERIFICADO;12-10-26 Ceramisur (sin confirmar);6;1870805,62
+M097;Ladrillo hueco del 8;un;300,0;DATO DE VICTOR;13-10-26 Victor (Misiones, producción local (dato de Victor));6;1489605,0
+M098;Klaukol Rapibrick, muro del 8;kg;1204,57;VERIFICADO;12-10-26 Ceramisur (sin confirmar);6;1043229,8
+MO10;Hora de oficial;h;7500,0;DATO DE VICTOR;13-10-26 Victor (Posadas/Misiones (dato de Victor));37;5160224,41
+MO11;Hora de ayudante;h;5000,0;DATO DE VICTOR;13-10-26 Victor (Posadas/Misiones (dato de Victor));20;991999,8
+M099;Cemento;bolsa;7590,0;VERIFICADO;12-10-26 Easy (nacional (precio web));18;1099868,08
+M100;Cal;bolsa;8850,0;VERIFICADO;12-10-26 Ropelato (sin confirmar);6;646935,31
+M101;Stopkal;L;58900,0;VERIFICADO;12-10-26 Easy (nacional (precio web));6;75382,28
+M102;HPMC;kg;30000,0;SIN VERIFICAR;presupuesto anterior, sin precio publicado;6;134696,15
+M103;Microfibra;kg;37166,67;VERIFICADO;12-10-26 Tecnotech (sin confirmar);6;337105,12
+M104;Hidrófugo;balde;29900,0;VERIFICADO;12-10-26 Easy (nacional (precio web));6;34983,28
+M105;Impermeabilizante de muro exterior;balde;203168,0;VERIFICADO;12-10-26 Rex (sin confirmar);6;1249485,39
+M106;Puertas-ventana PV1 de hierro, materiales;un;277892,0;VERIFICADO;21-09-26 despiece propio (Insuma, Herrabox, Easy y otros) (sin confirmar);3;2501028,0
+M107;Puertas de entrada de chapa;un;169142,0;VERIFICADO;12-10-26 Aberturas Torri (sin confirmar);6;2537130,0
+M108;Puertas placa interiores;un;123483,67;VERIFICADO;12-10-26 Gili y Cía (sin confirmar);6;5186314,14
+M109;"Caño epoxi 1/2"" garrafa del palier a la cocina";m;8871,88;VERIFICADO (web);11-12-26 Easy web (Revestubo, tramo 3,20 m);6;1240821,14
+M110;"Codo 90° epoxi 1/2""";un;3600,0;VERIFICADO (web);11-11-26 Easy web;6;313200,0
+M111;Conducto de ventilación de baño;m;;FALTANTE;sin fuente;6;0
+M112;Conducto de campana 10x10;m;;FALTANTE;sin fuente;6;0
+M113;Caja de toma y protección 420x420x210 homologada EMSA;un;;FALTANTE;sin fuente;1;0
+M114;Interruptor compacto tripolar 3x40 A en caja moldeada;un;;FALTANTE;sin fuente;1;0
+M115;Gabinete de entrada modular EMSA (barras Cu 20x4);un;;FALTANTE;sin fuente;1;0
+M116;Columna de medición colectiva para 4 monofásicos EMSA;un;;FALTANTE;sin fuente;1;0
+M117;Caja de embutir 22 módulos para el tablero de cada depto;un;;FALTANTE;sin fuente;1;0
+M118;"Caño corrugado 3/4"" x 25 m, parte en muros";rollo;13590,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;61155,0
+M119;Caja rectangular liviana galvanizada (tomas, llaves, portero, TSG);un;890,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;29370,0
+M120;Caja cuadrada 100x100 liviana (termotanque, aire y pases);un;2690,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;21520,0
+M121;Prolongación provisoria de las ventilaciones sobre el techo provisorio;global;8947,17;VERIFICADO;12-10-26 Sanitarios Gaona (barras);1;8947,17
+M122;PROVISORIO: soporte de los caños de agua Ø40 y Ø25 (subida a la ducha de A1) donde cruzan la zona de la pasarela;global;;FALTANTE;sin fuente;1;0
+M123;Sombrerete;un;;FALTANTE;sin fuente;2;0
+M124;"Codo 90° 1/2"" (Sigas Ø20)";un;;SÓLO SI EL GAS VA EN TERMOFUSIÓN;catálogo Sigas (sin precio);6;0
+M125;"Tee 1/2"" (Sigas Ø20)";un;;SÓLO SI EL GAS VA EN TERMOFUSIÓN;catálogo Sigas (sin precio);6;0
+M126;"Llave de paso de gas 1/2"" (Sigas Ø20)";un;;SÓLO SI EL GAS VA EN TERMOFUSIÓN;catálogo Sigas (sin precio);6;0
+M127;Llave de paso de termofusión;un;21300,0;VERIFICADO (web);05-12-26 Easy web;6;3322800,0
+M128;"Conector para tanque 1 1/2"" (salida) — va con la llave";un;;FALTANTE;sin fuente;1;0
+M129;Llave de paso esférica Ø25 depto A1;un;;FALTANTE;sin fuente;3;0
+M130;Codo 90° Ø20 termofusión;un;961,71;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;6;227925,27
+M131;"Unión con inserto metálico rosca hembra Ø20 x 1/2"" (boca de artefacto)";un;;FALTANTE;sin fuente;6;0
+M132;Tee Ø20 termofusión;un;310,85;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;6;31706,7
+M133;Codo 90° Ø25 termofusión;un;2200,0;VERIFICADO (web);11-12-26 Easy web;8;178200,0
+M134;Codo 90° Ø25 termofusión + buje reducción 25x20;un;;FALTANTE;sin fuente;6;0
+M135;Codo 90° Ø50 termofusión + buje reducción 50x40;un;;FALTANTE;sin fuente;1;0
+M136;Tee reducción central 50x25 termofusión;un;;FALTANTE;sin fuente;3;0
+M137;Codo 90° Ø40 termofusión;un;2655,51;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;6;39832,65
+M138;Tee reducción central 40x25 termofusión;un;;FALTANTE;sin fuente;6;0
+M139;Llave de paso esférica Ø25 depto A2;un;;FALTANTE;sin fuente;3;0
+M140;Tee reducción central 25x20 + buje reducción 25x20 en la salida chica del pasante;un;;FALTANTE;sin fuente;3;0
+M141;Tapa hembra termofusión Ø40;un;4300,0;VERIFICADO (web);14-10-26 Easy web (copia guardada de la página);3;12900,0
+M142;Caño PPR termofusión Ø20 (agua caliente);m;1939,45;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;6;182085,26
+M143;Caño PPR termofusión Ø20 (agua fría);m;1939,45;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;6;251463,27
+M144;Caño PPR termofusión Ø25 (agua fría);m;2820,31;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;7;364245,86
+M145;Caño PPR termofusión Ø40 (agua fría);m;7488,77;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;6;123317,58
+M146;Caño PPR termofusión Ø50 (agua fría);m;;FALTANTE;sin fuente;4;0
+M147;Llave de paso esférica Ø50 salida de tanque;un;;FALTANTE;sin fuente;2;0
+M148;Codo 90° Ø50 termofusión;un;;FALTANTE;sin fuente;2;0
+M149;Tee Ø50 termofusión;un;;FALTANTE;sin fuente;2;0
+M150;Llave de paso esférica Ø50 general provisoria;un;;FALTANTE;sin fuente;1;0
+M151;Codo 90° Ø50;un;;FALTANTE;sin fuente;1;0
+M152;Codo 90° Ø25;un;2200,0;VERIFICADO (web);11-12-26 Easy web;1;2200,0
+M153;Tee Ø25 termofusión;un;;FALTANTE;sin fuente;2;0
+M154;Flotante Ø25 (entrada al tanque);un;13769,7;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;2;82618,2
+M155;Caño PPR termofusión Ø50 (agua fría provisoria (tanques e1));m;;FALTANTE;sin fuente;1;0
+M156;Caño PPR termofusión Ø25 (agua fría provisoria (tanques e1));m;2820,31;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;1;18893,26
+M157;Pulidora;un;2076794,0;VERIFICADO;ago-26 Turbión (web del fabricante) (nacional (precio web));1;2076794,0
+M158;Metales de desbaste grano 30 y 60;juego;193491,0;VERIFICADO;13-10-26 Turbión (web del fabricante) (nacional (precio web));1;386982,0
+M159;Discos resinoides 120/200/400;juego;37518,0;VERIFICADO;13-10-26 Turbión (web del fabricante) (nacional (precio web));1;112554,0
+M160;Viguetas y EPS pintados de negro: látex;balde;106515,0;VERIFICADO;12-10-26 Pinturerías Sagitario (sin confirmar);5;317411,85
+M161;Entonador o látex negro;L;;FALTANTE;sin fuente;5;0
+M162;Placa de yeso donde pasan caños;m²;5798,61;VERIFICADO;13-12-26 Easy (nacional (precio web));5;255602,73
+M163;Tirantería como listón;ml;4685,99;VERIFICADO;12-10-26 Maderwil (sin confirmar);5;334439,12
+M164;Masilla, cinta y tornillos;m²;;FALTANTE;sin fuente;5;0
+M165;Látex sobre placa;balde;106515,0;VERIFICADO;12-10-26 Pinturerías Sagitario (sin confirmar);5;43671,51
+M166;Endurecedor de litio;L;12991,9;VERIFICADO;13-10-26 Turbión (web del fabricante) (nacional (precio web));6;1132244,26
+M167;Sellador;L;10064,35;VERIFICADO;13-10-26 Turbión (web del fabricante) (nacional (precio web));6;548003,9
+M168;Discos para corte de juntas;un;40408,0;VERIFICADO;13-10-26 Ropelato (sin confirmar);6;40002,67
+M169;Reposición de discos resinoides;juego;37518,0;VERIFICADO;13-10-26 Turbión (web del fabricante) (nacional (precio web));6;50649,75
+M170;Cerámica de pared;m²;16226,79;VERIFICADO;13-10-26 Easy (nacional (precio web));6;3158869,21
+M171;Adhesivo impermeable;bolsa;22596,0;VERIFICADO;13-10-26 Easy (nacional (precio web));6;799898,92
+M172;Pastina;kg;7093,1;VERIFICADO;13-10-26 Easy (con 30 % off) (nacional (precio web));6;376643,46
+M173;Hidrófugo (1 kg);balde;29900,0;VERIFICADO;12-10-26 Easy (nacional (precio web));6;44850,0
+M174;Portarrejilla;un;5596,26;VERIFICADO;12-10-26 Sanitarios Gaona (sin confirmar);6;83943,9
+M175;Látex en paredes interiores;balde;106515,0;VERIFICADO;12-10-26 Pinturerías Sagitario (sin confirmar);6;1408123,8
+M176;Fijador;balde;73773,0;SIN VERIFICAR;presupuesto anterior, sin fuente;6;486153,03
+M177;Rodillos, pinceles y varios;global;60000,0;SIN VERIFICAR;presupuesto anterior;6;180000,0
+M178;Tubo 20x20 (reja de tubo);barra;18364,0;VERIFICADO;13-10-26 Ropelato (sin confirmar);6;2671961,86
+M179;Gabinete de garrafa en el palier, con rejillas;un;;FALTANTE;sin fuente;6;0
+MO12;Gasista matriculado: instalación, prueba y aprobación de los deptos de la etapa;global;;FALTANTE;sin fuente;6;0
+M180;Termotanque eléctrico 50 L;un;377996,0;VERIFICADO (web);03-12-26 Easy web (lista $419.995);6;5669940,0
+M181;Inodoro con depósito;un;319320,0;VERIFICADO;12-10-26 Sanitarios Bonomi;6;4789800,0
+M182;Lavatorio con columna;un;130800,0;VERIFICADO (web);11-12-26 Easy web ($73.300 + $57.500);6;1962000,0
+M183;Grifería de baño (lavatorio y ducha);juego;287075,0;VERIFICADO;12-10-26 Casa Manrique;6;4306125,0
+M184;Mesada de acero 1,60 con bacha;un;260200,0;VERIFICADO (web);11-12-26 Easy web;6;3903000,0
+M185;Grifería de cocina;un;111227,0;VERIFICADO;12-10-26 Merlino;6;1668405,0
+M186;Llave de gas bajo mesada;un;19000,0;VERIFICADO (web);25-10-26 Easy web;6;285000,0
+M187;Cable Cu XLPE 4x10 mm² de caja de toma a gabinete;m;;FALTANTE;sin fuente;1;0
+M188;Cable de acometida (sección según factibilidad EMSA);global;;FALTANTE;sin fuente;1;0
+M189;Fusibles NH de acometida (si EMSA los pide);global;;FALTANTE;sin fuente;1;0
+M190;Cable unipolar 6 mm² marrón;m;;FALTANTE;sin fuente;1;0
+M191;Cable unipolar 6 mm² celeste;m;;FALTANTE;sin fuente;1;0
+M192;Cable unipolar 6 mm² verde-amarillo;m;;FALTANTE;sin fuente;1;0
+M193;Gabinete plástico DIN de superficie 12 módulos (TSG), Genrod;un;30190,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;30190,0
+M194;Interruptor diferencial 2x40 A 30 mA, SICA;un;47000,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;141000,0
+M195;Interruptor termomagnético 2x10 A, Genrod;un;15090,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;60360,0
+M196;Interruptor termomagnético 2x16 A, Genrod;un;15090,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;135810,0
+M197;Protector de tensión monofásico para riel DIN 40 A;un;;FALTANTE;sin fuente;1;0
+M198;Cable unipolar 1,5 mm² marrón x 100 m, Pirastic;rollo;89290,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;178580,0
+M199;Cable unipolar 1,5 mm² celeste x 100 m, Pirastic;rollo;75896,5;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;75896,5
+M200;Cable unipolar 2,5 mm² marrón x 100 m, Pirastic;rollo;141690,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;141690,0
+M201;Cable unipolar 2,5 mm² celeste x 100 m, Pirastic;rollo;141690,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;141690,0
+M202;Cable unipolar 2,5 mm² verde-amarillo x 100 m, Pirastic;rollo;141690,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;283380,0
+M203;Llave 1 punto 10 A armada (o módulo + bastidor del acopio);un;7190,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;71900,0
+M204;Toma doble 10 A armada (o 2 módulos + bastidor del acopio);un;8090,0;VERIFICADO (web);15-12-26 Easy web (sin confirmar en Posadas);1;145620,0
+M205;Toma 20 A para termotanque y aire;un;;FALTANTE;sin fuente;1;0
+M206;Automático de escalera o sensor de movimiento (TSG);un;;FALTANTE;sin fuente;1;0
+M207;Luces de emergencia: palier del 1º y PB;un;23200,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;1;69600,0
+MO13;Mano de obra de plomero;depto;200000,0;SIN VERIFICAR;presupuesto anterior, Inst Sanitaria (cotización sin fuente);6;3000000,0
+M208;Cocina con horno a gas envasado;un;;FALTANTE;sin fuente;6;0
+M209;Bajo mesada;un;196000,0;VERIFICADO;12-10-26 Dual Equipamientos;6;2940000,0
+M210;Placard de dormitorio;un;337000,0;VERIFICADO;12-10-26 Muebles Hedi;6;5055000,0
+M211;Resto del andamio, 4 módulos;global;2200000,0;SUPUESTO;simulación, hoja Supuestos (escenario corregido);1;2200000,0
+M212;"Caño corrugado 3/4"", parte de techo embutida en la losa";m;932,91;VERIFICADO;12-10-26 Electricidad MAVA, presupuesto anterior;4;366838,87
+M213;Caja octogonal (bocas de techo);un;540,0;VERIFICADO;12-10-26 Electro Misiones (Posadas);5;25380,0
+M214;"Palier del piso: caño 3/4"" de techo, embutido en la losa";m;932,91;VERIFICADO;12-10-26 Electricidad MAVA, presupuesto anterior;2;24162,37
+M215;Palier del piso: cajas octogonales;un;540,0;VERIFICADO;12-10-26 Electro Misiones (Posadas);2;4320,0
+M216;Escalera metálica 1º → 2º;un;1120090,42;PAQUETE (presupuesto);13-10-26 presupuesto, hoja Escalera (4 escaleras: PB-1, 1-2, 2-3 y a la azotea) (precios Ropelato, Serrano, Insuma y otros);1;1120090,42
+M217;"Caño corrugado 3/4"", parte en muros";m;932,91;VERIFICADO;12-10-26 Electricidad MAVA, presupuesto anterior;4;312412,9
+M218;Caja rectangular 5x10 (llaves y tomas);un;705,0;VERIFICADO;12-10-26 Electro Misiones (Posadas);5;102930,0
+M219;Caja cuadrada 10x10 (aire y termotanque);un;1590,0;VERIFICADO (web);11-12-26 Easy web (Genrod);5;41340,0
+M220;Caño Ø32 del alimentador de cada unidad;m;2179,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;6;709264,5
+M221;"Palier del piso: caño 3/4"" en muros";m;932,91;VERIFICADO;12-10-26 Electricidad MAVA, presupuesto anterior;2;24162,37
+M222;Cupla Ø50 termofusión (cuando se saca el codo de empalme en E2);un;;FALTANTE;sin fuente;1;0
+M223;Tee reducción central 50x40 termofusión;un;;FALTANTE;sin fuente;2;0
+M224;Tablero seccional del depto;un;134271,0;VERIFICADO;12-10-26 Electro Misiones (Posadas) y Easy, presupuesto anterior;5;1745523,0
+M225;Bastidor + tapa;un;3168,0;VERIFICADO;12-10-26 Electro Misiones (Posadas);5;544896,0
+M226;Módulo interruptor 10 A;un;3153,0;VERIFICADO;12-10-26 Electro Misiones (Posadas);5;148191,0
+M227;Módulo toma 10 A;un;3546,0;VERIFICADO;12-10-26 Electro Misiones (Posadas);5;351054,0
+M228;Módulo toma 20 A;un;5290,0;VERIFICADO (web);26-11-26 Easy web;5;137540,0
+M229;Portero eléctrico;un;75000,0;SIN VERIFICAR;valor de reserva de Victor, sin fuente;5;975000,0
+M230;Cable 1,5 mm² (luces);m;602,6;VERIFICADO;12-10-26 Electricidad MAVA;5;414709,32
+M231;Cable 2,5 mm² (tomas y tierra);m;956,58;VERIFICADO;12-10-26 Electricidad MAVA;5;2148478,68
+M232;Cable 6 mm² del alimentador (3 conductores);m;2439,05;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;6;2378073,75
+M233;Térmica 2x25 A principal de cada unidad;un;15108,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;6;226620,0
+M234;Diferencial 300 mA de cada unidad (EMSA);un;;FALTANTE;sin fuente;6;0
+M235;Caja para medidor monofásico EMSA;un;17135,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;6;257025,0
+M236;Palier del piso: cable 1,5 mm²;m;602,6;VERIFICADO;12-10-26 Electricidad MAVA;2;102803,56
+M237;Luces de emergencia del palier;un;23200,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;2;92800,0
+M238;Pulsadores de palier;un;;FALTANTE;sin fuente;2;0
+M239;Caño PVC Ø50, barra 4 m (pluvial);barra;;FALTANTE;sin fuente;1;0
+M240;Parapeto, caja de escalera, puerta, pedestal y revoques;global;2044826,4;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, INSTALACIONES DETALLE filas 115-121 (varios);1;2044826,4
+M241;Escaleras metálicas 2º → 3º y 3º → azotea;un;1120090,42;PAQUETE (presupuesto);13-10-26 presupuesto, hoja Escalera (4 escaleras: PB-1, 1-2, 2-3 y a la azotea) (precios Ropelato, Serrano, Insuma y otros);1;2240180,84
+M242;"Terraza: caño 3/4""";m;932,91;VERIFICADO;12-10-26 Electricidad MAVA, presupuesto anterior;1;47018,66
+M243;Terraza: cajas octogonales;un;540,0;VERIFICADO;12-10-26 Electro Misiones (Posadas);1;2700,0
+M244;Cupla Ø25 termofusión (cuando se corta la subida en E3);un;;FALTANTE;sin fuente;1;0
+M245;Membrana de azotea;global;876134,1;PAQUETE (presupuesto);12-10-26 presupuesto, RESUMEN fila 39 (membrana Easy) (nacional (precio web));1;876134,1
+M246;Bomba presurizadora (hace falta para el 3º);un;692999,0;VERIFICADO;12-10-26 Rex (sin confirmar);1;692999,0
+M247;"Tanques definitivos de 1.100 L (2 más; los 2 provisorios suben a la azotea)";un;318800,0;VERIFICADO;12-10-26 Easy (nacional (precio web));1;637600,0
+M248;Terraza: cable 1,5 mm²;m;602,6;VERIFICADO;12-10-26 Electricidad MAVA;1;52185,16
+M249;Terraza: cable 2,5 mm²;m;956,58;VERIFICADO;12-10-26 Electricidad MAVA;1;80448,38
+M250;Terraza: cajas IP65 y tomas exteriores;un;5088,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;1;15264,0
+M251;Terraza: tomas para cajas exteriores;un;3655,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;1;10965,0
+M252;Tablero de terraza;un;104917,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;1;104917,0
+M253;Luz de emergencia de terraza;un;23200,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;1;23200,0
+M254;Embudos de la azotea del A;un;30000,0;SIN VERIFICAR;presupuesto anterior, hoja Pluviales (sin fuente);1;60000,0
+MO14;Hora de cuadrilla (oficial + ayudante);h;12500,0;DATO DE VICTOR;13-10-26 Victor (equipo oficial + ayudante);2;82250,0
+M255;A DEFINIR: bomba para subir el agua a los tanques sin cisterna;un;;A DEFINIR;sin fuente;1;0
+M256;Llave de paso esférica Ø50 general;un;;FALTANTE;sin fuente;1;0
+M257;"Caño corrugado 3/4"" de techo del pasillo vehicular y las cocheras";m;932,91;VERIFICADO;12-10-26 Electricidad MAVA, presupuesto anterior;1;32483,93
+M258;Cajas octogonales de techo del pasillo vehicular y las cocheras;un;540,0;VERIFICADO;12-10-26 Electro Misiones (Posadas);1;3240,0
+M259;Boca de desagüe ducha Ø40 vertical;un;;FALTANTE;sin fuente;2;0
+M260;Ramal 45° 110x63 PP (en la montante);un;5078,95;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;2;30473,7
+M261;Codo 87°30' M-H Ø63 PP;un;;FALTANTE;sin fuente;2;0
+M262;Puertas-ventana plegadizas PV2 de 6 hojas (balcones B1, B2, B3);un;;FALTANTE;sin fuente;3;0
+M263;Ventanas de hierro V1 de una hoja;un;;FALTANTE;sin fuente;3;0
+M264;Tee reducción central 40x25 + buje reducción 40x25 en la salida chica del pasante;un;;FALTANTE;sin fuente;3;0
+M265;Llave de paso esférica Ø25 depto B1;un;;FALTANTE;sin fuente;3;0
+M266;Llave de paso esférica Ø25 depto B2;un;;FALTANTE;sin fuente;3;0
+M267;Llave de paso esférica Ø25 depto B3;un;;FALTANTE;sin fuente;3;0
+M268;Extractor de baño con conducto;un;85000,0;SIN VERIFICAR;presupuesto anterior, hoja INSUMOS (sin fuente);3;765000,0
+M269;Columna de medición para los usuarios del B (EMSA);un;;FALTANTE;sin fuente;1;0
+M270;Muros de cierre bajo el techo: ladrillo del 12;un;300,0;DATO DE VICTOR;13-10-26 Victor (Misiones, producción local (dato de Victor));1;74691,0
+M271;Muros de cierre: Rapibrick;kg;1204,57;VERIFICADO;12-10-26 Ceramisur (sin confirmar);1;52302,43
+M272;Chapa ondulada C25 1,10 x 4,50 (93 m² en planta, 2 filas);un;83090,0;VERIFICADO;14-12-26 Easy (nacional (precio web));1;1827980,0
+M273;Madera: 17 cabios 2x6, 3 soleras 3x3, clavaderas y machimbre;global;;FALTANTE;sin fuente;1;0
+M274;Membrana bajo chapa, cenefas y canaleta;global;;FALTANTE;sin fuente;1;0
+M275;"Caño corrugado 3/4"" (techo liviano: va por el cielorraso)";m;932,91;VERIFICADO;12-10-26 Electricidad MAVA, presupuesto anterior;1;193709,43
+M276;Canaleta de chapa del techo del B;ml;7323,0;VERIFICADO;12-10-26 presupuesto anterior, hoja Pluviales (GEA Zinguería);1;74694,6
+M277;Embudo de la canaleta del B;un;30000,0;SIN VERIFICAR;presupuesto anterior, hoja Pluviales (sin fuente);1;30000,0
+M278;Cisterna;global;;FALTANTE;sin fuente;1;0
+M279;"Caño corrugado 3/4"" de techo del depto de PB";m;932,91;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;21652,84
+M280;Ventana del depto al fondo (PV1);un;277892,0;VERIFICADO;21-09-26 despiece propio (Insuma, Herrabox, Easy y otros) (sin confirmar);1;277892,0
+M281;Puertas de chapa: depto, depósito y palier;un;169142,0;VERIFICADO;12-10-26 Aberturas Torri (sin confirmar);1;507426,0
+M282;Puertas placa de baño;un;123483,67;VERIFICADO;12-10-26 Gili y Cía (sin confirmar);1;246967,34
+M283;Vidriera del local, 6,00 m;un;;FALTANTE;sin fuente;1;0
+M284;Portón de acceso vehicular;un;;FALTANTE;sin fuente;1;0
+M285;"Caño corrugado 3/4"" de PB, parte en muros";m;932,91;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;97442,45
+M286;Cajas de PB (rectangulares, cuadradas y las 4 octogonales del depto);un;671,68;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;21493,76
+M287;Termofusión Ø25: bajadas y alimentación de PB;m;2820,31;VERIFICADO;12-10-26 Sanitarios Gaona (Posadas), presupuesto anterior hoja INSUMOS;1;62187,84
+M288;muros del 12 y del 8 (precio por m² del rubro);m²;16273,7;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;1642504,54
+M289;revoque (precio por m² del rubro);m²;3930,26;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;850154,54
+M290;azotado hidrófugo de 2 baños y cocina;m²;2134,15;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;78109,89
+M291;impermeabilización de frente y contrafrente;m²;10158,4;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;203168,0
+M292;pulido del piso, consumibles;m²;4062,3;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;268924,26
+M293;cerámicos de 2 baños;m²;24496,6;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;646710,24
+M294;pintura de paredes y cielorraso;m²;1896,52;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;775107,72
+M295;dinteles;un;13219,34;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;79316,04
+M296;baño del local (inodoro, lavatorio y grifería);global;737195,12;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;737195,12
+M297;herramienta menor y consumibles;global;350000,0;SIN VERIFICAR;12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;350000,0
+M298;Contrapiso sobre terreno;m²;29754,62;PAQUETE (presupuesto);12-10-26 presupuesto, Terminaciones fila 15 (cemento Easy, arena y piedra de Victor);1;1969755,84
+M299;Vereda, rampa y escalera de vereda;global;;FALTANTE;sin fuente;1;0
+M300;sanitaria del depto y del baño del local;unidad;638704,3;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;1277408,6
+M301;cable 1,5 mm²;m;602,6;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;195784,74
+M302;cable 2,5 mm²;m;956,57;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;345895,71
+M303;cable 4 mm²;m;1122,59;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;39627,43
+M304;módulos con bastidor y tapa;un;6806,65;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;190586,2
+M305;tableros con térmicas y diferencial;un;135133,0;PAQUETE (presupuesto);12-10 al 11-12-26 presupuesto, hoja PLANTA BAJA (varios (ver presupuesto));1;270266,0
+M306;agua de PB;global;626868,0;PAQUETE (presupuesto);12-10 al 11-12-26 simulación, paquete PB (agua) (varios (ver presupuesto));1;626868,0
+M307;Cielorraso de PB: viguetas y EPS pintados de negro, látex;balde;106515,0;VERIFICADO;12-10-26 Pinturerías Sagitario (sin confirmar);1;152308,87
+M308;Cielorraso de PB: entonador;L;;FALTANTE;sin fuente;1;0
+M309;Tablero de servicios comunes;un;233452,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;1;233452,0
+M310;Caja para medidor trifásico de servicios comunes;un;32365,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;1;32365,0
+M311;Cajas IP65 y tomas de cochera;un;5088,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;1;10176,0
+M312;Tomas para cajas exteriores de cochera;un;3655,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;1;7310,0
+M313;Fotocélula de circulación vehicular;un;;FALTANTE;sin fuente;1;0
+M314;Puesta a tierra: cable 16 mm² a la barra principal;m;8853,0;VERIFICADO;10-12-26 Electro Misiones (Posadas), lista web, presupuesto anterior INSTALACIONES DETALLE;1;106236,0
+M315;Bomba elevadora de la cisterna a los tanques;un;325944,0;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;1;325944,0
+M316;Válvula de retención de la bomba;un;78541,0;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;1;78541,0
+M317;Flotante mecánico de cisterna;un;13769,7;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;1;13769,7
+M318;Flotantes eléctricos y tablero de bombas;global;;FALTANTE;sin fuente;1;0
+M319;Bomba elevadora de reserva;un;325944,0;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;1;325944,0
+M320;Válvula de retención de la bomba de reserva;un;78541,0;VERIFICADO;10-12-26 Sanitarios Gaona, lista web, presupuesto anterior INSTALACIONES DETALLE;1;78541,0

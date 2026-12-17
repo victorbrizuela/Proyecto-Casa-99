@@ -1,0 +1,35 @@
+﻿Grupo;Ítem;Cantidad;Precio unit.;Subtotal;Precio;Fuente y nota
+Puesto de medición EMSA;Caja de toma y protección 420x420x210 homologada EMSA;1 u;;0;FALTANTE;"EMSA 4.1; con visor"
+Puesto de medición EMSA;Interruptor compacto tripolar en caja moldeada 3x40 A;1 u;;0;FALTANTE;"Calibre lo fija la factibilidad; 3x80 A con el bloque A completo"
+Puesto de medición EMSA;Gabinete de entrada modular EMSA (barras Cu 20x4);1 u;;0;FALTANTE;TC-4.2
+Puesto de medición EMSA;Columna medición colectiva 4 monofásicos con ID y TM EMSA (Conextube 66340400 o Genrod equivalente homologado);1 u;;0;FALTANTE;Trae TM 2x32 A e ID 2x40 A 300 mA por usuario
+Puesto de medición EMSA;Cable Cu XLPE 4x10 mm² caja de toma a gabinete de entrada;3 m;;0;FALTANTE;Supuesto de sección
+Puesto de medición EMSA;Cable de acometida (sección según factibilidad EMSA);1 gl;;0;FALTANTE;EMSA 4.3: a cargo del usuario
+Puesto de medición EMSA;Fusibles NH de acometida (si EMSA los pide al usuario);1 gl;;0;FALTANTE;
+Puesta a tierra;"Jabalina 5/8"" x 1,5 m con cable verde-amarillo, Genrod";1 u;72890,0;72890,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), copia del 10-12-26; R<=10 Ω (EMSA 4.5)"
+Puesta a tierra;Cámara de inspección para jabalina;1 u;;0;FALTANTE;
+Puesta a tierra;Cable verde-amarillo 10 mm² (barra PE del gabinete a jabalina);6 m;;0;FALTANTE;
+Montante y líneas seccionales;"Caño Ø32 (1 1/4"") para montante y líneas a A1, A2 y TSG";18 m;;0;FALTANTE;5,7 + 7,7 + 1,5 m + puntas
+Montante y líneas seccionales;Caño Ø40 de reserva para E2 y E3 (2 caños hasta la losa +5,60);10 m;;0;FALTANTE;
+Montante y líneas seccionales;Cable unipolar 6 mm² marrón;16 m;;0;FALTANTE;
+Montante y líneas seccionales;Cable unipolar 6 mm² celeste;16 m;;0;FALTANTE;
+Montante y líneas seccionales;Cable unipolar 6 mm² verde-amarillo;16 m;;0;FALTANTE;
+Tableros;Caja de embutir 22 módulos para TS de depto (Roker PR822 o similar);2 u;;0;FALTANTE;Verificar que entre en el muro de 8 cm
+Tableros;Gabinete plástico DIN de superficie 12 módulos 28x20x11, Genrod (TSG);1 u;30190,0;30190,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), 15-12-26"
+Tableros;Interruptor diferencial 2x40 A 30 mA, SICA;3 u;47000,0;141000,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), 15-12-26; TS A1, TS A2, TSG"
+Tableros;Interruptor termomagnético 2x10 A 4,5 kA, Genrod;4 u;15090,0;60360,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), copia del 10-11-26; C1 x2, S1, S2"
+Tableros;Interruptor termomagnético 2x16 A 4,5 kA, Genrod;9 u;15090,0;135810,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), copia del 25-11-26; C2 a C5 x2, S3"
+Tableros;Protector de tensión monofásico para riel DIN 40 A;3 u;;0;FALTANTE;EMSA 3.4
+Canalización y cajas;"Caño corrugado 3/4"" x 25 m, Genrod";9 rollo;13590,0;122310,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), 15-12-26; ~95 m por depto (estudio EL1) + escalera"
+Canalización y cajas;Caja octogonal de embutir, AG Metalúrgica;12 u;595,0;7140,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), copia del 09-12-26; 10 bocas de techo + 2 de escalera"
+Canalización y cajas;Caja rectangular liviana galvanizada, AG Metalúrgica;33 u;890,0;29370,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), 15-12-26; Tomas, llaves, portero y TSG"
+Canalización y cajas;Caja cuadrada 100x100 liviana, AG Metalúrgica;8 u;2690,0;21520,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), 15-12-26; Termotanque, aire y pases"
+Cables de los deptos;Cable unipolar 1,5 mm² marrón x 100 m, Pirastic;2 rollo;89290,0;178580,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), 15-12-26; Fase y retornos de C1"
+Cables de los deptos;Cable unipolar 1,5 mm² celeste x 100 m, Pirastic;1 rollo;75896,5;75896,5;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), copia del 14-12-26, con descuento"
+Cables de los deptos;Cable unipolar 2,5 mm² marrón x 100 m, Pirastic;1 rollo;141690,0;141690,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), 15-12-26; C2 a C5"
+Cables de los deptos;Cable unipolar 2,5 mm² celeste x 100 m, Pirastic;1 rollo;141690,0;141690,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), copia del 14-12-26"
+Cables de los deptos;Cable unipolar 2,5 mm² verde-amarillo x 100 m, Pirastic;2 rollo;141690,0;283380,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), 15-12-26; PE de todos los circuitos"
+Terminaciones;Toma doble armada 10 A Quadra, Teclastar;18 u;8090,0;145620,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), 15-12-26; 9 por depto"
+Terminaciones;Llave armada 1 punto 10 A Quadra, Teclastar;10 u;7190,0;71900,0;con precio;"Easy web (cadena nacional; no confirmé el precio en la sucursal de Posadas), 15-12-26; 5 por depto (supuesto: todas de 1 punto)"
+Terminaciones;Toma 20 A para termotanque y aire;4 u;;0;FALTANTE;
+Terminaciones;Automático de escalera o sensor de movimiento (TSG);1 u;;0;FALTANTE;

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Casa 99 · Etapa 5: edificio e instalaciones juntos</title>
+<meta name="claude:search" content="Visor 3D giratorio, cómodo en el celular, de la Casa 99, etapa 5: estructura con todas sus armaduras, fundaciones con tensores al brazo del cálculo, muros trabados de los pisos 1º, 2º y 3º, muros existentes de planta baja, puertas interiores y puertas-ventana PV1 de hierro con vidrio, dinteles, baranda del frente y cubiertas livianas del bloque B y del núcleo; baños, cocinas y muros con cañerías ladrillo por ladrillo con sus juntas, el resto muros comunes, dinteles de hormigón en cada vano. Incluye las instalaciones sanitarias por sistema. Se filtran elementos y niveles con botones y un deslizador.">
+<style>
+:root{color-scheme:light dark;--bg:#f4f4f2;--fg:#1d1d1b;--mut:#6b6b66;--pan:rgba(255,255,255,.92);--bd:#d8d8d2}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1c1e;--fg:#eceae4;--mut:#a3a19a;--pan:rgba(36,37,40,.94);--bd:#3a3b3f}}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;padding:10px 14px;pointer-events:none}
+header h1{font-size:17px;margin:0}header p{margin:2px 0 0;color:var(--mut);font-size:13px}
+#panel{position:fixed;left:8px;right:8px;bottom:8px;background:var(--pan);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;max-height:46vh;overflow:auto;backdrop-filter:blur(6px)}
+#panel.cerrado .cuerpo{display:none}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:8px}
+button{font:inherit;color:inherit;background:transparent;border:1px solid var(--bd);border-radius:10px;padding:7px 11px;min-height:38px}
+button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+h2{font-size:13px;margin:10px 0 0;color:var(--mut);font-weight:600}
+input[type=range]{width:100%;margin-top:6px}
+#nivtxt{font-weight:600}
+.corte{margin-top:6px}.corte label{display:inline-flex;gap:6px;align-items:center;min-height:30px}.corte span{color:var(--mut);font-size:13px}
+@media (min-width:760px){#panel{left:auto;right:12px;bottom:12px;width:270px;max-height:78vh}}
+#panel button{font-size:13px;padding:4px 8px;min-height:30px}#panel .chips{gap:4px}details{margin-top:10px}.ettxt{font-size:13px;line-height:1.35;min-height:3.9em;margin:2px 0 4px}.ettxt b{font-weight:600}summary{font-size:13px;color:var(--mut);font-weight:600;cursor:pointer;min-height:28px}
+
+#inicio{position:fixed;top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right));z-index:5;font-size:16px;font-weight:600;min-height:48px;padding:10px 16px;background:var(--pan);border:1px solid var(--bd);border-radius:14px;backdrop-filter:blur(6px)}
+#carga{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--pan);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:14px;pointer-events:none}
+#carga.chico{top:auto;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:13px;padding:6px 12px}
+#carga:empty{display:none}
+header{padding-right:150px}
+.corta{display:none}
+#panel{bottom:calc(8px + env(safe-area-inset-bottom))}
+#tog{font-weight:600}
+@media (max-width:759px){header h1{font-size:15px}header p.larga{display:none}.corta{display:block}#panel{max-height:52vh;padding:8px 10px}}
+@media (pointer:coarse){#panel button{min-height:44px;font-size:15px;padding:8px 12px}#panel .chips{gap:6px}summary{min-height:44px;display:flex;align-items:center;font-size:15px}
+ input[type=range]{height:36px}.corte label{min-height:44px;font-size:15px}input[type=checkbox]{width:22px;height:22px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<button id="inicio">Vista inicial</button>
+<div id="carga">Cargando el edificio…</div>
+<header><h1>Casa 99 · Etapa 5: edificio e instalaciones juntos</h1><p class="larga">Un dedo gira, dos dedos acercan y mueven, doble toque (o doble clic) centra y acerca en lo que tocaste. En el panel: los cortes, las instalaciones y la lista del edificio. Los hierros arrancan apagados: prendé “Armaduras” y apagá el hormigón para verlos.</p><p class="corta">Un dedo gira · dos acercan y mueven · doble toque acerca</p></p></header>
+<div id="panel">
+ <div class="fila"><strong>Capas y cortes</strong><span><button id="tog">Ocultar</button></span></div>
+ <div class="cuerpo">
+  <h2>Cortes (prendé uno y movelo)</h2>
+  <div class="corte"><label><input type="checkbox" id="kz"> Por altura</label> <span id="kzt"></span>
+  <input type="range" id="kzr" min="-1.6" max="12" step="0.05" value="4.2" aria-label="Altura del corte"></div>
+  <div class="corte"><label><input type="checkbox" id="kx"> Frente-fondo</label> <span id="kxt"></span>
+  <input type="range" id="kxr" min="-0.6" max="19.3" step="0.05" value="8.6" aria-label="Posición del corte frente-fondo"></div>
+  <div class="corte"><label><input type="checkbox" id="ky"> De costado</label> <span id="kyt"></span>
+  <input type="range" id="kyr" min="-0.4" max="10.5" step="0.05" value="5.0" aria-label="Posición del corte de costado"></div>
+  <div class="chips"><button data-v="frente">Frente</button><button data-v="fondo">Fondo</button><button data-v="arriba">Arriba</button><button data-v="abajo">Abajo</button><button data-v="barrio">Barrio</button></div>
+  <h2>Obra paso a paso</h2>
+  <div id="ettxt" class="ettxt"></div>
+  <div class="fila"><button id="etm" aria-label="Paso anterior">◀</button><input type="range" id="et" min="0" max="126" step="1" value="126" aria-label="Paso de obra" style="flex:1;min-width:0"><button id="etp" aria-label="Paso siguiente">▶</button></div>
+  <div class="fila" style="margin-top:4px"><button id="etplay">Ver la obra avanzar</button><button id="etfin">Obra terminada</button></div>
+  <h2>Mostrar hasta</h2>
+  <div id="nivtxt"></div>
+  <input type="range" id="niv" min="0" max="5" step="1" value="5" aria-label="Mostrar hasta el nivel">
+  <details open><summary>Instalaciones</summary><div class="chips" id="cats2"></div></details>
+  <details open><summary>Terminaciones y terreno</summary><div class="chips" id="cats3"></div></details>
+  <details open><summary>Entorno</summary><div class="chips" id="cats4"></div></details>
+  <details><summary>Edificio (tocá para ver la lista)</summary><div class="chips" id="cats"></div></details>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const M={cats:[{"id":"base_sup","nombre":"Bases nuevas (medidas de la memoria)","color":"#ef6c00"},{"id":"limpieza","nombre":"Hormigón de limpieza","color":"#bcaaa4"},{"id":"encad","nombre":"Encadenados y tensores","color":"#a1887f"},{"id":"col","nombre":"Columnas 25×25","color":"#37474f"},{"id":"viga","nombre":"Vigas 20×35","color":"#9a9a94"},{"id":"vborde","nombre":"Vigas de borde de balcón 20x15","color":"#adada7"},{"id":"vigueta","nombre":"Viguetas pretensadas","color":"#546e7a"},{"id":"eps","nombre":"Telgopor (bovedillas EPS)","color":"#e8e6dc"},{"id":"capa","nombre":"Capa de compresión y llenado","color":"#90a4ae"},{"id":"maciza","nombre":"Losas macizas (balcones y descansos)","color":"#78909c"},{"id":"esc","nombre":"Escaleras","color":"#1565c0"},{"id":"ped","nombre":"Tanques de reserva sobre la casilla de escalera (propuestos)","color":"#33373b"},{"id":"arm","nombre":"Armaduras (hierros)","color":"#ad1457"},{"id":"ladrillo","nombre":"Ladrillos huecos (12x18x33 y 8x18x33)","color":"#c0805a"},{"id":"ladrillo_picar","nombre":"Ladrillos a picar (pasa una cañería)","color":"#6a1b9a"},{"id":"mortero","nombre":"Juntas de mortero 1,5 cm","color":"#d9d4c7"},{"id":"muro","nombre":"Muros comunes de ladrillo hueco (sin revocar)","color":"#d8b48f"},{"id":"tabique","nombre":"Tabiques de 5 cm (material a confirmar)","color":"#b9a98c"},{"id":"dintel","nombre":"Dinteles encadenados 15 cm con 2 Ø8","color":"#607d8b"},{"id":"techo_apoyo","nombre":"Cubiertas livianas: murete, encadenado y cierres","color":"#b08968"},{"id":"techo_mad","nombre":"Cubiertas livianas: cabios, soleras, clavaderas y cenefas","color":"#a0522d"},{"id":"techo_mach","nombre":"Cubiertas livianas: machimbre","color":"#deb887"},{"id":"techo_memb","nombre":"Cubiertas livianas: membrana tipo ruberoide","color":"#263238"},{"id":"chapa","nombre":"Cubiertas livianas: chapa ondulada y canaleta","color":"#b0bec5"},{"id":"baranda","nombre":"Barandas y rejas de herrería (balcones, pasarela y terraza)","color":"#212121"},{"id":"muro_ex","nombre":"Muros existentes de planta baja (a relevar)","color":"#a1887f"},{"id":"puerta_marco","nombre":"Puertas: marcos de chapa","color":"#455a64"},{"id":"puerta_hoja","nombre":"Puertas: hojas placa","color":"#efe9dc"},{"id":"pv1","nombre":"Puerta-ventana PV1: ángulo y T de hierro","color":"#1b1b1b"},{"id":"porton","nombre":"Portón de la cochera (planta baja)","color":"#5f6b70"},{"id":"pintura","nombre":"Pintura del frente (color a definir)","color":"#e6d3b3"},{"id":"revoque","nombre":"Revoque de muros (1,5 cm; apagalo para ver los ladrillos)","color":"#e4e0d6"},{"id":"vidrio","nombre":"Vidrios 3 mm","color":"#9ecbd6"},{"id":"zocalo","nombre":"Zócalos de hormigón 10 cm","color":"#8a8a84"},{"id":"ceramico","nombre":"Cerámico de baños 33x45 (hasta el cielorraso)","color":"#f4f4ee"},{"id":"cielo_rev","nombre":"Cielorraso revocado bajo la losa","color":"#ece8df"},{"id":"cielo_sus","nombre":"Cielorraso suspendido de placa (baños y bajo caños)","color":"#fbfbf8"},{"id":"mesada","nombre":"Mesadas de acero y bajo mesadas","color":"#9aa3ab"},{"id":"terreno","nombre":"Terreno natural (cocheras y patios)","color":"#7f9a55"},{"id":"vereda","nombre":"Vereda y cordón","color":"#b5b2aa"},{"id":"calle","nombre":"Calle empedrada, frente al lote (contexto, no se computa)","color":"#6f6760"},{"id":"excav","nombre":"Pozos de excavación (solo en el paso a paso)","color":"#6d4c41"},{"id":"i_clo","nombre":"Instalación: Cloaca primaria","color":"#827717"},{"id":"i_ven","nombre":"Instalación: Ventilación cloacal","color":"#c0ca33"},{"id":"i_af","nombre":"Instalación: Agua fría","color":"#1e88e5"},{"id":"i_afp","nombre":"Instalación: Agua fría provisoria (etapa 1)","color":"#64b5f6"},{"id":"i_ac","nombre":"Instalación: Agua caliente","color":"#e53935"},{"id":"i_pl","nombre":"Instalación: Desagüe pluvial","color":"#00acc1"},{"id":"i_ef","nombre":"Instalación: Efluente tratado (biodigestores)","color":"#fbc02d"},{"id":"i_inf","nombre":"Instalación: Infiltración (zanjas en el patio del fondo)","color":"#7e57c2"},{"id":"i_prev","nombre":"Instalación: Previsión colectora","color":"#9e9e9e"},{"id":"i_art","nombre":"Instalación: Artefactos, termotanques y tanques","color":"#f5f5f5"},{"id":"i_e_il","nombre":"Eléctrica: iluminación","color":"#eea80d"},{"id":"i_e_to","nombre":"Eléctrica: tomacorrientes","color":"#3f51b5"},{"id":"i_e_co","nombre":"Eléctrica: cocina","color":"#1a9e59"},{"id":"i_e_aa","nombre":"Eléctrica: aire acondicionado","color":"#8c40cc"},{"id":"i_e_tt","nombre":"Eléctrica: termotanque","color":"#ad1457"},{"id":"i_e_po","nombre":"Eléctrica: TV y portero","color":"#5a5a5a"},{"id":"i_e_ca","nombre":"Eléctrica: cajas","color":"#d7ccc8"},{"id":"i_g_ca","nombre":"Gas: caños","color":"#f2c200"},{"id":"i_g_ll","nombre":"Gas: llaves de paso","color":"#d84315"},{"id":"i_g_ga","nombre":"Gas: gabinetes y garrafas","color":"#78909c"},{"id":"i_g_pu","nombre":"Gas: puertas de gabinetes","color":"#b0bec5"},{"id":"i_g_re","nombre":"Gas: rejillas de gabinetes","color":"#455a64"},{"id":"i_deco","nombre":"Planta trepadora (solo decoración, no va al IFC)","color":"#4c8c3c"},{"id":"pisopul","nombre":"Piso de hormigón pulido (brillo de la capa)","color":"#7d8285"},{"id":"mango_copa","nombre":"Árbol de mango: copa","color":"#2f5f2a"},{"id":"mango_tronco","nombre":"Árbol de mango: tronco y ramas","color":"#5b4636"},{"id":"ent_emp","nombre":"Entorno: calle empedrada","color":"#6f6760"},{"id":"ent_calle","nombre":"Entorno: otras calles, veredas y cordones","color":"#8f9397"},{"id":"ent_edif","nombre":"Entorno: casas vecinas (alturas estimadas)","color":"#c9bfb2"},{"id":"ent_esc","nombre":"Entorno: escuela (altura estimada)","color":"#d6c79d"},{"id":"ent_pasto","nombre":"Entorno: plaza, pasto","color":"#86a85f"},{"id":"ent_senda","nombre":"Entorno: plaza, sendas","color":"#d8ccb4"},{"id":"ent_tierra","nombre":"Entorno: plaza, cancha y canchita de tierra","color":"#b2704a"},{"id":"ent_copa","nombre":"Entorno: árboles, copas","color":"#3f7a35"},{"id":"ent_palma","nombre":"Entorno: palmeras, hojas","color":"#5e8f3a"},{"id":"ent_tronco","nombre":"Entorno: árboles, troncos","color":"#5b4636"},{"id":"ent_suelo","nombre":"Entorno: terreno de las manzanas","color":"#7f9a55"},{"id":"ent_med","nombre":"Entorno: muros medianeros del lote","color":"#c9b39a"},{"id":"ent_reja","nombre":"Entorno: rejas de frente de los vecinos","color":"#3b3d40"}]};
+const NIV=['Fundaciones (bases, encadenados y tensores a -0,65/-0,35; en naranja las 6 de la memoria)','Planta baja, hasta la losa +2,80','1º piso, hasta la losa +5,60','2º piso, hasta la losa +8,40','3º piso, hasta la losa +11,20','Azotea, casilla y tanques'];
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();
+const C=new THREE.PerspectiveCamera(40,1,0.1,500);
+S.add(new THREE.HemisphereLight(0xffffff,0x8a8070,0.75));
+const sol=new THREE.DirectionalLight(0xffffff,0.7);sol.position.set(-20,30,15);S.add(sol);
+const O=new THREE.OrbitControls(C,cv);O.enableDamping=true;O.target.set(0,5,0);
+const objs=[];const visCat={};
+
+// texturas dibujadas en la página (no pesan): hojas con huecos, hoja de palmera, corteza y pasto
+const TX=(()=>{let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ function lienzo(w,h,dib,rep){const c=document.createElement('canvas');if(!c.getContext)return null;c.width=w;c.height=h;const x=c.getContext('2d');dib(x,w,h);const t=new THREE.CanvasTexture(c);if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;}t.anisotropy=4;return t;}
+ const hojas=lienzo(128,128,(x)=>{for(let i=0;i<70;i++){const a=rnd()*6.283,r=rnd()*50,px=64+Math.cos(a)*r,py=64+Math.sin(a)*r,g=95+rnd()*90|0;
+   x.fillStyle='rgb('+(g*.42|0)+','+g+','+(g*.3|0)+')';x.beginPath();x.ellipse(px,py,7+rnd()*6,3.2+rnd()*2.5,rnd()*3.14,0,6.283);x.fill();
+   x.strokeStyle='rgba(20,40,15,.5)';x.lineWidth=.8;x.beginPath();x.moveTo(px-5*Math.cos(a),py-5*Math.sin(a));x.lineTo(px+5*Math.cos(a),py+5*Math.sin(a));x.stroke();}});
+ const palma=lienzo(256,64,(x,w,h)=>{x.strokeStyle='#6b5a2e';x.lineWidth=3;x.beginPath();x.moveTo(0,32);x.lineTo(256,32);x.stroke();
+   for(let u=4;u<252;u+=5){const L=26*Math.sin(Math.PI*u/256)+4,g=110+rnd()*70|0;x.strokeStyle='rgb('+(g*.45|0)+','+g+','+(g*.3|0)+')';x.lineWidth=2.4;
+    x.beginPath();x.moveTo(u,32);x.lineTo(u+9,32-L);x.stroke();x.beginPath();x.moveTo(u,32);x.lineTo(u+9,32+L);x.stroke();}});
+ const corteza=lienzo(64,128,(x,w,h)=>{x.fillStyle='#6a5442';x.fillRect(0,0,w,h);for(let i=0;i<90;i++){const g=60+rnd()*70|0;x.strokeStyle='rgb('+g+','+(g*.8|0)+','+(g*.62|0)+')';x.lineWidth=1+rnd()*2.5;const u=rnd()*w;x.beginPath();x.moveTo(u,0);x.bezierCurveTo(u+rnd()*6-3,h*.3,u+rnd()*6-3,h*.7,u+rnd()*4-2,h);x.stroke();}},true);
+ const pasto=lienzo(128,128,(x,w,h)=>{x.fillStyle='#78a050';x.fillRect(0,0,w,h);for(let i=0;i<1600;i++){const g=120+rnd()*90|0;x.fillStyle='rgba('+(g*.55|0)+','+g+','+(g*.35|0)+',.55)';x.fillRect(rnd()*w,rnd()*h,1.5,1.5+rnd()*3);}},true);
+ return {hojas,palma,corteza,pasto};})();
+function texturar(g,geo,mat){
+ const p=geo.attributes.position,n=p.count;
+ if(g.cat==='ent_copa'||g.cat==='mango_copa'||g.cat==='ent_palma'){const t=g.cat==='ent_palma'?TX.palma:TX.hojas;if(!t)return;
+  const uv=new Float32Array(n*2),pat=[0,0,1,0,1,1,0,0,1,1,0,1];for(let i=0;i<n;i++){uv[2*i]=pat[(i%6)*2];uv[2*i+1]=pat[(i%6)*2+1];}
+  geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));mat.map=t;mat.alphaTest=.5;mat.color.set(g.cat==='mango_copa'?0x9fc49a:(g.cat==='ent_palma'?0xe6f0d8:0xc8dcc0));mat.polygonOffset=false;mat.needsUpdate=true;return;}
+ if(g.cat==='ent_tronco'||g.cat==='mango_tronco'||g.cat==='ent_pasto'||g.cat==='ent_suelo'){const ps_=g.cat==='ent_pasto'||g.cat==='ent_suelo';const t=ps_?TX.pasto:TX.corteza;if(!t)return;const k=ps_?.25:1.6;
+  const uv=new Float32Array(n*2);for(let i=0;i<n;i++){const X=p.getX(i),Y=p.getY(i),Z=p.getZ(i);if(ps_){uv[2*i]=X*k;uv[2*i+1]=Z*k;}else{uv[2*i]=(X+Z)*k;uv[2*i+1]=Y*.5;}}
+  geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;}}
+const b64b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+function b64f(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Float32Array(u.buffer);}
+const col={};M.cats.forEach(c=>{col[c.id]=c.color;visCat[c.id]=true;});
+const caja=new THREE.Box3();
+const SIN_RELL=new Set(['vidrio','i_deco','pisopul','mango_copa','mango_tronco']);
+function relleno(mat,cat){if(SIN_RELL.has(cat)||cat.startsWith('ent_'))return mat;
+ mat.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <dithering_fragment>','#include <dithering_fragment>\n#if NUM_CLIPPING_PLANES > 0\n if(!gl_FrontFacing){gl_FragColor=vec4(diffuse*0.78,1.0);}\n#endif');};
+ mat.customProgramCacheKey=()=>'relleno';return mat;}
+function agregar(P){
+P.grupos.forEach(g=>{
+ if(g.cat==='arm'){const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(g.aq?Float32Array.from(new Int16Array(b64b(g.aq)),v=>v/1000):b64f(g.pos),3));const l=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:col[g.cat]}));l.userData=g;S.add(l);objs.push(l);caja.expandByObject(l);return;}
+ let geo=new THREE.BufferGeometry();if(g.q){const qq=new Int16Array(b64b(g.q)),vv=new Float32Array(qq.length);const qs=g.s||1000;for(let j=0;j<qq.length;j++)vv[j]=qq[j]/qs;geo.setAttribute('position',new THREE.BufferAttribute(vv,3));const ib=b64b(g.i);geo.setIndex(new THREE.BufferAttribute(g.w===4?new Uint32Array(ib):new Uint16Array(ib),1));geo=geo.toNonIndexed();}else{geo.setAttribute('position',new THREE.BufferAttribute(b64f(g.pos),3));}geo.computeVertexNormals();
+ const mat=relleno(new THREE.MeshLambertMaterial({color:col[g.cat],side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:(g.cat==='eps'||g.cat==='vigueta')?3:1,polygonOffsetUnits:1}),g.cat);
+ if(g.cat==='excav'){mat.transparent=true;mat.opacity=.6;mat.depthWrite=false;}
+ const m=new THREE.Mesh(geo,mat);
+ const ed=(g.cat.startsWith('i_')||g.cat.startsWith('ent_'))?null:new THREE.LineSegments(new THREE.EdgesGeometry(geo,30),new THREE.LineBasicMaterial({color:0x222222,transparent:true,opacity:(g.cat==='eps'?.15:.35)}));
+ if(ed)m.add(ed);m.userData=g;S.add(m);objs.push(m);if(!g.s)caja.expandByObject(m);try{texturar(g,geo,mat);}catch(e){}
+});
+
+{const FG=P.formas.map(f=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(b64b(f.v)),3));g.setIndex(new THREE.BufferAttribute(new Uint16Array(b64b(f.i)),1));const n=g.toNonIndexed();n.computeVertexNormals();return n;});
+ const MATL={};const mt=new THREE.Matrix4();
+ P.ladr.forEach(g=>{const sid=new Uint16Array(b64b(g.s)),o=new Int16Array(b64b(g.o)),e=new Uint16Array(b64b(g.e));
+  if(!MATL[g.cat])MATL[g.cat]=relleno(new THREE.MeshLambertMaterial({color:col[g.cat],side:THREE.DoubleSide}),g.cat);
+  const por={};for(let k=0;k<sid.length;k++){(por[sid[k]]=por[sid[k]]||[]).push(k);}
+  Object.keys(por).forEach(f=>{const ks=por[f];const im=new THREE.InstancedMesh(FG[f],MATL[g.cat],ks.length);
+   ks.forEach((k,j)=>{mt.makeScale(e[3*k]/1000||1e-4,e[3*k+1]/1000||1e-4,e[3*k+2]/1000||1e-4);mt.setPosition(o[3*k]/1000,o[3*k+1]/1000,o[3*k+2]/1000);im.setMatrixAt(j,mt);});
+   im.instanceMatrix.needsUpdate=true;im.frustumCulled=false;im.userData=g;S.add(im);objs.push(im);});});}
+}
+const carga=document.getElementById('carga');
+async function bajar(f,txt){const r=await fetch(f);if(!r.ok)throw new Error(f+' '+r.status);const rd=r.body.getReader();const ps=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;ps.push(value);n+=value.length;carga.textContent=txt+' '+(n/1048576).toFixed(1).replace('.',',')+' MB';}const u=new Uint8Array(n);let o=0;for(const p of ps){u.set(p,o);o+=p.length;}return JSON.parse(new TextDecoder().decode(u));}
+(async()=>{try{
+agregar(await bajar('edificio.json','Cargando el edificio…'));
+const ctr=caja.getCenter(new THREE.Vector3()),tam=caja.getSize(new THREE.Vector3()).length();
+const grid=new THREE.GridHelper(40,40,0x999999,0xcccccc);grid.material.transparent=true;grid.material.opacity=.35;/*sin grilla: el terreno es opaco*/
+function vista(v){const d=tam*1.05;O.target.copy(ctr);if(v==='barrio'){O.target.set(ctr.x-44,0,ctr.z+3);}
+ const p={frente:[-d*.75,d*.45,d*.55],barrio:[-d*3.2-52,d*4.2,d*1.4],fondo:[d*.75,d*.45,-d*.55],arriba:[0.001,d*1.25,0.001],abajo:[-d*.7,-d*.45,d*.5]}[v];
+ C.position.set(ctr.x+p[0],ctr.y+p[1],ctr.z+p[2]);C.up.set(0,1,0);if(v==='arriba'){C.up.set(1,0,0);}O.update();}
+const ETAPAS=[[1,"Replanteo y excavación de los pozos de las 24 bases y de los biodigestores",1,"2027-01",0.74],[2,"Hormigón de limpieza en el fondo de los pozos",2,"2027-02",1.2],[3,"Bases con sus hierros",7,"2027-07",6.08],[4,"Encadenados y tensores",8,"2027-08",7.65],[5,"Cloaca, pluvial, efluente y pozo absorbente enterrados, con los 2 biodigestores que ya tenés",10,"2027-10",9.21],[6,"Compra de equipos: juego de encofrado, vibrador usado y 2 módulos de andamio (no se ven en el modelo)",12,"2027-12",11.87],[7,"Columnas de PB del bloque A",13,"2028-01",12.82],[8,"Vigas de PB del bloque A",15,"2028-03",14.24],[9,"Losa sobre PB del bloque A (viguetas, telgopor y capa)",18,"2028-06",17.46],[10,"Columnas del 1º del bloque A",19,"2028-07",18.41],[11,"Vigas del 1º del bloque A",20,"2028-08",19.84],[12,"Losa sobre el 1º del bloque A",26,"2029-02",25.15],[13,"Pulidora, entrada de agua de la red y 2 tanques provisorios sobre el bastidor del hueco de la escalera, sin bombas",29,"2029-05",28.95],[14,"Escalera metálica al 1º",31,"2029-07",30.65],[15,"Muros y dinteles del 1º del bloque A",33,"2029-09",32.92],[16,"Cañerías y cajas embutidas del 1º del bloque A",34,"2029-10",33.65],[17,"Revoques y cielorrasos del 1º del bloque A",36,"2029-12",35.39],[18,"Barandas de balcón y pasarela del 1º del bloque A",36,"2029-12",35.92],[19,"A1 1º: puertas, puerta-ventana y vidrios",37,"2030-01",36.66],[20,"A1 1º: cerámicos del baño y mesada",38,"2030-02",37.6],[21,"A1 1º: artefactos, cables, llaves, termotanque y gabinete de gas",40,"2030-04",39.93],[22,"A1 1º: piso pulido, zócalos y pintura. Listo para alquilar",41,"2030-05",40.58],[23,"A2 1º: puertas, puerta-ventana y vidrios",42,"2030-06",41.32],[24,"A2 1º: cerámicos del baño y mesada",43,"2030-07",42.25],[25,"A2 1º: artefactos, cables, llaves, termotanque y gabinete de gas",44,"2030-08",44.57],[26,"A2 1º: piso pulido, zócalos y pintura. Listo para alquilar",45,"2030-09",45.21],[27,"Los otros 4 módulos de andamio, para trabajar arriba del 1º (no se ven en el modelo)",47,"2030-11",47.72],[28,"Columnas del 2º del bloque A",48,"2030-12",49.41],[29,"Vigas del 2º del bloque A",50,"2031-02",52.55],[30,"Losa sobre el 2º del bloque A",54,"2031-06",57.99],[31,"Escalera metálica al 2º",55,"2031-07",59.69],[32,"Bombas elevadoras, impulsión, bajadas y llaves del agua general para el 2º y 3º",57,"2031-09",61.43],[33,"Muros y dinteles del 2º del bloque A",58,"2031-10",63.75],[34,"Cañerías y cajas embutidas del 2º del bloque A",59,"2031-11",64.51],[35,"Revoques y cielorrasos del 2º del bloque A",60,"2031-12",66.3],[36,"Barandas de balcón y pasarela del 2º del bloque A",61,"2032-01",66.84],[37,"A1 2º: puertas, puerta-ventana y vidrios",61,"2032-01",67.63],[38,"A1 2º: cerámicos del baño y mesada",62,"2032-02",68.63],[39,"A1 2º: artefactos, cables, llaves, termotanque y gabinete de gas",64,"2032-04",71.11],[40,"A1 2º: piso pulido, zócalos y pintura. Listo para alquilar",64,"2032-04",71.8],[41,"A2 2º: puertas, puerta-ventana y vidrios",65,"2032-05",72.59],[42,"A2 2º: cerámicos del baño y mesada",65,"2032-05",73.58],[43,"A2 2º: artefactos, cables, llaves, termotanque y gabinete de gas",67,"2032-07",76.05],[44,"A2 2º: piso pulido, zócalos y pintura. Listo para alquilar",67,"2032-07",76.74],[45,"Columnas del 3º del bloque A",68,"2032-08",78.81],[46,"Vigas del 3º del bloque A",70,"2032-10",82.26],[47,"Losa de la terraza del bloque A",73,"2033-01",86.41],[48,"Parapeto, membrana, casilla de escalera y su techo",75,"2033-03",90.55],[49,"Casilla de tanques: los otros 2 tanques y los 2 provisorios subidos",75,"2033-03",91.28],[50,"Escalera metálica al 3º y a la terraza",76,"2033-04",92.98],[51,"Bomba presurizadora para el 3º (no se ve en el modelo)",77,"2033-05",93.77],[52,"Muros y dinteles del 3º del bloque A",78,"2033-06",96.29],[53,"Cañerías y cajas embutidas del 3º del bloque A",79,"2033-07",97.11],[54,"Revoques y cielorrasos del 3º del bloque A",80,"2033-08",99.05],[55,"Barandas de balcón y pasarela del 3º del bloque A",80,"2033-08",99.63],[56,"A1 3º: puertas, puerta-ventana y vidrios",80,"2033-08",100.43],[57,"A1 3º: cerámicos del baño y mesada",81,"2033-09",101.42],[58,"A1 3º: artefactos, cables, llaves, termotanque y gabinete de gas",82,"2033-10",103.9],[59,"A1 3º: piso pulido, zócalos y pintura. Listo para alquilar",83,"2033-11",104.6],[60,"A2 3º: puertas, puerta-ventana y vidrios",83,"2033-11",105.39],[61,"A2 3º: cerámicos del baño y mesada",84,"2033-12",106.38],[62,"A2 3º: artefactos, cables, llaves, termotanque y gabinete de gas",85,"2034-01",108.84],[63,"A2 3º: piso pulido, zócalos y pintura. Listo para alquilar",85,"2034-01",109.54],[64,"Los 2 biodigestores que faltan (sin precio; en el modelo ya están con los otros)",85,"2034-01",109.54],[65,"Columnas de PB del bloque B",86,"2034-02",111.01],[66,"Vigas de PB del bloque B",87,"2034-03",113.21],[67,"Losa sobre PB del bloque B (viguetas, telgopor y capa)",89,"2034-05",118.18],[68,"Columnas del 1º del bloque B",90,"2034-06",119.66],[69,"Vigas del 1º del bloque B",91,"2034-07",121.85],[70,"Losa sobre el 1º del bloque B",95,"2034-11",130.07],[71,"Muros y dinteles del 1º del bloque B",96,"2034-12",133.09],[72,"Cañerías y cajas embutidas del 1º del bloque B",96,"2034-12",134.07],[73,"Revoques y cielorrasos del 1º del bloque B",97,"2035-01",136.39],[74,"Barandas de balcón y pasarela del 1º del bloque B",98,"2035-02",137.09],[75,"B1 1º: puertas, puerta-ventana y vidrios",98,"2035-02",137.87],[76,"B1 1º: cerámicos del baño y mesada",99,"2035-03",138.83],[77,"B1 1º: artefactos, cables, llaves, termotanque y gabinete de gas",100,"2035-04",141.25],[78,"B1 1º: piso pulido, zócalos y pintura. Listo para alquilar",100,"2035-04",141.93],[79,"B2 1º: puertas, puerta-ventana y vidrios",100,"2035-04",142.7],[80,"B2 1º: cerámicos del baño y mesada",101,"2035-05",143.67],[81,"B2 1º: artefactos, cables, llaves, termotanque y gabinete de gas",102,"2035-06",146.08],[82,"B2 1º: piso pulido, zócalos y pintura. Listo para alquilar",102,"2035-06",146.76],[83,"B3 1º: puertas, puerta-ventana y vidrios",102,"2035-06",147.53],[84,"B3 1º: cerámicos del baño y mesada",103,"2035-07",148.5],[85,"B3 1º: artefactos, cables, llaves, termotanque y gabinete de gas",104,"2035-08",150.91],[86,"B3 1º: piso pulido, zócalos y pintura. Listo para alquilar",104,"2035-08",151.59],[87,"Columnas del 2º del bloque B",105,"2035-09",153.28],[88,"Vigas del 2º del bloque B",106,"2035-10",156.41],[89,"Losa sobre el 2º del bloque B",108,"2035-12",161.85],[90,"Muros y dinteles del 2º del bloque B",109,"2036-01",164.88],[91,"Cañerías y cajas embutidas del 2º del bloque B",109,"2036-01",165.86],[92,"Revoques y cielorrasos del 2º del bloque B",110,"2036-02",168.18],[93,"Barandas de balcón y pasarela del 2º del bloque B",111,"2036-03",168.88],[94,"B1 2º: puertas, puerta-ventana y vidrios",111,"2036-03",169.66],[95,"B1 2º: cerámicos del baño y mesada",111,"2036-03",170.62],[96,"B1 2º: artefactos, cables, llaves, termotanque y gabinete de gas",112,"2036-04",173.04],[97,"B1 2º: piso pulido, zócalos y pintura. Listo para alquilar",112,"2036-04",173.71],[98,"B2 2º: puertas, puerta-ventana y vidrios",113,"2036-05",174.49],[99,"B2 2º: cerámicos del baño y mesada",113,"2036-05",175.46],[100,"B2 2º: artefactos, cables, llaves, termotanque y gabinete de gas",114,"2036-06",177.87],[101,"B2 2º: piso pulido, zócalos y pintura. Listo para alquilar",114,"2036-06",178.55],[102,"B3 2º: puertas, puerta-ventana y vidrios",114,"2036-06",179.32],[103,"B3 2º: cerámicos del baño y mesada",115,"2036-07",180.29],[104,"B3 2º: artefactos, cables, llaves, termotanque y gabinete de gas",116,"2036-08",182.7],[105,"B3 2º: piso pulido, zócalos y pintura. Listo para alquilar",116,"2036-08",183.38],[106,"Columnas del 3º del bloque B",116,"2036-08",185.16],[107,"Vigas del 3º del bloque B",117,"2036-09",188.21],[108,"Techo liviano del bloque B (sin precio todavía)",117,"2036-09",188.47],[109,"Muros y dinteles del 3º del bloque B",118,"2036-10",191.49],[110,"Cañerías y cajas embutidas del 3º del bloque B",119,"2036-11",192.48],[111,"Revoques y cielorrasos del 3º del bloque B",120,"2036-12",194.79],[112,"Barandas de balcón y pasarela del 3º del bloque B",120,"2036-12",195.5],[113,"B1 3º: puertas, puerta-ventana y vidrios",120,"2036-12",196.27],[114,"B1 3º: cerámicos del baño y mesada",120,"2036-12",197.24],[115,"B1 3º: artefactos, cables, llaves, termotanque y gabinete de gas",121,"2037-01",199.65],[116,"B1 3º: piso pulido, zócalos y pintura. Listo para alquilar",121,"2037-01",200.33],[117,"B2 3º: puertas, puerta-ventana y vidrios",122,"2037-02",201.1],[118,"B2 3º: cerámicos del baño y mesada",122,"2037-02",202.07],[119,"B2 3º: artefactos, cables, llaves, termotanque y gabinete de gas",123,"2037-03",204.49],[120,"B2 3º: piso pulido, zócalos y pintura. Listo para alquilar",123,"2037-03",205.16],[121,"B3 3º: puertas, puerta-ventana y vidrios",123,"2037-03",205.94],[122,"B3 3º: cerámicos del baño y mesada",123,"2037-03",206.9],[123,"B3 3º: artefactos, cables, llaves, termotanque y gabinete de gas",124,"2037-04",209.32],[124,"B3 3º: piso pulido, zócalos y pintura. Listo para alquilar",124,"2037-04",209.99],[125,"Planta baja: muros, local y depto de PB, con sus cañerías",127,"2037-07",217.95],[126,"Planta baja: revoques, contrapiso, carpinterías, portón, artefactos, vereda y lo que falte",129,"2037-09",225.91]];const ETN=126;
+function textoEtapa(E){const t=document.getElementById('ettxt');if(E===0){t.innerHTML='<b>Paso 0 de '+ETN+'</b> · Antes de empezar: el terreno, la medianera y el barrio.';return;}
+ const e=ETAPAS.find(x=>x[0]===E)||ETAPAS[ETAPAS.length-1];
+ t.innerHTML='<b>Paso '+e[0]+' de '+ETN+'</b>'+(e[2]!=null?' · mes '+e[2]:'')+(e[3]?' ('+e[3]+')':'')+'<br>'+e[1]+(e[4]!=null?'<br>Gastado hasta acá: $'+(+e[4]).toLocaleString('es-AR',{maximumFractionDigits:1})+' millones':'');}
+let ET1COL=null;
+function aplicar(){const n=+document.getElementById('niv').value;document.getElementById('nivtxt').textContent=NIV[n];
+ const E=+document.getElementById('et').value;textoEtapa(E);
+ if(ET1COL===null){ET1COL=ETN;objs.forEach(o=>{const u=o.userData;if(u&&u.cat==='col'&&u.et!==undefined)ET1COL=Math.min(ET1COL,u.et);});}
+ objs.forEach(o=>{const u=o.userData;o.visible=visCat[u.cat]&&u.nivel<=n&&(u.et===undefined||u.et<=E)&&!(u.fin!==undefined&&E>=u.fin);
+  if(u.cat==='terreno'){const tr=E<ET1COL;o.traverse(x=>{if(x.material&&!Array.isArray(x.material)){x.material.transparent=tr;x.material.opacity=tr?.35:1;x.material.depthWrite=!tr;}});}});}
+const cats=document.getElementById('cats');const cats2=document.getElementById('cats2');const cats3=document.getElementById('cats3');const cats4=document.getElementById('cats4');const TERM=['pisopul','zocalo','revoque','pintura','ceramico','cielo_rev','cielo_sus','mesada','terreno','vereda','calle','mango_copa','mango_tronco'];
+M.cats.forEach(c=>{const b=document.createElement('button');if(c.id==='arm')visCat.arm=false;b.className=visCat[c.id]?'chip on':'chip';b.innerHTML='<span class="dot" style="background:'+c.color+'"></span>'+c.nombre;
+ b.onclick=()=>{visCat[c.id]=!visCat[c.id];b.classList.toggle('on',visCat[c.id]);aplicar();};(c.id.startsWith('i_')?cats2:(c.id.startsWith('ent_')?cats4:(TERM.includes(c.id)?cats3:cats))).appendChild(b);});
+document.getElementById('niv').oninput=aplicar;
+{const r=document.getElementById('et');let tm=null;const paso=d=>{r.value=Math.max(0,Math.min(ETN,+r.value+d));aplicar();};
+ const parar=()=>{if(tm){clearInterval(tm);tm=null;document.getElementById('etplay').textContent='Ver la obra avanzar';}};
+ r.oninput=()=>{parar();aplicar();};document.getElementById('etm').onclick=()=>{parar();paso(-1);};document.getElementById('etp').onclick=()=>{parar();paso(1);};
+ document.getElementById('etfin').onclick=()=>{parar();r.value=ETN;aplicar();};
+ document.getElementById('etplay').onclick=()=>{if(tm){parar();return;}if(+r.value>=ETN)r.value=0;aplicar();document.getElementById('etplay').textContent='Pausa';
+  tm=setInterval(()=>{if(+r.value>=ETN){parar();return;}paso(1);},1100);};}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>vista(b.dataset.v));
+document.getElementById('inicio').onclick=()=>{vista('frente');};
+const pan=document.getElementById('panel'),tg=document.getElementById('tog');
+function abrir(v){pan.classList.toggle('cerrado',!v);tg.textContent=v?'Ocultar':'Mostrar';}
+tg.onclick=()=>abrir(pan.classList.contains('cerrado'));if(innerWidth<760)abrir(false);
+function rs(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();}
+addEventListener('resize',rs);rs();vista('frente');aplicar();
+
+R.localClippingEnabled=true;
+const PZ=new THREE.Plane(new THREE.Vector3(0,-1,0),0),PX=new THREE.Plane(new THREE.Vector3(-1,0,0),0),PY=new THREE.Plane(new THREE.Vector3(0,0,1),0);
+function cortes(){const act=[];const f=v=>(+v).toFixed(2).replace('.',',');
+ const z=+kzr.value,x=+kxr.value,y=+kyr.value;
+ PZ.constant=z;PX.constant=x-8.525;PY.constant=-(5.025-y);
+ kzt.textContent=kz.checked?('se ve hasta '+f(z)+' m'):'';kxt.textContent=kx.checked?('x hasta '+f(x)+' m'):'';kyt.textContent=ky.checked?('y hasta '+f(y)+' m'):'';
+ if(kz.checked)act.push(PZ);if(kx.checked)act.push(PX);if(ky.checked)act.push(PY);
+ objs.forEach(o=>{o.material.clippingPlanes=act;o.children.forEach(e=>{e.material.clippingPlanes=act;});});}
+const kz=document.getElementById('kz'),kx=document.getElementById('kx'),ky=document.getElementById('ky');
+const kzr=document.getElementById('kzr'),kxr=document.getElementById('kxr'),kyr=document.getElementById('kyr');
+const kzt=document.getElementById('kzt'),kxt=document.getElementById('kxt'),kyt=document.getElementById('kyt');
+[kz,kx,ky].forEach(e=>e.onchange=cortes);[kzr,kxr,kyr].forEach(e=>e.oninput=()=>{const k={kzr:kz,kxr:kx,kyr:ky}[e.id];if(!k.checked){k.checked=true;}cortes();});
+cortes();
+
+// tacto: giro suave, dos dedos acercan y mueven, doble toque centra y acerca
+O.dampingFactor=0.09;O.rotateSpeed=0.7;O.zoomSpeed=0.9;O.panSpeed=0.8;O.screenSpacePanning=true;
+O.touches={ONE:THREE.TOUCH.ROTATE,TWO:THREE.TOUCH.DOLLY_PAN};O.minDistance=0.6;O.maxDistance=tam*3;
+const rc=new THREE.Raycaster(),pt=new THREE.Vector2();let anim=null;
+function ir(t,p){const t0=O.target.clone(),p0=C.position.clone(),ini=performance.now();anim=k=>{const u=Math.min(1,(k-ini)/450),e=1-Math.pow(1-u,3);
+ O.target.lerpVectors(t0,t,e);C.position.lerpVectors(p0,p,e);if(u>=1)anim=null;};}
+function enfocar(x,y){const r=cv.getBoundingClientRect();pt.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);rc.setFromCamera(pt,C);
+ const pl=(objs[0]&&objs[0].material.clippingPlanes)||[];
+ const h=rc.intersectObjects(objs.filter(o=>o.visible&&!o.isLineSegments),false).find(q=>pl.every(P=>P.distanceToPoint(q.point)>=-0.001));
+ if(!h)return;const d=C.position.clone().sub(O.target);const L=Math.max(1.2,Math.min(d.length()*0.45,6));
+ ir(h.point.clone(),h.point.clone().add(d.setLength(L)));}
+let ut=0,ux=0,uy=0,dn=null;
+cv.addEventListener('pointerdown',e=>{if(e.isPrimary)dn={x:e.clientX,y:e.clientY,t:performance.now()};anim=null;});
+cv.addEventListener('pointerup',e=>{if(!e.isPrimary||!dn)return;const k=performance.now();
+ if(Math.hypot(e.clientX-dn.x,e.clientY-dn.y)>10||k-dn.t>350){ut=0;return;}
+ if(k-ut<350&&Math.hypot(e.clientX-ux,e.clientY-uy)<40){ut=0;enfocar(e.clientX,e.clientY);}else{ut=k;ux=e.clientX;uy=e.clientY;}});
+(function loop(k){requestAnimationFrame(loop);if(anim)anim(k||performance.now());O.update();R.render(S,C);})();
+carga.classList.add('chico');
+for(const [f,t] of [['instalaciones.json','Cargando las instalaciones…'],['detalle.json','Cargando juntas, telgopor y hierros…']]){agregar(await bajar(f,t));aplicar();cortes();}
+carga.textContent='';
+}catch(e){carga.textContent='No se pudo cargar el modelo: '+e.message;}})();
+</script></body></html>

@@ -1,0 +1,881 @@
+﻿Hoja;Elemento;Nivel;Posición;Ø;Cant.;Largo m;Total m;Peso kg;Observación
+COLUMNAS;C01;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C01;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C01;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C01;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C01;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C01;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C01;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C01;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,8;16,8;14,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C01;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C02;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C02;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C02;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C02;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C02;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C02;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C02;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C02;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,8;16,8;14,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C02;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C03;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C03;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C03;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C03;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C03;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C03;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C03;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C03;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,8;16,8;14,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C03;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C04;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C04;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C04;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C04;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C04;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C04;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C04;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C04;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,8;16,8;14,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C04;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C05;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C05;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C05;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C05;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C05;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C05;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C05;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C05;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,8;16,8;14,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C05;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C06;Arranque (base a +0,00 + empalme);longitudinal;Ø12;8,0;2,35;18,8;16,7;8Ø12: 3 por cara + 1 al medio de las otras dos
+COLUMNAS;C06;PB (0,00 a +2,80);longitudinal;Ø12;8,0;3,45;27,6;24,5;8Ø12: 3 por cara + 1 al medio de las otras dos
+COLUMNAS;C06;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C06;1º (+2,80 a +5,60);longitudinal;Ø12;8,0;3,45;27,6;24,5;8Ø12: 3 por cara + 1 al medio de las otras dos
+COLUMNAS;C06;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C06;2º (+5,60 a +8,40);longitudinal;Ø12;8,0;3,45;27,6;24,5;8Ø12: 3 por cara + 1 al medio de las otras dos
+COLUMNAS;C06;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C06;3º (+8,40 a techo);longitudinal;Ø12;8,0;2,8;22,4;19,9;8Ø12: 3 por cara + 1 al medio de las otras dos
+COLUMNAS;C06;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C07;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C07;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C07;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C07;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C07;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C07;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C07;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C07;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,8;16,8;14,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C07;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C08;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C08;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C08;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C08;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C08;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C08;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C08;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C08;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,8;16,8;14,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C08;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C09;Arranque (base a +0,00 + empalme);longitudinal;Ø12;8,0;2,35;18,8;16,7;8Ø12: 3 por cara + 1 al medio de las otras dos
+COLUMNAS;C09;PB (0,00 a +2,80);longitudinal;Ø12;8,0;3,45;27,6;24,5;8Ø12: 3 por cara + 1 al medio de las otras dos
+COLUMNAS;C09;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C09;1º (+2,80 a +5,60);longitudinal;Ø12;8,0;3,45;27,6;24,5;8Ø12: 3 por cara + 1 al medio de las otras dos
+COLUMNAS;C09;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C09;2º (+5,60 a +8,40);longitudinal;Ø12;8,0;3,45;27,6;24,5;8Ø12: 3 por cara + 1 al medio de las otras dos
+COLUMNAS;C09;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C09;3º (+8,40 a techo);longitudinal;Ø12;8,0;2,8;22,4;19,9;8Ø12: 3 por cara + 1 al medio de las otras dos
+COLUMNAS;C09;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C10;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C10;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C10;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C10;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C10;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C10;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C10;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C10;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,8;16,8;14,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C10;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C11;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C11;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C11;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C11;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C11;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C11;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C11;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C11;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,8;16,8;14,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C11;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C12;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C12;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C12;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C12;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C12;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C12;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C12;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C12;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,8;16,8;14,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C12;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C13;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C13;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C13;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C13;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C13;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C13;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C13;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C13;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C13;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C14;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C14;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C14;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C14;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C14;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C14;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C14;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C14;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C14;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C15;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C15;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C15;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C15;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C15;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C15;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C15;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C15;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C15;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C16;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C16;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C16;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C16;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C16;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C16;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C16;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C16;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C16;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C17;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C17;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C17;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C17;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C17;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C17;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C17;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C17;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C17;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C18;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C18;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C18;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C18;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C18;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C18;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C18;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C18;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C18;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C19;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C19;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C19;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C19;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C19;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C19;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C19;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C19;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C19;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C20;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C20;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C20;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C20;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C20;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C20;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C20;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C20;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C20;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C21;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C21;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C21;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C21;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C21;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C21;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C21;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C21;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C21;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C22;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C22;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C22;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C22;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C22;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C22;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C22;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C22;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C22;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C23;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C23;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C23;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C23;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C23;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C23;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C23;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C23;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C23;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C24;Arranque (base a +0,00 + empalme);longitudinal;Ø12;6,0;2,35;14,1;12,5;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C24;PB (0,00 a +2,80);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C24;PB (0,00 a +2,80);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C24;1º (+2,80 a +5,60);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C24;1º (+2,80 a +5,60);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C24;2º (+5,60 a +8,40);longitudinal;Ø12;6,0;3,45;20,7;18,4;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C24;2º (+5,60 a +8,40);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+COLUMNAS;C24;3º (+8,40 a techo);longitudinal;Ø12;6,0;2,6;15,6;13,9;3 barras por cara en las caras que miran al frente y al fondo
+COLUMNAS;C24;3º (+8,40 a techo);estribos 19x19 c/15 (c/10 en 50 cm sobre y bajo cada viga);Ø6;23,0;0,91;20,93;4,6;
+VIGAS;VA09;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA09;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA09;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA09;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA10;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA10;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA10;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA10;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA11;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA11;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA11;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA11;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA09;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA09;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA09;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA09;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA10;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA10;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA10;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA10;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA11;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA11;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA11;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA11;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA09;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA09;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA09;3º piso (+8,40);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA09;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA10;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA10;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA10;3º piso (+8,40);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA10;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA11;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA11;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA11;3º piso (+8,40);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA11;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA09;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA09;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA09;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA10;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA10;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA10;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA11;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA11;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA11;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA12;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA12;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA12;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA12;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA13;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA13;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA13;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA13;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA14;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA14;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA14;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA14;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA12;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA12;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA12;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA12;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA13;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA13;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA13;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA14;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA14;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA14;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA14;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA12;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA12;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA12;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA13;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA13;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA13;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA14;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA14;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA14;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA12;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA12;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA12;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA13;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA13;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA13;azotea / techo (+11,20);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA13;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA14;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA14;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA14;azotea / techo (+11,20);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA14;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA15;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA15;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA15;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA16;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA16;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA16;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA16;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA17;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA17;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA17;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA17;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA15;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA15;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA15;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA16;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA16;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA16;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA16;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA17;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA17;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA17;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA15;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA15;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA15;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA16;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA16;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA16;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA17;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA17;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA17;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA15;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA15;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA15;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA16;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA16;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA16;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA17;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VA17;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VA17;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB09;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB09;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB09;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB09;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB10;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB10;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB10;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB10;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB11;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB11;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB11;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB11;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB09;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB09;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB09;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB10;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB10;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB10;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB11;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB11;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB11;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB09;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB09;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB09;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB10;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB10;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB10;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB11;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB11;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB11;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB09;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB09;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB09;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB10;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB10;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB10;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB11;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB11;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB11;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB12;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB12;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB12;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB12;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB13;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB13;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB13;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB13;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB14;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB14;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB14;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB14;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB12;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB12;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB12;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB12;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB13;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB13;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB13;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB14;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB14;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB14;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB14;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB12;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB12;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB12;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB13;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB13;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB13;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB14;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB14;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB14;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB12;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB12;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB12;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB13;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB13;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB13;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB14;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB14;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB14;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB15;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB15;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB15;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB15;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB16;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB16;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB16;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB16;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB17;1º piso (+2,80);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB17;1º piso (+2,80);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB17;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB17;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB15;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB15;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB15;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB15;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB16;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB16;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB16;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB16;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB17;2º piso (+5,60);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB17;2º piso (+5,60);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB17;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB17;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB15;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB15;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB15;3º piso (+8,40);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB15;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB16;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB16;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB16;3º piso (+8,40);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB16;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB17;3º piso (+8,40);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB17;3º piso (+8,40);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB17;3º piso (+8,40);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB17;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB15;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB15;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB15;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB16;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB16;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB16;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VB17;azotea / techo (+11,20);inferior;Ø12;4,0;3,9;15,6;13,9;
+VIGAS;VB17;azotea / techo (+11,20);superior corrida;Ø10;3,0;3,9;11,7;7,2;
+VIGAS;VB17;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;21,0;1,1;23,1;5,1;
+VIGAS;VA01;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA01;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA01;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA02;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA02;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA02;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA01;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA01;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA01;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA02;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA02;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA02;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA01;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA01;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA01;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA02;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA02;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA02;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA01;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA01;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA01;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA02;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA02;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA02;azotea / techo (+11,20);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA02;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VD;descanso +1,25;inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VD;descanso +1,25;superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VD;descanso +1,25;suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VD;descanso +1,25;estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VD;descanso +4,05;inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VD;descanso +4,05;superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VD;descanso +4,05;suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VD;descanso +4,05;estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VD;descanso +6,85;inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VD;descanso +6,85;superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VD;descanso +6,85;suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VD;descanso +6,85;estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VD;descanso +9,65;inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VD;descanso +9,65;superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VD;descanso +9,65;estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB01;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB01;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB01;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB01;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB02;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB02;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB02;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB02;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB01;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB01;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB01;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB02;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB02;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB02;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB01;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB01;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB01;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB02;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB02;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB02;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB01;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB01;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB01;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB02;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB02;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB02;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA03;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA03;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA03;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA03;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA04;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA04;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA04;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA04;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA03;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA03;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA03;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA03;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA04;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA04;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA04;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA04;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA03;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA03;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA03;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA04;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA04;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA04;3º piso (+8,40);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA04;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA03;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA03;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA03;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA04;azotea / techo (+11,20);inferior;Ø12;4,0;4,05;16,2;14,4;
+VIGAS;VA04;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA04;azotea / techo (+11,20);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA04;azotea / techo (+11,20);estribos 15x30 Ø6 c/10 en L/4 extremos, c/15 resto;Ø6;28,0;1,1;30,8;6,8;
+VIGAS;VB03;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB03;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB03;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB03;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB04;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB04;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB04;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB04;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB03;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB03;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB03;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB04;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB04;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB04;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB04;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB03;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB03;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB03;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB04;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB04;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB04;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB03;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB03;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB03;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB04;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB04;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB04;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA05;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA05;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA05;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA05;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA06;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA06;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA06;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA06;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA05;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA05;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA05;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA06;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA06;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA06;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA05;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA05;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA05;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA06;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA06;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA06;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA05;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA05;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA05;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA06;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA06;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA06;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB05;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB05;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB05;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB05;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB06;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB06;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB06;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB06;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB05;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB05;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB05;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB06;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB06;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB06;2º piso (+5,60);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB06;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB05;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB05;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB05;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB06;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB06;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB06;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB05;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB05;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB05;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB06;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB06;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB06;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA07;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA07;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA07;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA07;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA08;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA08;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA08;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VA08;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA07;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA07;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA07;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA08;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA08;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA08;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA07;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA07;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA07;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA08;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA08;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA08;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA07;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA07;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA07;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VA08;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VA08;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VA08;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB07;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB07;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB07;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB07;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB08;1º piso (+2,80);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB08;1º piso (+2,80);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB08;1º piso (+2,80);suplemento de apoyo, 1,10 m por extremo;Ø12;4,0;1,1;4,4;3,9;0,85 dentro del tramo + 0,25 en la columna
+VIGAS;VB08;1º piso (+2,80);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB07;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB07;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB07;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB08;2º piso (+5,60);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB08;2º piso (+5,60);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB08;2º piso (+5,60);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB07;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB07;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB07;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB08;3º piso (+8,40);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB08;3º piso (+8,40);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB08;3º piso (+8,40);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB07;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB07;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB07;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VB08;azotea / techo (+11,20);inferior;Ø12;3,0;4,05;12,15;10,8;
+VIGAS;VB08;azotea / techo (+11,20);superior corrida;Ø10;3,0;4,05;12,15;7,5;
+VIGAS;VB08;azotea / techo (+11,20);estribos 15x30 Ø6 c/15;Ø6;22,0;1,1;24,2;5,4;
+VIGAS;VV voladizo fondo 20x35 (y 0,00);1º piso (+2,80);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 0,00);1º piso (+2,80);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 0,00);1º piso (+2,80);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;VV voladizo fondo 20x35 (y 3,35);1º piso (+2,80);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 3,35);1º piso (+2,80);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 3,35);1º piso (+2,80);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;VV voladizo fondo 20x35 (y 6,70);1º piso (+2,80);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 6,70);1º piso (+2,80);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 6,70);1º piso (+2,80);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;VV voladizo fondo 20x35 (y 10,05);1º piso (+2,80);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 10,05);1º piso (+2,80);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 10,05);1º piso (+2,80);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;Viga borde balcón frente 20x15;1º piso (+2,80);2Ø10 inf + 2Ø8 sup;Ø10;2,0;9,1;18,2;11,2;
+VIGAS;Viga borde balcón frente 20x15;1º piso (+2,80);superior;Ø8;2,0;9,1;18,2;7,2;
+VIGAS;Viga borde balcón frente 20x15;1º piso (+2,80);estribos 14x9 c/20;Ø6;45,0;0,62;27,9;6,2;
+VIGAS;Viga borde balcón fondo 20x15;1º piso (+2,80);2Ø10 inf + 2Ø8 sup;Ø10;2,0;10,5;21,0;13,0;
+VIGAS;Viga borde balcón fondo 20x15;1º piso (+2,80);superior;Ø8;2,0;10,5;21,0;8,3;
+VIGAS;Viga borde balcón fondo 20x15;1º piso (+2,80);estribos 14x9 c/20;Ø6;52,0;0,62;32,24;7,2;
+VIGAS;VV voladizo fondo 20x35 (y 0,00);2º piso (+5,60);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 0,00);2º piso (+5,60);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 0,00);2º piso (+5,60);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;VV voladizo fondo 20x35 (y 3,35);2º piso (+5,60);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 3,35);2º piso (+5,60);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 3,35);2º piso (+5,60);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;VV voladizo fondo 20x35 (y 6,70);2º piso (+5,60);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 6,70);2º piso (+5,60);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 6,70);2º piso (+5,60);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;VV voladizo fondo 20x35 (y 10,05);2º piso (+5,60);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 10,05);2º piso (+5,60);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 10,05);2º piso (+5,60);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;Viga borde balcón frente 20x15;2º piso (+5,60);2Ø10 inf + 2Ø8 sup;Ø10;2,0;9,1;18,2;11,2;
+VIGAS;Viga borde balcón frente 20x15;2º piso (+5,60);superior;Ø8;2,0;9,1;18,2;7,2;
+VIGAS;Viga borde balcón frente 20x15;2º piso (+5,60);estribos 14x9 c/20;Ø6;45,0;0,62;27,9;6,2;
+VIGAS;Viga borde balcón fondo 20x15;2º piso (+5,60);2Ø10 inf + 2Ø8 sup;Ø10;2,0;10,5;21,0;13,0;
+VIGAS;Viga borde balcón fondo 20x15;2º piso (+5,60);superior;Ø8;2,0;10,5;21,0;8,3;
+VIGAS;Viga borde balcón fondo 20x15;2º piso (+5,60);estribos 14x9 c/20;Ø6;52,0;0,62;32,24;7,2;
+VIGAS;VV voladizo fondo 20x35 (y 0,00);3º piso (+8,40);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 0,00);3º piso (+8,40);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 0,00);3º piso (+8,40);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;VV voladizo fondo 20x35 (y 3,35);3º piso (+8,40);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 3,35);3º piso (+8,40);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 3,35);3º piso (+8,40);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;VV voladizo fondo 20x35 (y 6,70);3º piso (+8,40);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 6,70);3º piso (+8,40);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 6,70);3º piso (+8,40);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;VV voladizo fondo 20x35 (y 10,05);3º piso (+8,40);superior;Ø12;3,0;2,77;8,31;7,4;sigue 1,50 m dentro de la viga VB del mismo eje
+VIGAS;VV voladizo fondo 20x35 (y 10,05);3º piso (+8,40);inferior;Ø10;2,0;1,3;2,6;1,6;
+VIGAS;VV voladizo fondo 20x35 (y 10,05);3º piso (+8,40);estribos 15x30 c/15;Ø6;9,0;1,1;9,9;2,2;
+VIGAS;Viga borde balcón frente 20x15;3º piso (+8,40);2Ø10 inf + 2Ø8 sup;Ø10;2,0;9,1;18,2;11,2;
+VIGAS;Viga borde balcón frente 20x15;3º piso (+8,40);superior;Ø8;2,0;9,1;18,2;7,2;
+VIGAS;Viga borde balcón frente 20x15;3º piso (+8,40);estribos 14x9 c/20;Ø6;45,0;0,62;27,9;6,2;
+VIGAS;Viga borde balcón fondo 20x15;3º piso (+8,40);2Ø10 inf + 2Ø8 sup;Ø10;2,0;10,5;21,0;13,0;
+VIGAS;Viga borde balcón fondo 20x15;3º piso (+8,40);superior;Ø8;2,0;10,5;21,0;8,3;
+VIGAS;Viga borde balcón fondo 20x15;3º piso (+8,40);estribos 14x9 c/20;Ø6;52,0;0,62;32,24;7,2;
+VIGAS;VBR brochal azotea 20x35 (x 4,52, de VA02 a VA04);azotea (+11,20);inferior;Ø12;4,0;3,65;14,6;13,0;
+VIGAS;VBR brochal azotea 20x35 (x 4,52, de VA02 a VA04);azotea (+11,20);superior;Ø10;2,0;3,65;7,3;4,5;
+VIGAS;VBR brochal azotea 20x35 (x 4,52, de VA02 a VA04);azotea (+11,20);estribos 15x30 c/15;Ø6;22,0;1,1;24,2;5,4;
+LOSAS;Balcón frente: negativo sobre cada vigueta;1º piso (+2,80);2Ø10 por vigueta en la capa;Ø10;32,0;3,0;96,0;59,2;"16 viguetas; 1,225 de voladizo + 1,75 hacia adentro"
+LOSAS;Balcón fondo: negativo sobre cada vigueta;1º piso (+2,80);2Ø10 por vigueta en la capa;Ø10;36,0;2,7;97,2;60,0;18 viguetas
+LOSAS;Voladizo del hueco de escalera;1º piso (+2,80);1Ø12 por vigueta en la capa;Ø12;6,0;2,5;15,0;13,3;6 viguetas de 1,08 m
+LOSAS;Balcón frente: negativo sobre cada vigueta;2º piso (+5,60);2Ø10 por vigueta en la capa;Ø10;32,0;3,0;96,0;59,2;"16 viguetas; 1,225 de voladizo + 1,75 hacia adentro"
+LOSAS;Balcón fondo: negativo sobre cada vigueta;2º piso (+5,60);2Ø10 por vigueta en la capa;Ø10;36,0;2,7;97,2;60,0;18 viguetas
+LOSAS;Voladizo del hueco de escalera;2º piso (+5,60);1Ø12 por vigueta en la capa;Ø12;6,0;2,5;15,0;13,3;6 viguetas de 1,08 m
+LOSAS;Balcón frente: negativo sobre cada vigueta;3º piso (+8,40);2Ø10 por vigueta en la capa;Ø10;32,0;3,0;96,0;59,2;"16 viguetas; 1,225 de voladizo + 1,75 hacia adentro"
+LOSAS;Balcón fondo: negativo sobre cada vigueta;3º piso (+8,40);2Ø10 por vigueta en la capa;Ø10;36,0;2,7;97,2;60,0;18 viguetas
+LOSAS;Voladizo del hueco de escalera;3º piso (+8,40);1Ø12 por vigueta en la capa;Ø12;6,0;2,5;15,0;13,3;6 viguetas de 1,08 m
+LOSAS;Losa casilla de tanques 12 cm;+13,60;malla inferior Ø8 c/20 en ambos sentidos;Ø8;31,0;3,0;93,0;36,7;
+LOSAS;Losa casilla de tanques 12 cm;+13,60;borde superior Ø8 c/20 L 0,80;Ø8;56,0;0,8;44,8;17,7;
+ESCALERA;Losa escalera h=17 (tramo 1);PB a 1º;longitudinal inferior Ø10 c/15;Ø10;8,0;4,1;32,8;20,2;
+ESCALERA;Losa escalera h=17 (tramo 1);PB a 1º;repartición Ø8 c/25;Ø8;17,0;1,05;17,85;7,1;
+ESCALERA;Losa escalera h=17 (tramo 1);PB a 1º;superior en apoyos Ø8 c/20, 1,00 m;Ø8;12,0;1,0;12,0;4,7;
+ESCALERA;Losa escalera h=17 (tramo 2);PB a 1º;longitudinal inferior Ø10 c/15;Ø10;8,0;4,1;32,8;20,2;
+ESCALERA;Losa escalera h=17 (tramo 2);PB a 1º;repartición Ø8 c/25;Ø8;17,0;1,05;17,85;7,1;
+ESCALERA;Losa escalera h=17 (tramo 2);PB a 1º;superior en apoyos Ø8 c/20, 1,00 m;Ø8;12,0;1,0;12,0;4,7;
+ESCALERA;VD viga de descanso 20x35 +1,25 (C05 a C09);PB a 1º;inferior;Ø12;3,0;4,05;12,15;10,8;
+ESCALERA;VD viga de descanso 20x35 +1,25 (C05 a C09);PB a 1º;superior corrida;Ø10;3,0;4,05;12,15;7,5;
+ESCALERA;VD viga de descanso 20x35 +1,25 (C05 a C09);PB a 1º;suplemento de apoyo;Ø12;4,0;1,1;4,4;3,9;
+ESCALERA;VD viga de descanso 20x35 +1,25 (C05 a C09);PB a 1º;estribos c/15;Ø6;22,0;1,1;24,2;5,4;
+ESCALERA;Losa escalera h=17 (tramo 1);1º a 2º;longitudinal inferior Ø10 c/15;Ø10;8,0;4,1;32,8;20,2;
+ESCALERA;Losa escalera h=17 (tramo 1);1º a 2º;repartición Ø8 c/25;Ø8;17,0;1,05;17,85;7,1;
+ESCALERA;Losa escalera h=17 (tramo 1);1º a 2º;superior en apoyos Ø8 c/20, 1,00 m;Ø8;12,0;1,0;12,0;4,7;
+ESCALERA;Losa escalera h=17 (tramo 2);1º a 2º;longitudinal inferior Ø10 c/15;Ø10;8,0;4,1;32,8;20,2;
+ESCALERA;Losa escalera h=17 (tramo 2);1º a 2º;repartición Ø8 c/25;Ø8;17,0;1,05;17,85;7,1;
+ESCALERA;Losa escalera h=17 (tramo 2);1º a 2º;superior en apoyos Ø8 c/20, 1,00 m;Ø8;12,0;1,0;12,0;4,7;
+ESCALERA;VD viga de descanso 20x35 +4,05 (C05 a C09);1º a 2º;inferior;Ø12;3,0;4,05;12,15;10,8;
+ESCALERA;VD viga de descanso 20x35 +4,05 (C05 a C09);1º a 2º;superior corrida;Ø10;3,0;4,05;12,15;7,5;
+ESCALERA;VD viga de descanso 20x35 +4,05 (C05 a C09);1º a 2º;suplemento de apoyo;Ø12;4,0;1,1;4,4;3,9;
+ESCALERA;VD viga de descanso 20x35 +4,05 (C05 a C09);1º a 2º;estribos c/15;Ø6;22,0;1,1;24,2;5,4;
+ESCALERA;Losa escalera h=17 (tramo 1);2º a 3º;longitudinal inferior Ø10 c/15;Ø10;8,0;4,1;32,8;20,2;
+ESCALERA;Losa escalera h=17 (tramo 1);2º a 3º;repartición Ø8 c/25;Ø8;17,0;1,05;17,85;7,1;
+ESCALERA;Losa escalera h=17 (tramo 1);2º a 3º;superior en apoyos Ø8 c/20, 1,00 m;Ø8;12,0;1,0;12,0;4,7;
+ESCALERA;Losa escalera h=17 (tramo 2);2º a 3º;longitudinal inferior Ø10 c/15;Ø10;8,0;4,1;32,8;20,2;
+ESCALERA;Losa escalera h=17 (tramo 2);2º a 3º;repartición Ø8 c/25;Ø8;17,0;1,05;17,85;7,1;
+ESCALERA;Losa escalera h=17 (tramo 2);2º a 3º;superior en apoyos Ø8 c/20, 1,00 m;Ø8;12,0;1,0;12,0;4,7;
+ESCALERA;VD viga de descanso 20x35 +6,85 (C05 a C09);2º a 3º;inferior;Ø12;3,0;4,05;12,15;10,8;
+ESCALERA;VD viga de descanso 20x35 +6,85 (C05 a C09);2º a 3º;superior corrida;Ø10;3,0;4,05;12,15;7,5;
+ESCALERA;VD viga de descanso 20x35 +6,85 (C05 a C09);2º a 3º;suplemento de apoyo;Ø12;4,0;1,1;4,4;3,9;
+ESCALERA;VD viga de descanso 20x35 +6,85 (C05 a C09);2º a 3º;estribos c/15;Ø6;22,0;1,1;24,2;5,4;
+ESCALERA;Losa escalera h=17 (tramo 1);3º a azotea;longitudinal inferior Ø10 c/15;Ø10;8,0;4,1;32,8;20,2;
+ESCALERA;Losa escalera h=17 (tramo 1);3º a azotea;repartición Ø8 c/25;Ø8;17,0;1,05;17,85;7,1;
+ESCALERA;Losa escalera h=17 (tramo 1);3º a azotea;superior en apoyos Ø8 c/20, 1,00 m;Ø8;12,0;1,0;12,0;4,7;
+ESCALERA;Losa escalera h=17 (tramo 2);3º a azotea;longitudinal inferior Ø10 c/15;Ø10;8,0;4,1;32,8;20,2;
+ESCALERA;Losa escalera h=17 (tramo 2);3º a azotea;repartición Ø8 c/25;Ø8;17,0;1,05;17,85;7,1;
+ESCALERA;Losa escalera h=17 (tramo 2);3º a azotea;superior en apoyos Ø8 c/20, 1,00 m;Ø8;12,0;1,0;12,0;4,7;
+ESCALERA;VD viga de descanso 20x35 +9,65 (C05 a C09);3º a azotea;inferior;Ø12;3,0;4,05;12,15;10,8;
+ESCALERA;VD viga de descanso 20x35 +9,65 (C05 a C09);3º a azotea;superior corrida;Ø10;3,0;4,05;12,15;7,5;
+ESCALERA;VD viga de descanso 20x35 +9,65 (C05 a C09);3º a azotea;suplemento de apoyo;Ø12;4,0;1,1;4,4;3,9;
+ESCALERA;VD viga de descanso 20x35 +9,65 (C05 a C09);3º a azotea;estribos c/15;Ø6;22,0;1,1;24,2;5,4;
+FUNDACIONES A;Base C01 (1A) 1,85 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;7,0;2,05;14,35;12,7;
+FUNDACIONES A;Base C01 (1A) 1,85 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;16,0;1,0;16,0;14,2;
+FUNDACIONES A;Tensor 20x30 de C01;-0,65 a -0,35;longitudinal;Ø12;4,0;3,9;15,6;13,9;T = 73 kN
+FUNDACIONES A;Tensor 20x30 de C01;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES A;Base C02 (1B) 1,65 x 1,65 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;14,0;1,85;25,9;23,0;
+FUNDACIONES A;Base C02 (1B) 1,65 x 1,65 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;14,0;1,85;25,9;23,0;
+FUNDACIONES A;Base C03 (1C) 1,65 x 1,65 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;14,0;1,85;25,9;23,0;
+FUNDACIONES A;Base C03 (1C) 1,65 x 1,65 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;14,0;1,85;25,9;23,0;
+FUNDACIONES A;Base C04 (1D) 1,85 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;7,0;2,05;14,35;12,7;
+FUNDACIONES A;Base C04 (1D) 1,85 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;16,0;1,0;16,0;14,2;
+FUNDACIONES A;Tensor 20x30 de C04;-0,65 a -0,35;longitudinal;Ø12;4,0;3,9;15,6;13,9;T = 72 kN
+FUNDACIONES A;Tensor 20x30 de C04;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES A;Base C05 (2A) 2,60 x 1,00 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;9,0;2,8;25,2;22,4;
+FUNDACIONES A;Base C05 (2A) 2,60 x 1,00 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;22,0;1,2;26,4;23,4;
+FUNDACIONES A;Tensor 20x30 de C05;-0,65 a -0,35;longitudinal;Ø16;4,0;3,9;15,6;24,6;T = 172 kN
+FUNDACIONES A;Tensor 20x30 de C05;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES A;Base C06 (2B) 1,90 x 1,90 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;16,0;2,1;33,6;29,8;
+FUNDACIONES A;Base C06 (2B) 1,90 x 1,90 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;16,0;2,1;33,6;29,8;
+FUNDACIONES A;Base C07 (2C) 1,75 x 1,75 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;15,0;1,95;29,25;26,0;
+FUNDACIONES A;Base C07 (2C) 1,75 x 1,75 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;15,0;1,95;29,25;26,0;
+FUNDACIONES A;Base C08 (2D) 2,20 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;7,0;2,4;16,8;14,9;
+FUNDACIONES A;Base C08 (2D) 2,20 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;19,0;1,0;19,0;16,9;
+FUNDACIONES A;Tensor 20x30 de C08;-0,65 a -0,35;longitudinal;Ø12;4,0;3,9;15,6;13,9;T = 85 kN
+FUNDACIONES A;Tensor 20x30 de C08;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES A;Base C09 (3A) 2,05 x 1,00 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;9,0;2,25;20,25;18,0;
+FUNDACIONES A;Base C09 (3A) 2,05 x 1,00 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;18,0;1,2;21,6;19,2;
+FUNDACIONES A;Tensor 20x30 de C09;-0,65 a -0,35;longitudinal;Ø12;4,0;3,9;15,6;13,9;T = 133 kN
+FUNDACIONES A;Tensor 20x30 de C09;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES A;Base C10 (3B) 1,65 x 1,65 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;14,0;1,85;25,9;23,0;
+FUNDACIONES A;Base C10 (3B) 1,65 x 1,65 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;14,0;1,85;25,9;23,0;
+FUNDACIONES A;Base C11 (3C) 1,45 x 1,45 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;13,0;1,65;21,45;19,0;
+FUNDACIONES A;Base C11 (3C) 1,45 x 1,45 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;13,0;1,65;21,45;19,0;
+FUNDACIONES A;Base C12 (3D) 1,40 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;7,0;1,6;11,2;9,9;
+FUNDACIONES A;Base C12 (3D) 1,40 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;12,0;1,0;12,0;10,7;
+FUNDACIONES A;Tensor 20x30 de C12;-0,65 a -0,35;longitudinal;Ø12;4,0;3,9;15,6;13,9;T = 53 kN
+FUNDACIONES A;Tensor 20x30 de C12;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES A;Encadenados inferiores 25x20 bloque A (11 piezas);-0,20 a 0,00;4Ø10;Ø10;44,0;3,9;171,6;105,9;
+FUNDACIONES A;Encadenados inferiores 25x20 bloque A (11 piezas);-0,20 a 0,00;estribos c/20;Ø6;198,0;0,85;168,3;37,4;
+FUNDACIONES B;Base C13 (4A) 1,25 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;7,0;1,45;10,15;9,0;
+FUNDACIONES B;Base C13 (4A) 1,25 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;11,0;1,0;11,0;9,8;
+FUNDACIONES B;Tensor 20x30 de C13;-0,65 a -0,35;longitudinal;Ø12;4,0;3,9;15,6;13,9;T = 46 kN
+FUNDACIONES B;Tensor 20x30 de C13;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES B;Base C14 (4B) 1,35 x 1,35 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;12,0;1,55;18,6;16,5;
+FUNDACIONES B;Base C14 (4B) 1,35 x 1,35 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;12,0;1,55;18,6;16,5;
+FUNDACIONES B;Base C15 (4C) 1,35 x 1,35 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;12,0;1,55;18,6;16,5;
+FUNDACIONES B;Base C15 (4C) 1,35 x 1,35 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;12,0;1,55;18,6;16,5;
+FUNDACIONES B;Base C16 (4D) 1,25 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;7,0;1,45;10,15;9,0;
+FUNDACIONES B;Base C16 (4D) 1,25 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;11,0;1,0;11,0;9,8;
+FUNDACIONES B;Tensor 20x30 de C16;-0,65 a -0,35;longitudinal;Ø12;4,0;3,9;15,6;13,9;T = 46 kN
+FUNDACIONES B;Tensor 20x30 de C16;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES B;Base C17 (5A) 1,90 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;7,0;2,1;14,7;13,1;
+FUNDACIONES B;Base C17 (5A) 1,90 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;16,0;1,0;16,0;14,2;
+FUNDACIONES B;Tensor 20x30 de C17;-0,65 a -0,35;longitudinal;Ø12;4,0;3,9;15,6;13,9;T = 73 kN
+FUNDACIONES B;Tensor 20x30 de C17;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES B;Base C18 (5B) 1,60 x 1,60 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;14,0;1,8;25,2;22,4;
+FUNDACIONES B;Base C18 (5B) 1,60 x 1,60 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;14,0;1,8;25,2;22,4;
+FUNDACIONES B;Base C19 (5C) 1,60 x 1,60 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;14,0;1,8;25,2;22,4;
+FUNDACIONES B;Base C19 (5C) 1,60 x 1,60 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;14,0;1,8;25,2;22,4;
+FUNDACIONES B;Base C20 (5D) 1,90 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;7,0;2,1;14,7;13,1;
+FUNDACIONES B;Base C20 (5D) 1,90 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;16,0;1,0;16,0;14,2;
+FUNDACIONES B;Tensor 20x30 de C20;-0,65 a -0,35;longitudinal;Ø12;4,0;3,9;15,6;13,9;T = 73 kN
+FUNDACIONES B;Tensor 20x30 de C20;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES B;Base C21 (6A) 1,95 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;7,0;2,15;15,05;13,4;
+FUNDACIONES B;Base C21 (6A) 1,95 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;17,0;1,0;17,0;15,1;
+FUNDACIONES B;Tensor 20x30 de C21;-0,65 a -0,35;longitudinal;Ø12;4,0;3,9;15,6;13,9;T = 75 kN
+FUNDACIONES B;Tensor 20x30 de C21;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES B;Base C22 (6B) 1,60 x 1,60 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;14,0;1,8;25,2;22,4;
+FUNDACIONES B;Base C22 (6B) 1,60 x 1,60 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;14,0;1,8;25,2;22,4;
+FUNDACIONES B;Base C23 (6C) 1,60 x 1,60 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;14,0;1,8;25,2;22,4;
+FUNDACIONES B;Base C23 (6C) 1,60 x 1,60 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;14,0;1,8;25,2;22,4;
+FUNDACIONES B;Base C24 (6D) 1,95 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en x;Ø12;7,0;2,15;15,05;13,4;
+FUNDACIONES B;Base C24 (6D) 1,95 x 0,80 x 0,50;-1,50 a -1,00;malla inf. Ø12 c/12, barras en y;Ø12;17,0;1,0;17,0;15,1;
+FUNDACIONES B;Tensor 20x30 de C24;-0,65 a -0,35;longitudinal;Ø12;4,0;3,9;15,6;13,9;T = 75 kN
+FUNDACIONES B;Tensor 20x30 de C24;-0,65 a -0,35;estribos c/15;Ø6;22,0;0,95;20,9;4,6;
+FUNDACIONES B;Encadenados inferiores 25x20 bloque B (10 piezas);-0,20 a 0,00;4Ø10;Ø10;40,0;3,9;156,0;96,3;
+FUNDACIONES B;Encadenados inferiores 25x20 bloque B (10 piezas);-0,20 a 0,00;estribos c/20;Ø6;180,0;0,85;153,0;34,0;

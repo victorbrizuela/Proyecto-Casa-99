@@ -1,0 +1,69 @@
+# Proyecto Casa 99
+
+Página web estática de la obra Casa 99: modelo 3D con instalaciones, etapas, cómputo, compras, flujo de fondos, estructura, eléctrica, aberturas, planos, normativa y pendientes.
+
+No tiene servidor ni base de datos. Es un `index.html` que lee archivos JSON que están al lado. Se publica con GitHub Pages desde la rama `main`, carpeta raíz.
+
+El detalle de cada pestaña y del manejo del 3D está en [LEEME.md](LEEME.md).
+
+## Ver la página en tu computadora
+
+Con doble clic no anda, porque el navegador no deja leer los JSON. Abrí una terminal en la carpeta del repositorio y corré:
+
+```
+python3 -m http.server 8000
+```
+
+Después entrá a `http://localhost:8000`.
+
+## Qué archivo cambiar según lo que quieras modificar
+
+| Querés cambiar | Archivo |
+|---|---|
+| Un texto, una tabla, un precio o una fila de cualquier pestaña que no sea el 3D | `datos.json` (clave `pestanas`). Los CSV de `datos/` son solo una copia para Excel: la página no los lee. |
+| El aspecto, los colores, el visor 3D o los controles | `fuente/plantilla.html`, y después regenerar `index.html` (ver abajo). Para algo chico se puede tocar `index.html` directo, pero se pierde al regenerar. |
+| Cómo se dibujan las pestañas (el código que lee `datos.json`) | `fuente/doc.js`, y después regenerar `index.html`. |
+| El modelo 3D (muros, losas, instalaciones, detalle) | `edificio.json`, `instalaciones.json` y `detalle.json`. Salen del modelo del proyecto; no se editan a mano. |
+| Una lámina de planos | `planos/` (imagen grande y su miniatura `t-...`). `planos/origen.json` dice de qué PDF salió cada juego. |
+| Las fichas de aberturas | `aberturas/` |
+| La memoria de cálculo estructural | `memoria.html` |
+
+## Cómo regenerar la página
+
+### 1. Los datos de las pestañas (`datos.json`, `datos/*.csv`, `planos/`)
+
+Salen de las planillas Excel del proyecto, que **no están en este repositorio**. El script es `fuente/datos.py`.
+
+Necesita Python 3 con `openpyxl`, y para los planos `pdftoppm` y `pdftotext` (poppler) y `convert` (ImageMagick).
+
+```
+pip install openpyxl
+CASA99_PLANILLAS=/ruta/a/la/carpeta/del/proyecto python3 fuente/datos.py .
+```
+
+`CASA99_PLANILLAS` es la carpeta donde están las subcarpetas del proyecto (`casa99-computo-etapas/`, `casa99-flujo/`, `casa99-estructura/`, `casa99-instalaciones/`, `casa99-modelo/`). Si no se indica, usa `/mnt/project-files`. Las rutas exactas de cada planilla están arriba de todo del script, y de cada una toma siempre la versión más nueva.
+
+### 2. La página (`index.html`)
+
+```
+python3 fuente/armar.py fuente/visor_3d_anterior.html index.html
+```
+
+Junta `fuente/plantilla.html` (estilo y 3D) con `fuente/doc.js` (pestañas) y copia del visor anterior las categorías, niveles y etapas de obra del 3D.
+
+### 3. Revisar y publicar
+
+1. Abrí la página con el servidor local y mirá que carguen el 3D y todas las pestañas.
+2. Hacé commit y push a `main`. GitHub Pages la vuelve a publicar sola en uno o dos minutos.
+
+## Notas para quien la modifique
+
+- Mantené las rutas relativas: la página se sirve desde una subcarpeta (`/proyecto-casa-99/`), así que no uses rutas que empiecen con `/`.
+- `lib/three.min.js` es three.js 0.147 (licencia MIT), incluido para no depender de internet. No lo cambies de versión sin probar el 3D.
+- El archivo `.nojekyll` hace que GitHub Pages publique los archivos tal cual. No lo borres.
+- Ningún archivo pasa de 100 MB, que es el límite de GitHub por archivo. El más grande es `instalaciones.json` (5 MB).
+- La página es pública: todo lo que se suba acá lo puede ver cualquiera que tenga el link.
+
+## Versión
+
+Modelo y datos del 15-12-26.
