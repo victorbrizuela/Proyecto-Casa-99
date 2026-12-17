@@ -2,7 +2,7 @@
 """Arma datos.json de la página de Casa 99 a partir de las planillas del proyecto.
 Uso: python3 datos.py SALIDA_DIR
 Lee de /mnt/project-files. Cuando exista el libro unificado, cambiar las rutas de abajo."""
-import sys, os, json, re, glob, datetime, subprocess, shutil
+import sys, os, json, re, glob, datetime, subprocess, shutil, tempfile
 import openpyxl
 
 PF = os.environ.get('CASA99_PLANILLAS', '/mnt/project-files')  # carpeta con las planillas del proyecto
@@ -179,10 +179,19 @@ def ult(*pats):
     for pat in pats: c = c or glob.glob(PZ + pat) or glob.glob(PZ + 'SUPERADOS/' + pat)   # si otro trabajo movió la última versión a SUPERADOS mientras arma la nueva
     return max(c, key=lambda f: (vnum(f), os.path.getmtime(f)))
 def ver(f): return ('V%d' % vnum(f)) if vnum(f) else datetime.datetime.fromtimestamp(os.path.getmtime(f)).strftime('%d-%m-%y')
-_jc, _is, _ds = ult('CASA 99 - V* JUEGO COMPLETO DE LAMINAS*.pdf'), ult('CASA 99 - V* LAMINAS SANITARIAS*.pdf'), ult('CASA 99 - DETALLES SANITARIOS V*.pdf', 'CASA 99 - DETALLES*.pdf')
+# Desde el V18 (17-12-26) los planos vienen partidos: "CASA 99 - PLANOS - JUEGO COMPLETO n de 7 (...).pdf"
+# y "CASA 99 - PLANOS - SANITARIAS n de 4 (...).pdf". Si están, se unen en un solo PDF temporal.
+def partes(nombre):
+    c = sorted(glob.glob(PZ + 'CASA 99 - PLANOS - %s * de *.pdf' % nombre), key=lambda f: int(re.search(r' (\d+) de \d+', os.path.basename(f)).group(1)))
+    if not c: return None
+    u = os.path.join(tempfile.gettempdir(), 'CASA 99 - PLANOS - %s V18.pdf' % nombre)
+    subprocess.run(['pdfunite'] + c + [u], check=True)
+    os.utime(u, (max(os.path.getmtime(f) for f in c),) * 2)
+    return u
+_jc = partes('JUEGO COMPLETO') or ult('CASA 99 - V* JUEGO COMPLETO DE LAMINAS*.pdf')
+_is = partes('SANITARIAS') or ult('CASA 99 - V* LAMINAS SANITARIAS*.pdf')
 juegos = [('jc', 'Juego completo de láminas %s (con las municipales M-00 a M-05)' % ver(_jc), _jc),
-          ('is', 'Láminas sanitarias %s (IS-01 a IS-08 y techos)' % ver(_is), _is),
-          ('ds', 'Detalles sanitarios %s' % ver(_ds), _ds),
+          ('is', 'Láminas sanitarias %s (IS-01 a IS-08, IG-01 e IG-02)' % ver(_is), _is),
           ('ie', 'Eléctrica etapa 1: IE-01, IE-02 y unifilar (vista previa)', sorted(glob.glob(PF + '/casa99-instalaciones/electrica/etapa1/*VISTA PREVIA*.pdf'), key=os.path.getmtime)[-1])]
 # vistas previas: se rehacen solo si cambió el PDF de origen
 os.makedirs(os.path.join(OUT, 'planos'), exist_ok=True)
@@ -280,15 +289,7 @@ P['computo'] = [
     {'t': 'h2', 'x': 'Reglas de la lista'},
     {'t': 'lista', 'items': reglas},
 ]
-P['compras'] = [
-    {'t': 'h1', 'x': 'Listas de compra por etapa'},
-    {'t': 'p', 'x': 'Lo que falta comprar y pagar en cada etapa, en el orden de la obra: equipos al arrancar, fundaciones, enterrado, estructura, colgado bajo la losa, obra gruesa, terminaciones y equipamiento. La mano de obra de cada rubro va pegada abajo de sus materiales. Sale de la misma lista del cómputo, ya descontado el acopio.', 'c': 'mut'},
-    {'t': 'kpis', 'items': [{'n': 'Materiales y equipos a pagar', 'v': M(res['TOTAL']['falta'] - res['TOTAL']['mo'])}, {'n': 'Mano de obra y servicios', 'v': M(res['TOTAL']['mo'])}, {'n': 'Total a pagar', 'v': M(res['TOTAL']['falta']), 'x': 'sin contingencia'}, {'n': 'Sale del acopio', 'v': M(res['TOTAL']['acopio'])}]},
-    {'t': 'tabla', 'id': 'compras', 'csv': 'compras', 'cols': [{'n': 'Etapa'}, {'n': 'Momento'}, {'n': 'Rubro'}, {'n': 'Ítem'}, {'n': 'A comprar'}, {'n': 'Precio unit.', 'k': '$'}, {'n': 'A pagar', 'k': '$', 's': 1}, {'n': 'Precio', 'k': 'tag'}, {'n': 'Fuente'}],
-     'filas': compras, 'grupo': 1, 'ocultar': [0, 1], 'filtro': {'col': 0, 'n': 'Etapa', 'def': 'E1', 'sinTodas': False}, 'buscar': True, 'stack': True, 'total': True},
-    {'t': 'h2', 'x': 'Lo que cambió de etapa y por qué'},
-    {'t': 'tabla', 'cols': [{'n': 'Qué'}, {'n': 'Estaba en'}, {'n': 'Pasa a'}, {'n': 'Por qué'}], 'filas': movidas, 'stack': True},
-]
+# 17-12-26: la pestaña de listas de compra por etapa se sacó; manda la lista única del cómputo.
 P['flujo'] = [
     {'t': 'h1', 'x': 'Flujo de fondos por las 7 etapas'},
     {'t': 'p', 'x': 'Bloque A primero, una etapa detrás de la otra, a ritmo de obra. Pesos de diciembre 2026 (sin inflación), con el 12 % de contingencia. Los datos marcados SUPUESTO se cambian en la planilla y todo se recalcula.', 'c': 'mut'},
@@ -350,8 +351,8 @@ P['aberturas'] = [
         {'h': 'Lo que falta', 'li': ['Precios: la ficha no los tiene (no se inventan).', 'Bisagras, cerrojos y herrajes de la plegadiza del fondo.', 'El tipo de vidrio: está pendiente verificar si hace falta vidrio de seguridad.']}]},
     {'t': 'galeria', 'items': [{'src': 'aberturas/a%d.jpg' % i, 'thumb': 'aberturas/a%d.jpg' % i, 'tit': t} for i, t in enumerate(['Vista desde adentro', 'Cortes horizontales: jamba y encuentro de hojas', 'Cortes verticales: umbral y dintel', 'Cómo se arma el repartido'], 1)]},
 ]
-P['planos'] = [{'t': 'h1', 'x': 'Planos ' + ver(_jc)}, {'t': 'p', 'x': 'Vista previa de cada lámina. Tocá una para verla grande; los PDF originales están en la carpeta de piezas de instalaciones del proyecto y en el Drive.', 'c': 'mut'}]
-for k in ('jc', 'is', 'ds'):
+P['planos'] = [{'t': 'h1', 'x': 'Planos ' + ver(_jc)}, {'t': 'p', 'x': 'Vista previa de cada lámina. Tocá una para verla grande; los PDF originales están en la carpeta de planos del Drive.', 'c': 'mut'}]
+for k in ('jc', 'is'):
     P['planos'] += [{'t': 'h2', 'x': gal[k][0]}, {'t': 'galeria', 'items': gal[k][1]}]
 P['normativa'] = [
     {'t': 'h1', 'x': 'Normativa'},
