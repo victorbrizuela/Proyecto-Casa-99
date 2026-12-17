@@ -68,7 +68,7 @@ python3 fuente/parche_modelo.py fuente/base/edificio_15-12-26.json edificio.json
 python3 fuente/arboles.py edificio.json
 ```
 
-`instalaciones.json` se arma igual, desde `fuente/base/instalaciones_15-12-26.json` más `fuente/cambios_inst/*.json` (por ahora, la bajada pluvial de la cochera llevada a la medianera):
+`instalaciones.json` se arma igual, desde `fuente/base/instalaciones_15-12-26.json` más `fuente/cambios_inst/*.json` (la bajada pluvial de la cochera llevada a la medianera y los termotanques redondeados):
 
 ```
 python3 fuente/parche_modelo.py fuente/base/instalaciones_15-12-26.json instalaciones.json fuente/cambios_inst/*.json
