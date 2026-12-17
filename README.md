@@ -58,7 +58,7 @@ Junta `fuente/plantilla.html` (estilo y 3D) con `fuente/doc.js` (pestañas) y co
 
 ## Notas para quien la modifique
 
-- Mantené las rutas relativas: la página se sirve desde una subcarpeta (`/proyecto-casa-99/`), así que no uses rutas que empiecen con `/`.
+- Mantené las rutas relativas: la página se sirve desde una subcarpeta (`/Proyecto-Casa-99/`), así que no uses rutas que empiecen con `/`.
 - `lib/three.min.js` es three.js 0.147 (licencia MIT), incluido para no depender de internet. No lo cambies de versión sin probar el 3D.
 - El archivo `.nojekyll` hace que GitHub Pages publique los archivos tal cual. No lo borres.
 - Ningún archivo pasa de 100 MB, que es el límite de GitHub por archivo. El más grande es `instalaciones.json` (5 MB).
