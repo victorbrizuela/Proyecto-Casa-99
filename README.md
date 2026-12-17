@@ -25,6 +25,7 @@ Después entrá a `http://localhost:8000`.
 | Cómo se dibujan las pestañas (el código que lee `datos.json`) | `fuente/doc.js`, y después regenerar `index.html`. |
 | El modelo 3D (muros, losas, instalaciones, detalle) | `edificio.json`, `instalaciones.json` y `detalle.json`. Salen del modelo del proyecto; no se editan a mano. |
 | Cambios al modelo después del 15-12 (portón, medidores, revoques, techo B…) | `fuente/cambios/*.json`, aplicados con `fuente/parche_modelo.py` (ver paso 2). |
+| Cosas que van solo en la página (puertas balcón semiabiertas, toldo y mesitas del local) | `fuente/tanda2_pagina.py` escribe `fuente/cambios/2026-12-17_tanda2_pagina.json`; las figuras salen de `fuente/geo.py`. No van al IFC ni al cómputo. |
 | Los árboles del entorno | Cada árbol se elige y se oculta entero (tronco, ramas y copa). El número de árbol de cada triángulo lo agrega `fuente/arboles.py` a `edificio.json` (ver paso 2). |
 | Una lámina de planos | `planos/` (imagen grande y su miniatura `t-...`). `planos/origen.json` dice de qué PDF salió cada juego. |
 | Las fichas de aberturas | `aberturas/` |
