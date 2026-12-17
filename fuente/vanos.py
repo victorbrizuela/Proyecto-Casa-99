@@ -11,7 +11,7 @@ en el espesor del muro.
 Uso: python3 fuente/vanos.py edificio.json fuente/base/detalle_15-12-26.json detalle.json
 (edificio.json se corrige en el lugar; detalle.json se arma desde la base).
 """
-import sys, json, base64, glob, os
+import sys, json, base64, glob, os, re
 import numpy as np
 
 f_edif, f_det_base, f_det = sys.argv[1:4]
@@ -144,6 +144,54 @@ def hormigon_visto(Dx):
     Dx['grupos'] = [g for g in Dx['grupos'] if 'q' not in g or len(base64.b64decode(g['i'])) > 0]
     print(f'hormigón visto: {m2:.1f} m2 de revoque sobre vigas y columnas y {nf} piezas de falsa viga se ven como hormigón')
 
+def revoque_exterior(Dx):
+    """Revoque de afuera (fachadas, medianeras, patios, balcones) en color crema clarito y el de adentro blanco marfil
+    (Victor 17/12/26). Una cara de revoque es de adentro si a 12 cm, para un lado o para el otro, hay un ambiente,
+    baño, cocina o palier del IFC (fuente/base/espacios_17-12-26.json); en planta baja cuenta el hall de la escalera."""
+    ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'base', 'espacios_17-12-26.json')
+    if not os.path.exists(ruta): return
+    esp = [e for e in json.load(open(ruta)) if re.match(r'(Ambiente|Cocina|Baño|Palier)', e['n']) and len(e['tri'])]
+    pisos = {}
+    for e in esp: pisos.setdefault(round(e['z0'], 1), []).append(np.array(e['tri'], float))
+    pisos = {z: np.concatenate(v) for z, v in pisos.items()}
+    if 2.8 in pisos:   # hall de planta baja: mismo palier que el 1º
+        pisos[0.0] = np.concatenate([np.array(x['tri'], float) for x in esp if x['n'].startswith('Palier') and round(x['z0'], 1) == 2.8])
+    zs = sorted(pisos)
+    def dentro(P, T):   # P: (n,2) en coordenadas del modelo; T: (m,3,2)
+        r = np.zeros(len(P), bool); a, b, c = T[:, 0], T[:, 1], T[:, 2]
+        for k in range(0, len(P), 2000):
+            p = P[k:k + 2000][:, None, :]
+            def cr(u, v): return (v[..., 0] - u[..., 0]) * (p[..., 1] - u[..., 1]) - (v[..., 1] - u[..., 1]) * (p[..., 0] - u[..., 0])
+            d1, d2, d3 = cr(a[None], b[None]), cr(b[None], c[None]), cr(c[None], a[None])
+            neg = (d1 < 0) | (d2 < 0) | (d3 < 0); pos = (d1 > 0) | (d2 > 0) | (d3 > 0)
+            r[k:k + 2000] = (~(neg & pos)).any(1)
+        return r
+    m2 = 0.0; nuevos = []
+    for g in Dx['grupos']:
+        if g['cat'] not in ('revoque', 'muro_ex') or 'q' not in g: continue
+        q, i = leer(g); T = q[i]; n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); ar = np.linalg.norm(n, axis=1)
+        n = n / (ar[:, None] + 1e-12); C = T.mean(1)
+        vert = (np.abs(n[:, 1]) < 0.3) & (ar > 1e-8)
+        piso = np.full(len(T), -1.0)
+        for z in zs: piso[C[:, 1] >= z - 0.05] = z
+        ext = vert & (C[:, 1] > 11.15)   # parapetos de la terraza
+        for z in zs:
+            sel = np.where(vert & (piso == z) & (C[:, 1] <= 11.15))[0]
+            if not len(sel): continue
+            alguno = np.zeros(len(sel), bool)
+            for sg in (1, -1):
+                Pp = C[sel] + sg * 0.12 * n[sel]
+                alguno |= dentro(np.c_[Pp[:, 0] + 8.525, 5.025 - Pp[:, 2]], pisos[z])   # página -> modelo
+            ext[sel] = ~alguno
+        if not ext.any(): continue
+        m2 += float(ar[ext].sum() / 2)
+        nuevos.append((g, q, i[ext]))
+        i2 = i[~ext]; usados = np.unique(i2); mapa = -np.ones(len(q), np.int64); mapa[usados] = np.arange(len(usados))
+        escribir(g, q[usados], mapa[i2])
+    for g, q, i in nuevos: nuevo_grupo(Dx, g, 'revoque_ex', q, i)
+    Dx['grupos'] = [g for g in Dx['grupos'] if 'q' not in g or len(base64.b64decode(g['i'])) > 0]
+    print(f'revoque de afuera: {m2:.1f} m2 pasan a color crema')
+
 def limpiar_ladr(Dx, rotulo):
     n = 0
     for g in Dx.get('ladr', []):
@@ -172,5 +220,6 @@ limpiar_grupos(E, ('mortero', 'ladrillo', 'ladrillo_picar', 'revoque', 'mesada')
 limpiar_ladr(D, 'detalle.json')
 limpiar_grupos(D, ('mortero',), 'detalle.json')
 hormigon_visto(E)
+revoque_exterior(E)
 json.dump(E, open(f_edif, 'w'), separators=(',', ':'))
 json.dump(D, open(f_det, 'w'), separators=(',', ':'))
