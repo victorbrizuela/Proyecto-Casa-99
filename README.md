@@ -66,7 +66,10 @@ Nunca subas la contraseña, el `datos_completo.json` ni los CSV con precios. Es 
 ```
 python3 fuente/parche_modelo.py fuente/base/edificio_15-12-26.json edificio.json fuente/cambios/*.json
 python3 fuente/arboles.py edificio.json
+python3 -I fuente/vanos.py edificio.json fuente/base/detalle_15-12-26.json detalle.json
 ```
+
+`vanos.py` saca de los vanos de puerta los ladrillos y las juntas de mortero que quedaban flotando (en `edificio.json` y en `detalle.json`, que se arma desde `fuente/base/detalle_15-12-26.json`). En el IFC lo mismo lo hizo `c99_juntas_vanos_1712.py`. La tanda 4 (`2026-12-17_tanda4_borde_losa.json`) es el revoque del borde de las losas rehecho por `c99_borde_losa_1712.py`, para que no cruce los patios.
 
 `instalaciones.json` se arma igual, desde `fuente/base/instalaciones_15-12-26.json` más `fuente/cambios_inst/*.json` (la bajada pluvial de la cochera llevada a la medianera y los termotanques redondeados):
 
