@@ -131,7 +131,7 @@ ul.lista{padding-left:20px;max-width:860px}ul.lista li{margin:4px 0}
 <div id="panel">
  <div class="fila"><strong>Capas y cortes</strong><span><button id="tog">Ocultar</button></span></div>
  <div class="cuerpo">
-  <div class="chips" id="vistas"><button id="b-real" class="on" title="Materiales y texturas como va a quedar">Vista real</button><button id="b-tec" title="Colores por rubro, ladrillos, juntas e instalaciones">Vista técnica</button><button id="b-cal" title="Liviana: para celulares, usa menos memoria">Calidad: …</button></div>
+  <div class="chips" id="vistas"><button id="b-real" class="on" title="Materiales y texturas como va a quedar">Vista real</button><button id="b-tec" title="Colores por rubro, ladrillos, juntas e instalaciones">Vista técnica</button><button id="b-mue" title="Muebles de verdad en los departamentos (modelos de Poly Haven). Apagalos si el 3D anda lento.">Muebles</button><button id="b-cal" title="Liviana: para celulares, usa menos memoria">Calidad: …</button></div>
   <p class="ayuda" id="ayuda"></p>
   <div class="chips"><button id="b-todo">Encuadrar todo</button><button id="b-mostrar">Mostrar ocultos</button></div>
   <h2>Corte: arrastrá la tijera ✂ de la izquierda hasta una pared o un piso</h2>
@@ -210,7 +210,7 @@ function aplicar(){const n=+document.getElementById('niv').value;document.getEle
  if(ET1COL===null&&objs.length){ET1COL=ETN;objs.forEach(o=>{const u=o.userData;if(u&&u.cat==='col'&&u.et!==undefined)ET1COL=Math.min(ET1COL,u.et);});}
  objs.forEach(o=>{const u=o.userData;o.visible=visCat[u.cat]&&u.nivel<=n&&(u.et===undefined||u.et<=E)&&!(u.fin!==undefined&&E>=u.fin)&&!HID.has(o)&&!(ASP.on&&(o.isLineSegments||ocultoPaseo(u.cat)));
   if(u.cat==='terreno'){const tr=E<ET1COL;o.traverse(x=>{if(x.material&&!Array.isArray(x.material)){x.material.transparent=tr;x.material.opacity=tr?.35:1;x.material.depthWrite=!tr;}});}});
- VIS=objs.filter(o=>o.visible&&!o.isLineSegments&&o.userData.cat!=='excav');}
+ VIS=objs.filter(o=>o.visible&&!o.isLineSegments&&o.userData.cat!=='excav');mueblesVis();}
 
 /* ---------- navegación: gira sobre el punto tocado, acerca hacia el cursor ---------- */
 const Y=new THREE.Vector3(0,1,0);let tam=30;const ctr=new THREE.Vector3(4,5,5);
@@ -461,7 +461,7 @@ function cortes(){let act=[];const f=v=>(+v).toFixed(2).replace('.',',');
  else if(K.modo){const a=EJE[K.modo],val=K.v[K.modo];act=[planoEje(a,val,K.lado[K.modo])];
   const mod=K.modo==='x'?val+8.525:K.modo==='y'?5.025-val:val;
   kt.textContent=(K.modo==='z'?'Altura ':K.modo==='x'?'Frente-fondo, x = ':'De costado, y = ')+f(mod)+' m. Arrastrá la flecha azul o la barra.';}
- objs.forEach(o=>{o.material.clippingPlanes=act;o.children.forEach(e=>{e.material.clippingPlanes=act;});});hlMat.clippingPlanes=act;}
+ objs.forEach(o=>{o.material.clippingPlanes=act;o.children.forEach(e=>{e.material.clippingPlanes=act;});});hlMat.clippingPlanes=act;mueblesVis();}
 function rangoK(){if(!K.modo||K.modo==='caja')return;const b=cajaCorte(),a=EJE[K.modo];kr.min=vEje(b.min,a).toFixed(2);kr.max=vEje(b.max,a).toFixed(2);kr.value=K.v[K.modo];}
 function modoK(m){K.modo=m;document.querySelectorAll('#kmodos button').forEach(b=>b.classList.toggle('on',b.dataset.k===m));
  kctl.hidden=!m;kr.parentNode.hidden=m==='caja';kinv.hidden=m==='caja';kver.hidden=m==='caja';
@@ -757,6 +757,36 @@ addEventListener('blur',()=>PASEO.teclas.clear());
  joy.addEventListener('pointermove',e=>{if(e.pointerId===jid)jm(e);});
  const jf=e=>{if(e.pointerId!==jid)return;jid=null;PASEO.joy.x=PASEO.joy.y=0;joyp.style.transform='';};joy.addEventListener('pointerup',jf);joy.addEventListener('pointercancel',jf);}
 
+/* muebles de los deptos (modelos de Poly Haven, CC0, simplificados; camas armadas a mano). Se bajan recién cuando se prenden
+   (muebles.json, 0,8 MB) y en calidad liviana arrancan apagados. No chocan en el recorrido. Se ven con la obra terminada y en la vista real. */
+var MUEB={on:LS('c99_muebles')!==null?LS('c99_muebles')==='1':!LIV,g:null,cargando:false,mats:[]};
+function b64a(s,T){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);}
+function mueblesVis(){if(!MUEB||!MUEB.g)return;const n=+document.getElementById('niv').value,E=+document.getElementById('et').value;
+ MUEB.g.visible=MUEB.on&&ASP.real&&E>=ETN;MUEB.g.children.forEach(m=>{m.count=m.userData.L.filter(u=>u.niv<=n).length;});
+ const act=planos();MUEB.mats.forEach(m=>{m.clippingPlanes=act;});avivar();}
+async function cargarMuebles(){if(MUEB.g||MUEB.cargando)return;MUEB.cargando=true;const b=document.getElementById('b-mue');b.textContent='Muebles…';
+ try{const r=await fetch('muebles.json?v=1');if(!r.ok)throw new Error(r.status);const J=await r.json();
+  const g=new THREE.Group();g.name='muebles';const tl=new THREE.TextureLoader(),texs={},por={};
+  J.ubic.forEach(u=>{(por[u.m]=por[u.m]||[]).push(u);});
+  const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),uno=new THREE.Vector3(1,1,1);
+  for(const [nom,mod] of Object.entries(J.modelos)){const L=por[nom];if(!L)continue;L.sort((a,c)=>a.niv-c.niv);
+   for(const p of mod.prims){const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.BufferAttribute(b64a(p.p,Float32Array),3));
+    geo.setAttribute('normal',new THREE.BufferAttribute(b64a(p.n,Int8Array),3,true));
+    if(p.u)geo.setAttribute('uv',new THREE.BufferAttribute(b64a(p.u,Float32Array),2));
+    geo.setIndex(new THREE.BufferAttribute(b64a(p.i,p.w===4?Uint32Array:Uint16Array),1));
+    let map=null;if(p.tex){map=texs[p.tex];if(!map){map=texs[p.tex]=tl.load(p.tex,()=>avivar());map.flipY=false;map.anisotropy=LIV?1:4;}}
+    const o={map,color:p.col?new THREE.Color(p.col):0xffffff,side:THREE.DoubleSide};if(p.br){o.transparent=true;o.opacity=.35;}
+    const mat=LIV?new THREE.MeshLambertMaterial(o):new THREE.MeshPhongMaterial(Object.assign(o,{specular:p.br?0x666666:0x141210,shininess:p.br?80:14}));
+    const mi=new THREE.InstancedMesh(geo,mat,L.length);
+    L.forEach((u,k)=>{e.set(0,u.r*Math.PI/180,0);q.setFromEuler(e);m4.compose(v.set(u.x,u.y,u.z),q,uno);mi.setMatrixAt(k,m4);});
+    mi.instanceMatrix.needsUpdate=true;mi.frustumCulled=false;mi.castShadow=mi.receiveShadow=ALTA;mi.userData={L,cat:'mueble'};g.add(mi);MUEB.mats.push(mat);}}
+  S.add(g);MUEB.g=g;mueblesVis();}
+ catch(err){MUEB.on=false;b.classList.remove('on');b.title='No se pudieron cargar los muebles ('+err.message+')';}
+ MUEB.cargando=false;b.textContent='Muebles';}
+{const b=document.getElementById('b-mue');b.classList.toggle('on',MUEB.on);
+ b.onclick=()=>{MUEB.on=!MUEB.on;LS('c99_muebles',MUEB.on?'1':'0');b.classList.toggle('on',MUEB.on);if(MUEB.on&&!MUEB.g){if(cargado)cargarMuebles();}else mueblesVis();};}
+
 /* dibujo: sólo mientras se ve la pestaña del modelo */
 let activo=false,cargado=false;
 /* para que la compu no trabaje de más: se dibuja sólo si algo cambió (cámara, mouse, teclas, cargas) y en el recorrido a 30 cuadros por segundo salvo en calidad alta */
@@ -778,7 +808,7 @@ async function cargar3d(){if(cargado)return;cargado=true;carga.textContent='Carg
    bd.onclick=async()=>{bd.disabled=true;try{agregar(await bajar('detalle.json','Cargando juntas, telgopor y hierros…'));aplicar();cortes();bd.remove();}catch(e){bd.disabled=false;}carga.textContent='';};
    document.getElementById('cats').parentNode.after(bd);}
   else{agregar(await bajar('detalle.json','Cargando juntas, telgopor y hierros…'));aplicar();cortes();}
-  carga.textContent='';
+  carga.textContent='';if(MUEB.on)cargarMuebles();
  }catch(e){carga.textContent=location.protocol==='file:'?'El navegador no deja leer el modelo abriendo el archivo directo. Abrí la carpeta con un servidor (ver LEEME.md).':'No se pudo cargar el modelo: '+e.message;}}
 aplicar();
 </script>

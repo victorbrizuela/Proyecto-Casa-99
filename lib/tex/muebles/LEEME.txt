@@ -1,0 +1,3 @@
+Texturas de los muebles de la página (muebles.json), achicadas desde los modelos de Poly Haven (polyhaven.com), licencia CC0.
+Modelos: sofa_02, modern_coffee_table_01, modern_wooden_cabinet, round_wooden_table_01, dining_chair_02, ClassicNightstand_01, drawer_cabinet, Shelf_01, potted_plant_04.
+Se regeneran con: python3 fuente/muebles.py
