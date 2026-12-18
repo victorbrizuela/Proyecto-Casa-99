@@ -3,6 +3,7 @@
 
 Cada archivo de fuente/cambios/*.json lo escribe el script que cambió el IFC y tiene:
   quitar:  [{cat, caja: [x0, x1, y0, y1, z0, z1]}]   triángulos de esa categoría que caen enteros en la caja
+           [{cat, centros: [[x, y, z]...]}]          o justo esos triángulos (centro de cada uno, en cm), los que escribe ifc_a_pagina.py
   agregar: [{cat, et, nombre, v: [[x, y, z]...], t: [[a, b, c]...]}]   mallas nuevas (coordenadas del modelo)
 Coordenadas del modelo: x del frente al fondo, y de costado, z para arriba (piso de PB = 0).
 
@@ -37,15 +38,20 @@ def escribir(g, q, i):
 n_q = collections.Counter(); n_a = collections.Counter()
 for fn in cambios:
     C = json.load(open(fn))
-    por_cat = collections.defaultdict(list)
-    for q in C.get('quitar', []): por_cat[q['cat']].append(q['caja'])
+    por_cat = collections.defaultdict(list); centros = collections.defaultdict(set)
+    for q in C.get('quitar', []):
+        if 'centros' in q: centros[q['cat']].update(map(tuple, q['centros']))
+        else: por_cat[q['cat']].append(q['caja'])
     for g in D['grupos']:
-        cajas = por_cat.get(g['cat'])
-        if not cajas or 'q' not in g: continue
+        cajas = por_cat.get(g['cat']); cen = centros.get(g['cat'])
+        if not (cajas or cen) or 'q' not in g: continue
         q, i = leer(g)
         mv = a_modelo(q)
         fuera = np.ones(len(i), bool)
-        for c in cajas:
+        if cen:
+            ct = np.round(mv[i].mean(1) * 100).astype(int)
+            fuera &= ~np.array([tuple(c) in cen for c in ct.tolist()])
+        for c in cajas or []:
             dentro_v = (mv[:, 0] >= c[0]) & (mv[:, 0] <= c[1]) & (mv[:, 1] >= c[2]) & (mv[:, 1] <= c[3]) & (mv[:, 2] >= c[4]) & (mv[:, 2] <= c[5])
             fuera &= ~dentro_v[i].all(1)
         if (~fuera).any():

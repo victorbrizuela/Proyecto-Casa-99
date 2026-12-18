@@ -24,7 +24,7 @@ Después entrá a `http://localhost:8000`.
 | El aspecto, los colores, el visor 3D o los controles | `fuente/plantilla.html`, y después regenerar `index.html` (ver abajo). Para algo chico se puede tocar `index.html` directo, pero se pierde al regenerar. |
 | Cómo se dibujan las pestañas (el código que lee `datos.json`) | `fuente/doc.js`, y después regenerar `index.html`. |
 | El modelo 3D (muros, losas, instalaciones, detalle) | `edificio.json`, `instalaciones.json` y `detalle.json`. Salen del modelo del proyecto; no se editan a mano. |
-| Cambios al modelo después del 15-12 (portón, medidores, revoques, techo B…) | `fuente/cambios/*.json` (edificio) y `fuente/cambios_inst/*.json` (instalaciones), aplicados con `fuente/parche_modelo.py` (ver paso 2). |
+| Cambios al modelo después del 15-12 (portón, medidores, revoques, techo B, planos V23…) | `fuente/cambios/*.json` (edificio) y `fuente/cambios_inst/*.json` (instalaciones). Las escribe `fuente/ifc_a_pagina.py` comparando dos IFC; se aplican con `fuente/construir.py` (ver paso 2). |
 | Cosas que van solo en la página (puertas balcón semiabiertas, toldo y mesitas del local) | `fuente/tanda2_pagina.py` escribe `fuente/cambios/2026-12-17_tanda2_pagina.json`; las figuras salen de `fuente/geo.py`. No van al IFC ni al cómputo. |
 | Los árboles del entorno | Cada árbol se elige y se oculta entero (tronco, ramas y copa). El número de árbol de cada triángulo lo agrega `fuente/arboles.py` a `edificio.json` (ver paso 2). |
 | Una lámina de planos | `planos/` (imagen grande y su miniatura `t-...`). `planos/origen.json` dice de qué PDF salió cada juego. |
@@ -59,33 +59,30 @@ C99_CLAVE='la contraseña' python3 fuente/cifrar_datos.py datos_completo.json da
 
 Nunca subas la contraseña, el `datos_completo.json` ni los CSV con precios. Es una protección simple para que no lo vea cualquiera: las versiones viejas del repositorio todavía tienen los datos sin cifrar.
 
-### 2. La página (`index.html`)
+### 2. El 3D y la página (`edificio.json`, `detalle.json`, `instalaciones.json`, `index.html`)
 
-`edificio.json` se arma desde el modelo del 15-12-26 (`fuente/base/edificio_15-12-26.json`) más los cambios que se le hicieron después al IFC (`fuente/cambios/*.json`, uno por tanda, los escribe el script que cambió el IFC). Después se numeran los árboles (si no, cada rama se elige por separado):
-
-```
-python3 fuente/parche_modelo.py fuente/base/edificio_15-12-26.json edificio.json fuente/cambios/*.json
-python3 fuente/arboles.py edificio.json
-python3 -I fuente/vanos.py edificio.json fuente/base/detalle_15-12-26.json detalle.json
-```
-
-`vanos.py` saca de los vanos de puerta los ladrillos y las juntas de mortero que quedaban flotando (en `edificio.json` y en `detalle.json`, que se arma desde `fuente/base/detalle_15-12-26.json`). En el IFC lo mismo lo hizo `c99_juntas_vanos_1712.py`. La tanda 4 (`2026-12-17_tanda4_borde_losa.json`) es el revoque del borde de las losas rehecho por `c99_borde_losa_1712.py`, para que no cruce los patios.
-
-`instalaciones.json` se arma igual, desde `fuente/base/instalaciones_15-12-26.json` más `fuente/cambios_inst/*.json` (la bajada pluvial de la cochera llevada a la medianera y los termotanques redondeados):
+Todo se arma con un solo comando:
 
 ```
-python3 fuente/parche_modelo.py fuente/base/instalaciones_15-12-26.json instalaciones.json fuente/cambios_inst/*.json
+python3 fuente/construir.py
 ```
 
-Si llega un `edificio.json` nuevo armado entero desde el IFC, reemplazá el de `fuente/base/`, borrá los cambios que ya trae y corré los dos pasos igual.
+Hace, en este orden: `edificio.json` = `fuente/base/edificio_15-12-26.json` + las tandas de `fuente/cambios/*.json`; numera los árboles (`arboles.py`); saca ladrillos y juntas que quedan en los vanos de puerta y arma `detalle.json` desde su base (`vanos.py`); `instalaciones.json` = `fuente/base/instalaciones_15-12-26.json` + `fuente/cambios_inst/*.json`; y por último `index.html` con `armar.py`. Se puede correr más de una vez.
 
-Se puede correr más de una vez sin problema. Después armá la página:
+**Cuando cambia el IFC**, los cambios pasan a la página con `fuente/ifc_a_pagina.py`, que compara el IFC viejo con el nuevo pieza por pieza y escribe la tanda sola (qué sacar y qué agregar, con la categoría y el paso de obra aprendidos de la página actual):
 
 ```
-python3 fuente/armar.py fuente/visor_3d_anterior.html index.html
+pip install ifcopenshell
+python3 -I fuente/ifc_a_pagina.py EDIFICIO_viejo.ifc EDIFICIO_nuevo.ifc edificio.json fuente/cambios/AAAA-MM-DD_que.json
+python3 -I fuente/ifc_a_pagina.py INSTALACIONES_viejo.ifc INSTALACIONES_nuevo.ifc instalaciones.json fuente/cambios_inst/AAAA-MM-DD_que.json
+python3 fuente/construir.py
 ```
 
-Junta `fuente/plantilla.html` (estilo y 3D) con `fuente/doc.js` (pestañas) y copia del visor anterior las categorías, niveles y etapas de obra del 3D.
+Así se hizo la V23 (`2026-12-18_V23.json`). Las tandas del 17-12 se escribieron a mano antes de tener esta herramienta; quedan como están.
+
+`fuente/tanda2_pagina.py` arma lo que va solo en la página (puertas balcón del frente semiabiertas, toldo y mesitas del local): no va al IFC ni al cómputo.
+
+Si llega un `edificio.json` nuevo armado entero desde el IFC, reemplazá el de `fuente/base/`, borrá las tandas que ya trae y corré `construir.py`.
 
 ### 3. Revisar y publicar
 
@@ -102,4 +99,4 @@ Junta `fuente/plantilla.html` (estilo y 3D) con `fuente/doc.js` (pestañas) y co
 
 ## Versión
 
-Modelo y datos del 17-12-26 (planos V18).
+Modelo 3D con los planos V23 del 18-12-26; láminas de la pestaña Planos y datos del 17-12-26 (V18).

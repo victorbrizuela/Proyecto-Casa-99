@@ -17,10 +17,11 @@ HOJA_A, HOJA_H = 0.942, 2.035
 PUERTAS = {'A': 0.65, 'B': 4.074, 'C': 7.486}          # y del borde del marco
 ET = {('A', 0): 23, ('B', 0): 23, ('C', 0): 19, ('A', 1): 41, ('B', 1): 41, ('C', 1): 37,
       ('A', 2): 60, ('B', 2): 60, ('C', 2): 56}
-# grados de apertura (hoja activa a la izquierda, pasiva con tapajunta a la derecha)
-APERTURA = {('A', 0): (0, 0), ('B', 0): (35, 0), ('C', 0): (70, 65),
-            ('A', 1): (80, 0), ('B', 1): (0, 0), ('C', 1): (25, 30),
-            ('A', 2): (45, 15), ('B', 2): (0, 0), ('C', 2): (55, 0)}
+# grados de apertura. Desde la V23 (18-12-26) la hoja de la izquierda (y menor) es paño fijo y abre solo la de la derecha,
+# para poder poner la cama (corrección 10 de Victor)
+APERTURA = {('A', 0): (0, 0), ('B', 0): (0, 35), ('C', 0): (0, 70),
+            ('A', 1): (0, 80), ('B', 1): (0, 0), ('C', 1): (0, 30),
+            ('A', 2): (0, 45), ('B', 2): (0, 0), ('C', 2): (0, 55)}
 
 def hoja(m_acero, m_vidrio, y0, z0, pasiva, ang, eje_y):
     a0, v0 = len(m_acero.v), len(m_vidrio.v)
@@ -62,7 +63,7 @@ for piso in range(3):
         hoja(ac, vi, ya, zh, False, -ga, ya)              # activa: bisagras del lado izquierdo
         hoja(ac, vi, yp, zh, True, gp, yp + HOJA_A)       # pasiva: bisagras del lado derecho
         et = ET[(p, piso)]
-        nom = f'Puerta balcón del frente {p}, {piso + 1}º piso (hojas a {ga}° y {gp}°)'
+        nom = f'Puerta balcón del frente {p}, {piso + 1}º piso (paño fijo y hoja a {gp}°)'
         agregar.append(ac.dict('pv1', et, nom + ' - herrería'))
         agregar.append(vi.dict('vidrio', et, nom + ' - vidrios'))
 
