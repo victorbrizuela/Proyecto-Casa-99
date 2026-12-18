@@ -1,0 +1,6 @@
+{
+  "name": "casa99-captura",
+  "private": true,
+  "description": "Capturas del 3D de la página sin navegador (ver captura.js)",
+  "dependencies": { "gl": "^8.1.6", "jsdom": "^24.0.0", "@napi-rs/canvas": "*" }
+}

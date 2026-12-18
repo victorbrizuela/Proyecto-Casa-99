@@ -6,7 +6,7 @@ Es una página web común, sin servidor propio ni cuenta de nada: un `index.html
 
 Diez pestañas:
 
-1. **3D**: el modelo del edificio con las instalaciones.
+1. **3D**: el modelo del edificio con las instalaciones. En la vista real tiene cielo, sombras del sol y muebles (en el celular arranca en calidad liviana, sin sombras ni muebles, para que ande fluido).
 2. **Etapas**: las 7 etapas, con el costo de cada una y el costo por rubro.
 3. **Cómputo**: una sola lista larga, agrupada por rubro, con los precios de cada insumo.
 4. **Flujo**: el flujo de fondos por las 7 etapas y cuándo termina cada una con un aporte fijo.

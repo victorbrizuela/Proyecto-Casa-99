@@ -82,7 +82,7 @@ const objs=[];const visCat={};
 
 // texturas dibujadas en la página (no pesan): hojas con huecos, hoja de palmera, corteza y pasto
 const TX=(()=>{let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
- function lienzo(w,h,dib,rep){const c=document.createElement('canvas');if(!c.getContext)return null;c.width=w;c.height=h;const x=c.getContext('2d');dib(x,w,h);const t=new THREE.CanvasTexture(c);if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;}t.anisotropy=4;return t;}
+ function lienzo(w,h,dib,rep){const c=document.createElement('canvas');if(!c.getContext)return null;c.width=w;c.height=h;const x=c.getContext('2d');dib(x,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;}t.anisotropy=4;return t;}
  const hojas=lienzo(128,128,(x)=>{for(let i=0;i<70;i++){const a=rnd()*6.283,r=rnd()*50,px=64+Math.cos(a)*r,py=64+Math.sin(a)*r,g=95+rnd()*90|0;
    x.fillStyle='rgb('+(g*.42|0)+','+g+','+(g*.3|0)+')';x.beginPath();x.ellipse(px,py,7+rnd()*6,3.2+rnd()*2.5,rnd()*3.14,0,6.283);x.fill();
    x.strokeStyle='rgba(20,40,15,.5)';x.lineWidth=.8;x.beginPath();x.moveTo(px-5*Math.cos(a),py-5*Math.sin(a));x.lineTo(px+5*Math.cos(a),py+5*Math.sin(a));x.stroke();}});

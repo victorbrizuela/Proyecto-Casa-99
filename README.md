@@ -27,6 +27,7 @@ Después entrá a `http://localhost:8000`.
 | Cambios al modelo después del 15-12 (portón, medidores, revoques, techo B, planos V23…) | `fuente/cambios/*.json` (edificio) y `fuente/cambios_inst/*.json` (instalaciones). Las escribe `fuente/ifc_a_pagina.py` comparando dos IFC; se aplican con `fuente/construir.py` (ver paso 2). |
 | Cosas que van solo en la página (puertas balcón semiabiertas, toldo y mesitas del local) | `fuente/tanda2_pagina.py` escribe `fuente/cambios/2026-12-17_tanda2_pagina.json`; las figuras salen de `fuente/geo.py`. No van al IFC ni al cómputo. |
 | Los árboles del entorno | Cada árbol se elige y se oculta entero (tronco, ramas y copa). El número de árbol de cada triángulo lo agrega `fuente/arboles.py` a `edificio.json` (ver paso 2). |
+| Los muebles de los deptos | `fuente/muebles.py` arma `muebles.json`: la cama, el sillón, la mesa, las sillas y las mesas de luz se arman ahí con cajas redondeadas; el resto son modelos de Poly Haven (CC0). Las ubicaciones están en el mismo archivo. |
 | Una lámina de planos | `planos/` (imagen grande y su miniatura `t-...`). `planos/origen.json` dice de qué PDF salió cada juego. |
 | Las fichas de aberturas | `aberturas/` |
 | La memoria de cálculo estructural | `memoria.html` |
@@ -86,17 +87,19 @@ Si llega un `edificio.json` nuevo armado entero desde el IFC, reemplazá el de `
 
 ### 3. Revisar y publicar
 
-1. Abrí la página con el servidor local y mirá que carguen el 3D y todas las pestañas.
+1. Abrí la página con el servidor local y mirá que carguen el 3D y todas las pestañas. Sin navegador, `fuente/captura/captura.js` saca capturas del 3D y cuenta triángulos y llamadas de dibujo (instrucciones al principio del archivo; `vistas_ejemplo.js` es un ejemplo de escena).
 2. Hacé commit y push a `main`. GitHub Pages la vuelve a publicar sola en uno o dos minutos.
 
 ## Notas para quien la modifique
 
 - Mantené las rutas relativas: la página se sirve desde una subcarpeta (`/Proyecto-Casa-99/`), así que no uses rutas que empiecen con `/`.
 - `lib/three.min.js` es three.js 0.147 (licencia MIT), incluido para no depender de internet. No lo cambies de versión sin probar el 3D.
+- Luz y color (desde el 18-12-26): colores en espacio lineal (`THREE.ColorManagement.legacyMode=false` al principio, salida sRGB). Toda textura de color nueva lleva `encoding=THREE.sRGBEncoding`; los mapas de relieve (`_n`) no. La vista real suma cielo, niebla lejana y tono fílmico (`realismo()`); la vista técnica queda con colores planos. Los colores y textos de interfaz (flechas de corte, resaltados) llevan `toneMapped:false`.
+- Sombras del sol: en calidad normal y alta, fuera del recorrido a pie. El mapa de sombras se recalcula sólo cuando cambia lo que se ve (`sombraSucia()`, que llama `mueblesVis()`), no en cada cuadro. Con un corte, lo que queda del otro lado no hace sombra (`clipShadows` y `cortaSombras()`). En el celular (calidad liviana) no hay sombras ni muebles de entrada.
 - El archivo `.nojekyll` hace que GitHub Pages publique los archivos tal cual. No lo borres.
 - Ningún archivo pasa de 100 MB, que es el límite de GitHub por archivo. El más grande es `instalaciones.json` (5 MB).
 - La página es pública: todo lo que se suba acá lo puede ver cualquiera que tenga el link.
 
 ## Versión
 
-Modelo 3D y láminas de la pestaña Planos con los planos V23 del 18-12-26; cómputo y demás datos del 17-12-26.
+Modelo 3D y láminas de la pestaña Planos con los planos V23 del 18-12-26 (aspecto nuevo del 3D: cielo, sombras del sol y muebles nuevos); cómputo y demás datos del 17-12-26.

@@ -11,3 +11,5 @@ datos/costo_por_rubro_y_etapa.csv
 datos/flujo_*.csv
 datos/insumos.csv
 datos/electrica_materiales_e1.csv
+# dependencias de fuente/captura (npm install)
+node_modules/

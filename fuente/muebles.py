@@ -1,6 +1,7 @@
 """Muebles de los departamentos para la vista real de la página (Victor 17/12/26: "bloques de verdad de internet").
 Modelos de Poly Haven (CC0, polyhaven.com) bajados a /mnt/project-files/casa99-web-texturas/polyhaven-modelos-1k/.
-Las camas se arman acá con cajas. Sale muebles.json (geometría de cada modelo una sola vez + dónde va cada uno)
+La cama, el sillón, la mesa redonda, las sillas y las mesas de luz se arman acá con cajas de cantos redondeados (18-12-26:
+las de Poly Haven se veían antiguas). Si falta la carpeta de Poly Haven, se reusan los otros modelos que ya están en muebles.json. Sale muebles.json (geometría de cada modelo una sola vez + dónde va cada uno)
 y lib/tex/muebles/*.jpg. La geometría se simplifica (agrupando vértices cercanos) para que pese poco.
 Uso: python3 fuente/muebles.py [carpeta_modelos] [salida.json]
 Ubicaciones en coordenadas del modelo (x frente-fondo, y costado, en metros, piso del 1º); se repiten en 2º y 3º.
@@ -61,22 +62,111 @@ def caja(x0, x1, y0, y1, z0, z1):
             Ii += [(k, k + 1, k + 2), (k, k + 2, k + 3)]
     return np.array(V, float), np.array(Nn, float), np.array(Ii)
 
-def cama():
-    piezas = [  # (caja, color): frente (pies) hacia +z, respaldo en -z
-        ((-0.73, 0.73, 0.10, 0.32, -0.98, 0.98), '#6b4a32'),      # base
-        ((-0.70, 0.70, 0.32, 0.52, -0.95, 0.95), '#f1eee8'),      # colchón
-        ((-0.75, 0.75, 0.30, 0.57, -0.52, 0.99), '#8c9aab'),      # acolchado
-        ((-0.66, -0.04, 0.52, 0.65, -0.92, -0.60), '#ebe8e1'),    # almohadas
-        ((0.04, 0.66, 0.52, 0.65, -0.92, -0.60), '#ebe8e1'),
-        ((-0.76, 0.76, 0.10, 1.05, -1.02, -0.97), '#6f6862'),     # respaldo tapizado
-    ]
+def caja_r(x0, x1, y0, y1, z0, z1, r=0.02, n=5):
+    """Caja con cantos redondeados (radio r), normales suaves. n: divisiones por cara."""
+    h = np.array([(x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2]); c = np.array([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2])
+    r = min(r, *(h * 0.98)); V = []; Nn = []; Ii = []
+    t = np.linspace(-1, 1, n + 1)
+    for eje in range(3):
+        for s in (-1, 1):
+            a, b = [e for e in range(3) if e != eje]; k = len(V)
+            for i in range(n + 1):
+                for j in range(n + 1):
+                    q = np.zeros(3); q[eje] = s; q[a] = t[i]; q[b] = t[j]
+                    pt = q * h; ins = np.clip(pt, -(h - r), h - r); d = pt - ins; L = np.linalg.norm(d)
+                    nn = d / L if L > 1e-9 else q
+                    V.append(c + ins + nn * r); Nn.append(nn)
+            for i in range(n):
+                for j in range(n):
+                    v0 = k + i * (n + 1) + j; v1 = v0 + n + 1
+                    tri = [(v0, v1, v1 + 1), (v0, v1 + 1, v0 + 1)]
+                    # orientar hacia afuera
+                    if (s > 0) != (eje == 1): tri = [(x, z, y) for x, y, z in tri]
+                    Ii += tri
+    return np.array(V, float), np.array(Nn, float), np.array(Ii)
+
+def cilindro(cx, cz, r, y0, y1, seg=16):
+    V = []; Nn = []; Ii = []
+    for k in range(seg + 1):
+        a = 2 * np.pi * k / seg; x, z = np.cos(a), np.sin(a)
+        V += [(cx + r * x, y0, cz + r * z), (cx + r * x, y1, cz + r * z)]; Nn += [(x, 0, z), (x, 0, z)]
+    for k in range(seg):
+        i = 2 * k; Ii += [(i, i + 1, i + 3), (i, i + 3, i + 2)]
+    for y, ny in ((y0, -1), (y1, 1)):
+        c0 = len(V); V.append((cx, y, cz)); Nn.append((0, ny, 0))
+        for k in range(seg + 1):
+            a = 2 * np.pi * k / seg; V.append((cx + r * np.cos(a), y, cz + r * np.sin(a))); Nn.append((0, ny, 0))
+        for k in range(seg):
+            Ii.append((c0, c0 + 2 + k, c0 + 1 + k) if ny > 0 else (c0, c0 + 1 + k, c0 + 2 + k))
+    return np.array(V, float), np.array(Nn, float), np.array(Ii)
+
+def juntar(piezas, brillo=None):
+    """piezas: lista de ((V, N, I), color). Junta por color en un prim cada uno."""
     out = {}
-    for c, col in piezas:
-        V, Nn, I = caja(*c)
+    for (V, Nn, I), col in piezas:
         if col in out:
             P0, N0, I0 = out[col]; out[col] = (np.r_[P0, V], np.r_[N0, Nn], np.r_[I0, I + len(P0)])
         else: out[col] = (V, Nn, I)
     return [prim(P, Nn, None, I, col=col) for col, (P, Nn, I) in out.items()]
+
+# Colores de los muebles armados acá: roble claro, blanco, tela beige, metal negro y un acento terracota.
+ROBLE, BLANCO, TELA, NEGRO, ACENTO, SABANA = '#c49a6c', '#f4f2ee', '#b7ab9b', '#2b2b2d', '#b9694d', '#ecebe7'
+
+def cama():
+    """Cama de 2 plazas moderna: base de roble, colchón, acolchado blanco con manta terracota a los pies,
+    almohadas y respaldo tapizado. Frente (pies) hacia +z, respaldo en -z."""
+    return juntar([
+        (caja_r(-0.73, 0.73, 0.08, 0.30, -0.98, 0.98, 0.015, 3), ROBLE),          # base
+        (caja_r(-0.70, 0.70, 0.29, 0.50, -0.95, 0.95, 0.05, 4), SABANA),          # colchón
+        (caja_r(-0.74, 0.74, 0.34, 0.56, -0.55, 0.98, 0.06, 5), BLANCO),          # acolchado
+        (caja_r(-0.75, 0.75, 0.40, 0.575, 0.45, 0.88, 0.03, 4), ACENTO),          # manta a los pies
+        (caja_r(-0.64, -0.06, 0.50, 0.66, -0.93, -0.58, 0.07, 5), SABANA),        # almohadas
+        (caja_r(0.06, 0.64, 0.50, 0.66, -0.93, -0.58, 0.07, 5), SABANA),
+        (caja_r(-0.78, 0.78, 0.08, 1.02, -1.04, -0.96, 0.03, 4), TELA),           # respaldo tapizado
+    ])
+
+def mesa_redonda():
+    """Mesa redonda de 0,90 m: tapa de roble, pie central y base negros."""
+    return juntar([(cilindro(0, 0, 0.45, 0.715, 0.745, 40), ROBLE), (cilindro(0, 0, 0.04, 0.03, 0.715, 12), NEGRO),
+                   (cilindro(0, 0, 0.24, 0.0, 0.03, 28), NEGRO)])
+
+def silla():
+    """Silla de comedor: asiento y respaldo de roble, patas de caño negro. Frente hacia +z."""
+    pz = []
+    for x in (-0.19, 0.19):
+        for z in (-0.18, 0.18):
+            pz.append((cilindro(x, z, 0.012, 0.0, 0.44, 8), NEGRO))
+    pz += [((caja_r(-0.22, 0.22, 0.44, 0.47, -0.21, 0.21, 0.012, 3)), ROBLE),
+           ((caja_r(-0.21, 0.21, 0.62, 0.84, -0.225, -0.195, 0.012, 3)), ROBLE),
+           (cilindro(-0.19, -0.21, 0.012, 0.44, 0.84, 8), NEGRO), (cilindro(0.19, -0.21, 0.012, 0.44, 0.84, 8), NEGRO)]
+    return juntar(pz)
+
+def mesa_luz():
+    """Mesa de luz: cajón blanco sobre patas de roble. Frente hacia +z."""
+    pz = [(caja_r(-0.23, 0.23, 0.18, 0.55, -0.19, 0.19, 0.015, 3), BLANCO), (caja_r(-0.23, 0.23, 0.55, 0.57, -0.19, 0.19, 0.008, 2), ROBLE),
+          (caja_r(-0.07, 0.07, 0.42, 0.44, 0.185, 0.2, 0.005, 2), ROBLE)]
+    for x in (-0.19, 0.19):
+        for z in (-0.15, 0.15):
+            pz.append((cilindro(x, z, 0.015, 0.0, 0.18, 8), ROBLE))
+    return juntar(pz)
+
+def sofa():
+    """Sillón de 3 cuerpos (1,80 x 0,82 m) de tela gris cálido, almohadones sueltos y patas negras. Frente hacia +z."""
+    GRIS = '#a19e96'
+    pz = [(caja_r(-0.90, 0.90, 0.10, 0.40, -0.41, 0.41, 0.04, 4), GRIS),                       # base
+          (caja_r(-0.90, -0.74, 0.10, 0.62, -0.41, 0.41, 0.05, 4), GRIS),                     # brazos
+          (caja_r(0.74, 0.90, 0.10, 0.62, -0.41, 0.41, 0.05, 4), GRIS),
+          (caja_r(-0.74, 0.74, 0.10, 0.78, -0.41, -0.22, 0.05, 4), GRIS)]                     # respaldo
+    for x0, x1 in ((-0.74, -0.005), (0.005, 0.74)):
+        pz.append((caja_r(x0, x1, 0.38, 0.50, -0.22, 0.40, 0.05, 4), GRIS))                    # asientos
+        pz.append((caja_r(x0 + 0.02, x1 - 0.02, 0.48, 0.80, -0.24, -0.10, 0.07, 5), GRIS))     # almohadones del respaldo
+    pz.append((caja_r(-0.70, -0.36, 0.50, 0.80, -0.12, -0.02, 0.08, 5), ACENTO))               # almohadón de color
+    for x in (-0.82, 0.82):
+        for z in (-0.33, 0.33):
+            pz.append((cilindro(x, z, 0.02, 0.0, 0.10, 8), NEGRO))
+    return juntar(pz)
+
+ARMADOS = {'cama': cama, 'mesa': mesa_redonda, 'silla': silla, 'mesa_luz': mesa_luz, 'sofa': sofa}
 
 def modelo(nombre, carpeta, c, tam, esc):
     prs = cargar(os.path.join(BASE, carpeta), carpeta)
@@ -120,10 +210,19 @@ YAW = {'S': 0.0, 'E': 90.0, 'N': 180.0, 'O': -90.0}
 
 def main():
     os.makedirs(TEXD, exist_ok=True)
-    for f in os.listdir(TEXD):
-        if f.endswith('.jpg'): os.remove(os.path.join(TEXD, f))
-    M = {'cama': {'prims': cama()}}; tot = {'cama': 6 * 12}
+    if os.path.isdir(BASE):   # se rehacen las texturas sólo si están los modelos originales
+        for f in os.listdir(TEXD):
+            if f.endswith('.jpg'): os.remove(os.path.join(TEXD, f))
+    M = {}; tot = {}
+    for nom, f in ARMADOS.items():
+        M[nom] = {'prims': f()}; tot[nom] = sum(len(base64.b64decode(p['i'])) // (p['w'] * 3) for p in M[nom]['prims'])
+    previo = json.load(open(SAL)) if os.path.exists(SAL) else None
     for nom, (carp, c, tam, esc) in MODELOS.items():
+        if nom in ARMADOS: continue
+        if not os.path.isdir(os.path.join(BASE, carp)):
+            # sin la carpeta de Poly Haven se reusa el modelo que ya estaba en muebles.json (y su textura)
+            M[nom] = previo['modelos'][nom]; tot[nom] = sum(len(base64.b64decode(p['i'])) // (p['w'] * 3) for p in M[nom]['prims'])
+            print(f'{nom:12s} reusado de muebles.json'); continue
         pr, t, tm = modelo(nom, carp, c, tam, esc); M[nom] = {'prims': pr}; tot[nom] = t
         print(f'{nom:12s} {carp:24s} {t:6d} triángulos, {tm[0]:.2f} x {tm[2]:.2f} x {tm[1]:.2f} m')
     ub = []
@@ -131,7 +230,7 @@ def main():
         for dep, L in (('A1', A1), ('A2', A2), ('B1', B1), ('B2', B2), ('B3', B3)):
             for m, x, y, mira in L:
                 ub.append({'m': m, 'x': round(x - 8.525, 3), 'y': z0, 'z': round(5.025 - y, 3), 'r': YAW[mira], 'niv': niv, 'd': dep})
-    json.dump({'modelos': M, 'ubic': ub, 'fuente': 'Poly Haven (CC0); camas armadas a mano'}, open(SAL, 'w'), separators=(',', ':'))
+    json.dump({'modelos': M, 'ubic': ub, 'fuente': 'Poly Haven (CC0); cama, sillón, mesa, sillas y mesas de luz armados a mano'}, open(SAL, 'w'), separators=(',', ':'))
     tt = sum(tot[u['m']] for u in ub)
     print(f'{len(ub)} muebles, {tt} triángulos en total, {os.path.getsize(SAL) / 1e6:.2f} MB + texturas {sum(os.path.getsize(os.path.join(TEXD, f)) for f in os.listdir(TEXD) if f.endswith('.jpg')) / 1e6:.2f} MB')
 

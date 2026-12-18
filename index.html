@@ -160,6 +160,8 @@ ul.lista{padding-left:20px;max-width:860px}ul.lista li{margin:4px 0}
 
 <script src="lib/three.min.js"></script>
 <script>
+/* colores en espacio lineal (sRGB de entrada y salida): la luz se suma como en la realidad. Tiene que ir antes de crear cualquier color. */
+THREE.ColorManagement.legacyMode=false;
 const M={cats:[{"id":"base_sup","nombre":"Bases nuevas (medidas de la memoria)","color":"#ef6c00"},{"id":"limpieza","nombre":"Hormigón de limpieza","color":"#bcaaa4"},{"id":"encad","nombre":"Encadenados y tensores","color":"#a1887f"},{"id":"col","nombre":"Columnas 25×25","color":"#37474f"},{"id":"viga","nombre":"Vigas 20×35","color":"#9a9a94"},{"id":"vborde","nombre":"Vigas de borde de balcón 20x15","color":"#adada7"},{"id":"vigueta","nombre":"Viguetas pretensadas","color":"#546e7a"},{"id":"eps","nombre":"Telgopor (bovedillas EPS)","color":"#e8e6dc"},{"id":"capa","nombre":"Capa de compresión y llenado","color":"#90a4ae"},{"id":"maciza","nombre":"Losas macizas (balcones y descansos)","color":"#78909c"},{"id":"esc","nombre":"Escaleras","color":"#1565c0"},{"id":"ped","nombre":"Tanques de reserva sobre la casilla de escalera (propuestos)","color":"#cdbd9c"},{"id":"arm","nombre":"Armaduras (hierros)","color":"#ad1457"},{"id":"ladrillo","nombre":"Ladrillos huecos (12x18x33 y 8x18x33)","color":"#c0805a"},{"id":"ladrillo_picar","nombre":"Ladrillos a picar (pasa una cañería)","color":"#6a1b9a"},{"id":"mortero","nombre":"Juntas de mortero 1,5 cm","color":"#d9d4c7"},{"id":"muro","nombre":"Muros comunes de ladrillo hueco (sin revocar)","color":"#d8b48f"},{"id":"tabique","nombre":"Tabiques de 5 cm (material a confirmar)","color":"#b9a98c"},{"id":"dintel","nombre":"Dinteles encadenados 15 cm con 2 Ø8","color":"#607d8b"},{"id":"techo_apoyo","nombre":"Cubiertas livianas: murete, encadenado y cierres","color":"#b08968"},{"id":"techo_mad","nombre":"Cubiertas livianas: cabios, soleras, clavaderas y cenefas","color":"#a0522d"},{"id":"techo_mach","nombre":"Cubiertas livianas: machimbre","color":"#deb887"},{"id":"techo_memb","nombre":"Cubiertas livianas: membrana tipo ruberoide","color":"#263238"},{"id":"chapa","nombre":"Cubiertas livianas: chapa ondulada y canaleta","color":"#b0bec5"},{"id":"baranda","nombre":"Barandas y rejas de herrería (balcones, pasarela y terraza)","color":"#212121"},{"id":"muro_ex","nombre":"Muros existentes de planta baja (a relevar)","color":"#a1887f"},{"id":"puerta_marco","nombre":"Puertas: marcos de chapa","color":"#455a64"},{"id":"puerta_hoja","nombre":"Puertas: hojas placa","color":"#efe9dc"},{"id":"pv1","nombre":"Puerta-ventana PV1: ángulo y T de hierro","color":"#1b1b1b"},{"id":"porton","nombre":"Portón de la cochera (planta baja)","color":"#5f6b70"},{"id":"pintura","nombre":"Pintura del frente (color a definir)","color":"#e6d3b3"},{"id":"revoque","nombre":"Revoque de muros (1,5 cm; apagalo para ver los ladrillos)","color":"#e4e0d6"},{"id":"revoque_ex","nombre":"Revoque de afuera: fachadas, medianeras y patios","color":"#dccaa8"},{"id":"vidrio","nombre":"Vidrios 3 mm","color":"#9ecbd6"},{"id":"zocalo","nombre":"Zócalos de hormigón 10 cm","color":"#8a8a84"},{"id":"ceramico","nombre":"Cerámico de baños 33x45 (hasta el cielorraso)","color":"#f4f4ee"},{"id":"cielo_rev","nombre":"Cielorraso revocado bajo la losa","color":"#ece8df"},{"id":"cielo_sus","nombre":"Cielorraso suspendido de placa (baños y bajo caños)","color":"#fbfbf8"},{"id":"mesada","nombre":"Mesadas de acero y bajo mesadas","color":"#9aa3ab"},{"id":"terreno","nombre":"Terreno natural (cocheras y patios)","color":"#7f9a55"},{"id":"vereda","nombre":"Vereda y cordón","color":"#b5b2aa"},{"id":"calle","nombre":"Calle empedrada, frente al lote (contexto, no se computa)","color":"#6f6760"},{"id":"excav","nombre":"Pozos de excavación (solo en el paso a paso)","color":"#6d4c41"},{"id":"i_clo","nombre":"Instalación: Cloaca primaria","color":"#827717"},{"id":"i_ven","nombre":"Instalación: Ventilación cloacal","color":"#c0ca33"},{"id":"i_af","nombre":"Instalación: Agua fría","color":"#1e88e5"},{"id":"i_afp","nombre":"Instalación: Agua fría provisoria (etapa 1)","color":"#64b5f6"},{"id":"i_ac","nombre":"Instalación: Agua caliente","color":"#e53935"},{"id":"i_pl","nombre":"Instalación: Desagüe pluvial","color":"#00acc1"},{"id":"i_ef","nombre":"Instalación: Efluente tratado (biodigestores)","color":"#fbc02d"},{"id":"i_inf","nombre":"Instalación: Infiltración (zanjas en el patio del fondo)","color":"#7e57c2"},{"id":"i_prev","nombre":"Instalación: Previsión colectora","color":"#9e9e9e"},{"id":"i_art","nombre":"Instalación: Artefactos, termotanques y tanques","color":"#f5f5f5"},{"id":"i_art_met","nombre":"Instalación: Griferías, bachas de acero y ménsulas","color":"#b8bcc2"},{"id":"i_e_il","nombre":"Eléctrica: iluminación","color":"#eea80d"},{"id":"i_e_to","nombre":"Eléctrica: tomacorrientes","color":"#3f51b5"},{"id":"i_e_co","nombre":"Eléctrica: cocina","color":"#1a9e59"},{"id":"i_e_aa","nombre":"Eléctrica: aire acondicionado","color":"#8c40cc"},{"id":"i_e_tt","nombre":"Eléctrica: termotanque","color":"#ad1457"},{"id":"i_e_po","nombre":"Eléctrica: TV y portero","color":"#5a5a5a"},{"id":"i_e_ca","nombre":"Eléctrica: cajas","color":"#d7ccc8"},{"id":"i_e_med","nombre":"Eléctrica: medidores EMSA (caja de toma y 5 columnas, medidas supuestas)","color":"#cfd8dc"},{"id":"i_g_ca","nombre":"Gas: caños","color":"#f2c200"},{"id":"i_g_ll","nombre":"Gas: llaves de paso","color":"#d84315"},{"id":"i_g_ga","nombre":"Gas: gabinetes y garrafas","color":"#78909c"},{"id":"i_g_pu","nombre":"Gas: puertas de gabinetes","color":"#b0bec5"},{"id":"i_g_re","nombre":"Gas: rejillas de gabinetes","color":"#455a64"},{"id":"i_deco","nombre":"Planta trepadora (solo decoración, no va al IFC)","color":"#4c8c3c"},{"id":"pisopul","nombre":"Piso de hormigón pulido (brillo de la capa)","color":"#7d8285"},{"id":"mango_copa","nombre":"Árbol de mango: copa","color":"#2f5f2a"},{"id":"mango_tronco","nombre":"Árbol de mango: tronco y ramas","color":"#5b4636"},{"id":"ent_emp","nombre":"Entorno: calle empedrada","color":"#6f6760"},{"id":"ent_calle","nombre":"Entorno: otras calles, veredas y cordones","color":"#8f9397"},{"id":"ent_edif","nombre":"Entorno: casas vecinas (alturas estimadas)","color":"#c9bfb2"},{"id":"ent_esc","nombre":"Entorno: escuela (altura estimada)","color":"#d6c79d"},{"id":"ent_pasto","nombre":"Entorno: plaza, pasto","color":"#86a85f"},{"id":"ent_senda","nombre":"Entorno: plaza, sendas","color":"#d8ccb4"},{"id":"ent_tierra","nombre":"Entorno: plaza, cancha y canchita de tierra","color":"#b2704a"},{"id":"ent_copa","nombre":"Entorno: árboles, copas","color":"#3f7a35"},{"id":"ent_palma","nombre":"Entorno: palmeras, hojas","color":"#5e8f3a"},{"id":"ent_tronco","nombre":"Entorno: árboles, troncos","color":"#5b4636"},{"id":"ent_suelo","nombre":"Entorno: terreno de las manzanas","color":"#7f9a55"},{"id":"ent_med","nombre":"Entorno: muros medianeros del lote","color":"#c9b39a"},{"id":"ent_reja","nombre":"Entorno: rejas de frente de los vecinos","color":"#3b3d40"},{"id":"ent_toldo","nombre":"Ambientación: toldo del local, lona gris oscura (no se computa)","color":"#3c4046"},{"id":"ent_toldo_est","nombre":"Ambientación: toldo del local, cofre y brazos","color":"#b4b8bc"},{"id":"ent_mesas","nombre":"Ambientación: mesitas y sillas en la vereda","color":"#6d5a4b"}]};
 const NIV=['Fundaciones (bases, encadenados y tensores a -0,65/-0,35; en naranja las 6 de la memoria)','Planta baja, hasta la losa +2,80','1º piso, hasta la losa +5,60','2º piso, hasta la losa +8,40','3º piso, hasta la losa +11,20','Azotea, casilla y tanques'];
 const cv=document.getElementById('c');
@@ -174,17 +176,26 @@ const LIV=CALIDAD==='liviana',ALTA=CALIDAD==='alta';
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:!LIV,alpha:true,powerPreference:LIV?'low-power':'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,LIV?1.25:(ALTA?2:1.5)));
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();LS('c99_calidad',CALS[Math.max(0,CALS.indexOf(CALIDAD)-1)]);LS('c99_vivo',null);
  const c=document.getElementById('carga');if(c){c.classList.remove('chico');c.textContent='La placa de video se quedó sin memoria para el 3D. Lo vuelvo a abrir en una calidad más liviana…';}setTimeout(()=>location.reload(),1500);},false);
+R.outputEncoding=THREE.sRGBEncoding;
 const S=new THREE.Scene();
 const C=new THREE.PerspectiveCamera(40,1,0.05,600);
 const hemi=new THREE.HemisphereLight(0xffffff,0x8a8070,0.75);S.add(hemi);
 const sol=new THREE.DirectionalLight(0xffffff,0.7);sol.position.set(-20,30,15);S.add(sol);
+/* vista real: cielo de fondo, niebla lejana y tono "fílmico" (ACES) para que las luces altas no se quemen. La vista técnica queda con sus colores planos. */
+const CIELO=(()=>{const c=document.createElement('canvas');if(!c.getContext)return null;c.width=4;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);
+ g.addColorStop(0,'#6f9fcf');g.addColorStop(.55,'#b7d0e6');g.addColorStop(.8,'#e3ebf0');g.addColorStop(1,'#eef1ef');x.fillStyle=g;x.fillRect(0,0,4,256);
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;})();
+const NIEBLA=new THREE.Fog(0xe3ebf0,70,230);
+function realismo(on){R.toneMapping=on?THREE.ACESFilmicToneMapping:THREE.NoToneMapping;R.toneMappingExposure=0.95;S.background=on?CIELO:null;S.fog=on?NIEBLA:null;sombraSucia();}
+/* las sombras se calculan de nuevo sólo cuando cambia lo que se ve (nivel, etapa, corte, muebles), no en cada cuadro */
+function sombraSucia(){if(R.shadowMap){R.shadowMap.needsUpdate=true;}if(typeof avivar==='function')avivar();}
 // T: punto al que mira la cámara. O se deja por compatibilidad con el código de carga.
 const T=new THREE.Vector3(0,5,0);const O={target:T,update(){}};
 const objs=[];const visCat={};const ASP={on:false,inst:false,guard:null,real:true};   // ASP: cómo se ve el recorrido a pie
 
 // texturas dibujadas en la página (no pesan): hojas con huecos, hoja de palmera, corteza y pasto
 const TX=(()=>{let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
- function lienzo(w,h,dib,rep){const c=document.createElement('canvas');if(!c.getContext)return null;c.width=w;c.height=h;const x=c.getContext('2d');dib(x,w,h);const t=new THREE.CanvasTexture(c);if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;}t.anisotropy=4;return t;}
+ function lienzo(w,h,dib,rep){const c=document.createElement('canvas');if(!c.getContext)return null;c.width=w;c.height=h;const x=c.getContext('2d');dib(x,w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;}t.anisotropy=4;return t;}
  const hojas=lienzo(128,128,(x)=>{for(let i=0;i<70;i++){const a=rnd()*6.283,r=rnd()*50,px=64+Math.cos(a)*r,py=64+Math.sin(a)*r,g=95+rnd()*90|0;
    x.fillStyle='rgb('+(g*.42|0)+','+g+','+(g*.3|0)+')';x.beginPath();x.ellipse(px,py,7+rnd()*6,3.2+rnd()*2.5,rnd()*3.14,0,6.283);x.fill();
    x.strokeStyle='rgba(20,40,15,.5)';x.lineWidth=.8;x.beginPath();x.moveTo(px-5*Math.cos(a),py-5*Math.sin(a));x.lineTo(px+5*Math.cos(a),py+5*Math.sin(a));x.stroke();}});
@@ -270,7 +281,7 @@ function rayo(x,y){const r=cv.getBoundingClientRect();ndc.set((x-r.left)/r.width
 function pick(x,y){rayo(x,y);const pl=planos();let hs;try{hs=rc.intersectObjects(VIS,false);}catch(e){return null;}
  return hs.find(q=>pl.every(P=>P.distanceToPoint(q.point)>=-0.001))||null;}
 const piv=new THREE.Vector3();let ultHit=null;
-const pivM=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:0xff5a00,depthTest:false,transparent:true,opacity:.85}));pivM.renderOrder=999;pivM.visible=false;S.add(pivM);
+const pivM=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:0xff5a00,toneMapped:false,fog:false,depthTest:false,transparent:true,opacity:.85}));pivM.renderOrder=999;pivM.visible=false;S.add(pivM);
 function fijarPivote(x,y){const h=pick(x,y);ultHit=h;
  if(h)piv.copy(h.point);else{const d=Math.max(2,C.position.distanceTo(T));piv.copy(rc.ray.origin).addScaledVector(rc.ray.direction,d);}
  return h;}
@@ -354,7 +365,7 @@ function nombreItem(its){const it=its[0],u=it.o?it.o.userData:it.g;let n=NOMBRE[
  if(u.et>0&&u.et<=ETN&&!u.cat.startsWith('ent_'))d.push('se hace en el paso '+u.et+' de la obra');
  if(it.objs&&!u.cat.startsWith('mango'))d.push('todo el grupo');
  return [n,d.join(' · ')];}
-const hlMat=new THREE.MeshBasicMaterial({color:0xff6d00,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
+const hlMat=new THREE.MeshBasicMaterial({color:0xff6d00,toneMapped:false,fog:false,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
 function pintarSel(){hl.forEach(m=>{S.remove(m);if(m.geometry&&m.userData.propia)m.geometry.dispose();});hl=[];
  hlMat.clippingPlanes=planos();
  sel.forEach(it=>{if(it.o){const p=it.o.geometry.attributes.position.array,a=new Float32Array(it.tris.length*9);it.tris.forEach((t,j)=>{a.set(p.subarray(t*9,t*9+9),j*9);});
@@ -474,10 +485,10 @@ const EJE={x:0,y:2,z:1};                       // eje de la página para cada co
 const kr=document.getElementById('kr'),kt=document.getElementById('kt'),kctl=document.getElementById('kctl'),kinv=document.getElementById('kinv'),kver=document.getElementById('kver');
 const K={modo:'',v:{z:4.2,x:0.075,y:0.025},lado:{z:1,x:1,y:1},verPlano:false,cmin:null,cmax:null};
 const kGrupo=new THREE.Group();kGrupo.renderOrder=990;S.add(kGrupo);
-const kPlanoMat=new THREE.MeshBasicMaterial({color:0x1e88e5,transparent:true,opacity:.10,side:THREE.DoubleSide,depthWrite:false});
-const kLineaMat=new THREE.LineBasicMaterial({color:0x1e88e5,transparent:true,opacity:.9,depthTest:false});
-const kFlechaMat=new THREE.MeshBasicMaterial({color:0x1e88e5,depthTest:false,transparent:true,opacity:.95});
-const kFlechaAct=new THREE.MeshBasicMaterial({color:0xff6d00,depthTest:false,transparent:true,opacity:.95});
+const kPlanoMat=new THREE.MeshBasicMaterial({color:0x1e88e5,toneMapped:false,fog:false,transparent:true,opacity:.10,side:THREE.DoubleSide,depthWrite:false});
+const kLineaMat=new THREE.LineBasicMaterial({color:0x1e88e5,toneMapped:false,fog:false,transparent:true,opacity:.9,depthTest:false});
+const kFlechaMat=new THREE.MeshBasicMaterial({color:0x1e88e5,toneMapped:false,fog:false,depthTest:false,transparent:true,opacity:.95});
+const kFlechaAct=new THREE.MeshBasicMaterial({color:0xff6d00,toneMapped:false,fog:false,depthTest:false,transparent:true,opacity:.95});
 const kProxyMat=new THREE.MeshBasicMaterial({visible:false});
 let kFlechas=[],kArr=null,tijA=null;                              // {g, eje, cual ('v' | 'min' | 'max')}
 function vEje(v,a){return a===0?v.x:a===1?v.y:v.z;}
@@ -510,7 +521,12 @@ function cortes(){let act=[];const f=v=>(+v).toFixed(2).replace('.',',');
  else if(K.modo){const a=EJE[K.modo],val=K.v[K.modo];act=[planoEje(a,val,K.lado[K.modo])];
   const mod=K.modo==='x'?val+8.525:K.modo==='y'?5.025-val:val;
   kt.textContent=(K.modo==='z'?'Altura ':K.modo==='x'?'Frente-fondo, x = ':'De costado, y = ')+f(mod)+' m. Arrastrá la flecha azul o la barra.';}
- objs.forEach(o=>{o.material.clippingPlanes=act;o.children.forEach(e=>{e.material.clippingPlanes=act;});});hlMat.clippingPlanes=act;mueblesVis();}
+ objs.forEach(o=>{o.material.clippingPlanes=act;o.material.clipShadows=true;o.children.forEach(e=>{e.material.clippingPlanes=act;});});hlMat.clippingPlanes=act;cortaSombras(act);mueblesVis();}
+/* lo que el corte saca entero tampoco hace sombra (si no, la losa de arriba oscurece todo el depto cortado) */
+const _kps=new THREE.Vector3();function cortaSombras(act){objs.forEach(o=>{if(!o.isMesh||!o.geometry)return;const u=o.userData;if(u.cs0===undefined)u.cs0=null;
+ let fuera=false;if(act.length){if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();const b=o.geometry.boundingBox;
+  fuera=act.some(pl=>{for(let i=0;i<8;i++){_kps.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(o.matrixWorld);if(pl.distanceToPoint(_kps)>=0)return false;}return true;});}
+ if(fuera){if(u.cs0===null)u.cs0=o.castShadow;o.castShadow=false;}else if(u.cs0!==null){o.castShadow=u.cs0;u.cs0=null;}});}
 function rangoK(){if(!K.modo||K.modo==='caja')return;const b=cajaCorte(),a=EJE[K.modo];kr.min=vEje(b.min,a).toFixed(2);kr.max=vEje(b.max,a).toFixed(2);kr.value=K.v[K.modo];}
 function modoK(m){K.modo=m;document.querySelectorAll('#kmodos button').forEach(b=>b.classList.toggle('on',b.dataset.k===m));
  kctl.hidden=!m;kr.parentNode.hidden=m==='caja';kinv.hidden=m==='caja';kver.hidden=m==='caja';
@@ -624,7 +640,7 @@ const NIVZ=[0,2.8,5.6,8.4,11.2],NIVN=['Planta baja','1º piso','2º piso','3º p
 function ocultoPaseo(c){return /^(ladrillo|mortero$|arm$|excav$|puerta_hoja$)/.test(c)||(!ASP.inst&&/^i_(?!art|deco)/.test(c));}
 const TXP=(()=>{let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
  const L=(w,h,dib,su,sv)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext&&c.getContext('2d');if(!x)return null;dib(x,w,h);
-  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.set(1/su,1/sv);return t;};
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;t.repeat.set(1/su,1/sv);return t;};
  const ruido=(x,w,h,n,amp,s0,s1)=>{for(let i=0;i<n;i++){const g=(rnd()-.5)*amp,s=s0+rnd()*(s1-s0);x.fillStyle=g>0?'rgba(255,255,255,'+g+')':'rgba(0,0,0,'+(-g)+')';x.fillRect(rnd()*w,rnd()*h,s,s);}};
  const manchas=(x,w,h,n,amp,r0,r1)=>{for(let i=0;i<n;i++){const g=(rnd()-.5)*amp,r=r0+rnd()*(r1-r0),cx=rnd()*w,cy=rnd()*h;
   for(const [ox,oy] of [[0,0],[w,0],[-w,0],[0,h],[0,-h]]){const gr=x.createRadialGradient(cx+ox,cy+oy,0,cx+ox,cy+oy,r);const c=g>0?'255,255,255':'0,0,0';gr.addColorStop(0,'rgba('+c+','+Math.abs(g)+')');gr.addColorStop(1,'rgba('+c+',0)');x.fillStyle=gr;x.fillRect(cx+ox-r,cy+oy-r,2*r,2*r);}}};
@@ -638,13 +654,15 @@ const TXP=(()=>{let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
    x.beginPath();x.moveTo(u,0);for(let y=0;y<=h;y+=32)x.lineTo(u+Math.sin(y/90+i)*3*rnd(),y);x.stroke();}ruido(x,w,h,2500,.06,1,2);},0.9,2.1),
   ladrillo:L(256,288,(x,w,h)=>{x.fillStyle='#d9d4c7';x.fillRect(0,0,w,h);const bw=w/2,bh=h/4,j=6;
    for(let r=0;r<4;r++)for(let k=-1;k<3;k++){const ox=(r%2)*bw/2+k*bw;const g=(rnd()-.5)*30;x.fillStyle='rgb('+(192+g|0)+','+(122+g*.7|0)+','+(86+g*.5|0)+')';x.fillRect(ox+j/2,r*bh+j/2,bw-j,bh-j);}
-   ruido(x,w,h,4000,.12,1,2);},0.69,0.78)};})();
+   ruido(x,w,h,4000,.12,1,2);},0.69,0.78),
+  pasto:L(256,256,(x,w,h)=>{x.fillStyle='#86946a';x.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const g=(rnd()-.5);const r=118+g*60|0,gg=140+g*70|0,b=92+g*44|0;x.fillStyle='rgba('+r+','+gg+','+b+',.5)';x.fillRect(rnd()*w,rnd()*h,1,1+rnd()*3);}
+   for(let i=0;i<30;i++){x.fillStyle='rgba(120,110,70,'+(.05+rnd()*.08)+')';x.beginPath();x.ellipse(rnd()*w,rnd()*h,8+rnd()*22,6+rnd()*16,rnd()*3,0,6.283);x.fill();}},1.6,1.6)};})();
 // color (null: el de siempre) y textura de cada categoría en el recorrido
 const PAL={muro:[0xefebe4,'yeso'],muro_ex:[0xf2eee8,'yeso'],tabique:[0xf3f0ea,'yeso'],revoque:[0xf3f0ea,'yeso'],revoque_ex:[0xe9dcc4,'yeso'],dintel:[0xf0ede7,'yeso'],col:[0xf0ede7,'yeso'],viga:[0xf0ede7,'yeso'],vborde:[0xeeebe5,'yeso'],
  encad:[0xd8d5ce,'hormigon'],techo_apoyo:[0xeeebe5,'yeso'],pintura:[null,'yeso'],cielo_rev:[0xf8f6f1,'yeso'],cielo_sus:[0xfbfbf8,'yeso'],
  capa:[0xc9c6bf,'hormigon'],maciza:[0xc9c6bf,'hormigon'],vigueta:[0xd6d3cc,'hormigon'],eps:[0xe9e7e1,'yeso'],pisopul:[0xcac8c2,'pulido'],esc:[0xbcb9b2,'hormigon'],zocalo:[0xa6a39c,'hormigon'],
  ceramico:[0xf7f7f3,'ceramico'],puerta_marco:[0xd7dadd,null],pv1:[0x4d5258,null],mesada:[0xc6ccd1,null],porton:[0x707b81,null],baranda:[0x2e3033,null],
- vereda:[0xd2cfc8,'hormigon'],techo_mach:[0xffffff,'madera'],techo_mad:[0xd8b48a,'madera'],vidrio:[0xd9eef3,null]};
+ vereda:[0xd2cfc8,'hormigon'],ent_copa:[0xb4c4a2,null],mango_copa:[0xaabd98,null],ent_palma:[0xb0bf98,null],ent_suelo:[0xc9ccb8,'pasto'],ent_pasto:[0xc3c8b0,'pasto'],ent_edif:[0xcfc9bf,'yeso'],ent_esc:[0xd2c9b5,'yeso'],ent_med:[0xcbc2b4,'yeso'],ent_calle:[0x9a9ea1,'hormigon'],ent_senda:[0xd9cfbb,'hormigon'],techo_mach:[0xffffff,'madera'],techo_mad:[0xd8b48a,'madera'],vidrio:[0xd9eef3,null]};
 function uvsPaseo(g){if(g.attributes.uv&&g.userData&&g.userData.uvp)return;const p=g.attributes.position,n=g.attributes.normal;if(!n)return;const uv=new Float32Array(p.count*2);
  for(let i=0;i<p.count;i++){const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));
   if(ay>=ax&&ay>=az){uv[2*i]=p.getX(i);uv[2*i+1]=p.getZ(i);}else if(ax>=az){uv[2*i]=p.getZ(i);uv[2*i+1]=p.getY(i);}else{uv[2*i]=p.getX(i);uv[2*i+1]=p.getY(i);}}
@@ -655,7 +673,7 @@ const lampara=new THREE.PointLight(0xfff2de,0,9,1.6);S.add(lampara);
 const TXR={};let TXRpedido=false;
 const TXR_ARCH={revoque:[2,2],revoque_n:[2,2],hormigon:[1.5,1.5],hormigon_n:[1.5,1.5],pulido:[1,1],madera:[0.9,0.9],madera_n:[0.9,0.9]};   // metros por foto
 function cargarTexturas(){if(TXRpedido)return;TXRpedido=true;const ld=new THREE.TextureLoader();
- Object.entries(TXR_ARCH).forEach(([k,[su,sv]])=>{if(LIV&&k.endsWith('_n'))return;ld.load('lib/tex/'+(LIV?'m/':'')+k+'.jpg?v=4',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=LIV?2:(ALTA?8:4);t.repeat.set(1/su,1/sv);TXR[k]=t;ponerTexturas();avivar();});});}
+ Object.entries(TXR_ARCH).forEach(([k,[su,sv]])=>{if(LIV&&k.endsWith('_n'))return;ld.load('lib/tex/'+(LIV?'m/':'')+k+'.jpg?v=4',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;if(!k.endsWith('_n'))t.encoding=THREE.sRGBEncoding;t.anisotropy=LIV?2:(ALTA?8:4);t.repeat.set(1/su,1/sv);TXR[k]=t;ponerTexturas();avivar();});});}
 /* materiales del recorrido: revoque pintado blanco marfil, hormigón visto, hormigón pulido y madera, con relieve (normal map) y brillo */
 const MATP={};
 const GRUPO_P={muro:'rev',muro_ex:'rev',tabique:'rev',revoque:'rev',revoque_ex:'rev',dintel:'hor',col:'hor',viga:'hor',vborde:'hor',techo_apoyo:'rev',eps:'hor',cielo_rev:'rev',cielo_sus:'rev',
@@ -667,7 +685,7 @@ function matPaseo(c){if(MATP[c])return MATP[c];const gr=GRUPO_P[c];
 const ENVP=(()=>{const cara=(a,b,vent)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext&&c.getContext('2d');if(!x)return c;
   const g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,128,128);
   if(vent){x.fillStyle='rgba(255,255,250,.95)';x.fillRect(vent,34,34,40);x.fillStyle='rgba(255,255,255,.55)';x.fillRect(vent+40,40,16,30);}return c;};
- const t=new THREE.CubeTexture([cara('#e9e6df','#5d574f',20),cara('#e9e6df','#5d574f',70),cara('#ffffff','#f1ede4'),cara('#3e3a35','#3e3a35'),cara('#e9e6df','#5d574f',45),cara('#e9e6df','#5d574f')]);t.needsUpdate=true;return t;})();
+ const t=new THREE.CubeTexture([cara('#e9e6df','#5d574f',20),cara('#e9e6df','#5d574f',70),cara('#ffffff','#f1ede4'),cara('#3e3a35','#3e3a35'),cara('#e9e6df','#5d574f',45),cara('#e9e6df','#5d574f')]);t.encoding=THREE.sRGBEncoding;t.needsUpdate=true;return t;})();
 const matPulido=new THREE.MeshPhongMaterial({color:0xffffff,specular:0x2a2826,shininess:45,reflectivity:.18,envMap:ENVP,combine:THREE.MixOperation,side:THREE.DoubleSide});
 const matTerr=matPulido.clone();   /* terreno de patios y cocheras: mismo hormigón pulido, aparte para que la transparencia de las primeras etapas no toque el piso */
 /* planta baja: el modelo no tiene contrapiso; en el recorrido se dibuja el piso pulido bajo todo lo techado (la sombra de la losa del 1º) */
@@ -706,15 +724,15 @@ function aspecto(on,paseo){const act=planos();
    m.needsUpdate=true;}
   else if(m.userData.asp){const a=m.userData.asp;m.color.setHex(a.c);m.map=a.map;m.transparent=a.tr;m.opacity=a.op;m.depthWrite=a.dw;m.needsUpdate=true;delete m.userData.asp;}});
  if(paseo){hemi.intensity=.7;hemi.color.setHex(0xffffff);hemi.groundColor.setHex(0xb9b3a9);sol.intensity=.5;sol.color.setHex(0xffffff);}
- else if(on){hemi.intensity=.68;hemi.color.setHex(0xf1f3f6);hemi.groundColor.setHex(0xa49e95);sol.intensity=.82;sol.color.setHex(0xfff3e2);}
+ else if(on){hemi.intensity=.62;hemi.color.setHex(0xe4eef8);hemi.groundColor.setHex(0x9a9286);sol.intensity=1.55;sol.color.setHex(0xffeedb);}   /* sol de la tarde desde el noroeste (Posadas: el sol va por el norte) */
  else{hemi.intensity=.75;hemi.color.setHex(0xffffff);hemi.groundColor.setHex(0x8a8070);sol.intensity=.7;sol.color.setHex(0xffffff);}
- amb.intensity=paseo?.12:0;lampara.intensity=paseo?.32:0;
+ amb.intensity=paseo?.12:0;lampara.intensity=paseo?.32:0;realismo(on);
  if(on)pisoPB();if(PISOPB)PISOPB.visible=on;sombras(on&&!paseo);}
 /* sombras del sol: sólo en la vista real desde afuera y en compu (en el celular cuestan mucho) */
-const SOMBRA_OK=!CEL0()&&ALTA;function CEL0(){return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<760;}
-let sombraLista=false;function sombras(v){if(!R.shadowMap)return;v=v&&SOMBRA_OK&&!PASEO.on;R.shadowMap.enabled=v;sol.castShadow=v;
- if(v&&!sombraLista){sombraLista=true;R.shadowMap.type=THREE.PCFSoftShadowMap;sol.shadow.mapSize.set(2048,2048);const sc=sol.shadow.camera;sc.left=-22;sc.right=22;sc.top=22;sc.bottom=-22;sc.near=1;sc.far=90;sol.shadow.bias=-0.0018;sol.shadow.normalBias=0.06;sol.shadow.radius=2;sol.position.set(-18,30,14);S.add(sol.target);sol.target.position.set(0,4,0);}
- objs.forEach(o=>{if(o.isMesh&&!o.isLineSegments){o.castShadow=v&&!/^(terreno|calle|vereda|ent_calle|ent_emp)/.test(o.userData.cat);o.receiveShadow=v;}});
+const SOMBRA_OK=!CEL0()&&!LIV;function CEL0(){return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<760;}
+let sombraLista=false;function sombras(v){if(!R.shadowMap)return;v=v&&SOMBRA_OK&&!PASEO.on;R.shadowMap.enabled=v;sol.castShadow=v;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
+ if(v&&!sombraLista){sombraLista=true;R.shadowMap.type=ALTA?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;sol.shadow.mapSize.set(ALTA?4096:2048,ALTA?4096:2048);const sc=sol.shadow.camera;sc.left=-24;sc.right=24;sc.top=24;sc.bottom=-24;sc.near=1;sc.far=90;sc.updateProjectionMatrix();sol.shadow.bias=-0.0018;sol.shadow.normalBias=0.06;sol.shadow.radius=2;sol.position.set(-13,32,-9);S.add(sol.target);sol.target.position.set(0,4,0);}
+ objs.forEach(o=>{if(o.isMesh&&!o.isLineSegments){o.userData.cs0=null;o.castShadow=v&&!/^(terreno|calle|vereda|ent_calle|ent_emp)/.test(o.userData.cat);o.receiveShadow=v;}});if(v)cortaSombras(planos());
  if(PISOPB){PISOPB.receiveShadow=v;}objs.forEach(o=>{if(o.material&&!Array.isArray(o.material))o.material.needsUpdate=true;});matPulido.needsUpdate=true;matTerr.needsUpdate=true;Object.values(MATX).forEach(m=>m.needsUpdate=true);}
 
 /* puertas: cada hoja se arma suelta con su bisagra; E, clic o el botón la abren y la cierran; cerrada no se puede atravesar */
@@ -810,11 +828,11 @@ addEventListener('blur',()=>PASEO.teclas.clear());
    (muebles.json, 0,8 MB) y en calidad liviana arrancan apagados. No chocan en el recorrido. Se ven con la obra terminada y en la vista real. */
 var MUEB={on:LS('c99_muebles')!==null?LS('c99_muebles')==='1':!LIV,g:null,cargando:false,mats:[]};
 function b64a(s,T){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);}
-function mueblesVis(){if(!MUEB||!MUEB.g)return;const n=+document.getElementById('niv').value,E=+document.getElementById('et').value;
+function mueblesVis(){sombraSucia();if(!MUEB||!MUEB.g)return;const n=+document.getElementById('niv').value,E=+document.getElementById('et').value;
  MUEB.g.visible=MUEB.on&&ASP.real&&E>=ETN;MUEB.g.children.forEach(m=>{m.count=m.userData.L.filter(u=>u.niv<=n).length;});
  const act=planos();MUEB.mats.forEach(m=>{m.clippingPlanes=act;});avivar();}
 async function cargarMuebles(){if(MUEB.g||MUEB.cargando)return;MUEB.cargando=true;const b=document.getElementById('b-mue');b.textContent='Muebles…';
- try{const r=await fetch('muebles.json?v=1');if(!r.ok)throw new Error(r.status);const J=await r.json();
+ try{const r=await fetch('muebles.json?v=3');if(!r.ok)throw new Error(r.status);const J=await r.json();
   const g=new THREE.Group();g.name='muebles';const tl=new THREE.TextureLoader(),texs={},por={};
   J.ubic.forEach(u=>{(por[u.m]=por[u.m]||[]).push(u);});
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),uno=new THREE.Vector3(1,1,1);
@@ -824,12 +842,12 @@ async function cargarMuebles(){if(MUEB.g||MUEB.cargando)return;MUEB.cargando=tru
     geo.setAttribute('normal',new THREE.BufferAttribute(b64a(p.n,Int8Array),3,true));
     if(p.u)geo.setAttribute('uv',new THREE.BufferAttribute(b64a(p.u,Float32Array),2));
     geo.setIndex(new THREE.BufferAttribute(b64a(p.i,p.w===4?Uint32Array:Uint16Array),1));
-    let map=null;if(p.tex){map=texs[p.tex];if(!map){map=texs[p.tex]=tl.load(p.tex,()=>avivar());map.flipY=false;map.anisotropy=LIV?1:4;}}
+    let map=null;if(p.tex){map=texs[p.tex];if(!map){map=texs[p.tex]=tl.load(p.tex,()=>avivar());map.flipY=false;map.encoding=THREE.sRGBEncoding;map.anisotropy=LIV?1:4;}}
     const o={map,color:p.col?new THREE.Color(p.col):0xffffff,side:THREE.DoubleSide};if(p.br){o.transparent=true;o.opacity=.35;}
     const mat=LIV?new THREE.MeshLambertMaterial(o):new THREE.MeshPhongMaterial(Object.assign(o,{specular:p.br?0x666666:0x141210,shininess:p.br?80:14}));
     const mi=new THREE.InstancedMesh(geo,mat,L.length);
     L.forEach((u,k)=>{e.set(0,u.r*Math.PI/180,0);q.setFromEuler(e);m4.compose(v.set(u.x,u.y,u.z),q,uno);mi.setMatrixAt(k,m4);});
-    mi.instanceMatrix.needsUpdate=true;mi.frustumCulled=false;mi.castShadow=mi.receiveShadow=ALTA;mi.userData={L,cat:'mueble'};g.add(mi);MUEB.mats.push(mat);}}
+    mi.instanceMatrix.needsUpdate=true;mi.frustumCulled=false;mi.castShadow=mi.receiveShadow=SOMBRA_OK;mi.userData={L,cat:'mueble'};g.add(mi);MUEB.mats.push(mat);}}
   S.add(g);MUEB.g=g;mueblesVis();}
  catch(err){MUEB.on=false;b.classList.remove('on');b.title='No se pudieron cargar los muebles ('+err.message+')';}
  MUEB.cargando=false;b.textContent='Muebles';}
