@@ -78,11 +78,25 @@ def votos(m, guid=None):
     return ce
 
 
+def geo_firma(e):
+    """Medidas de los sólidos extruidos de la pieza: detecta cambios de geometría que no mueven la ubicación
+    (por ejemplo un cerámico que se estira)."""
+    out = []
+    for r in (e.Representation.Representations if e.Representation else []):
+        for it in r.Items:
+            if it.is_a('IfcExtrudedAreaSolid'):
+                a = it.SweptArea; pp = getattr(a, 'Position', None)
+                out.append((round(it.Depth, 4), tuple(np.round(it.Position.Location.Coordinates, 4)) if it.Position else None, a.is_a(),
+                            round(getattr(a, 'XDim', 0) or 0, 4), round(getattr(a, 'YDim', 0) or 0, 4),
+                            tuple(np.round(pp.Location.Coordinates, 4)) if pp is not None else None))
+    return tuple(out)
+
+
 def firma(e):
     M = np.round(up.get_local_placement(e.ObjectPlacement), 4) if e.ObjectPlacement else None
     ops = sorted((r.RelatedOpeningElement.GlobalId, tuple(np.round(up.get_local_placement(r.RelatedOpeningElement.ObjectPlacement), 4).ravel()))
                  for r in getattr(e, 'HasOpenings', []) or [])
-    return (e.Name, None if M is None else tuple(M.ravel()), tuple(ops))
+    return (e.Name, None if M is None else tuple(M.ravel()), tuple(ops), geo_firma(e))
 
 
 def productos(f):
@@ -95,7 +109,7 @@ agregados = [PN[g] for g in PN if g not in PV]
 cambiados = [g for g in PV if g in PN and firma(PV[g]) != firma(PN[g])]
 print('quitados %d, agregados %d, con cambios %d' % (len(quitados), len(agregados), len(cambiados)))
 
-OUT = {'origen': 'fuente/ifc_a_pagina.py %s -> %s' % (viejo.split('/')[-1], nuevo.split('/')[-1]), 'quitar': [], 'agregar': []}
+OUT = {'origen': 'fuente/ifc_a_pagina.py %s -> %s' % (viejo.split('/')[-1], nuevo.split('/')[-1]), 'quitar': [], 'agregar': [], 'mover_ladr': []}
 APR = {}          # GlobalId viejo -> (cat, et)
 
 
@@ -112,6 +126,22 @@ def quitar(e):
     APR[e.GlobalId] = ce
     OUT['quitar'].append({'cat': ce[0], 'centros': [[int(a) for a in x] for x in sorted(HALL[e.GlobalId])], 'nombre': e.Name})
     return ce
+
+
+def componentes(m):
+    """Vértices de cada sólido suelto de una malla (triángulos unidos por vértices compartidos)."""
+    v, t = m; par = list(range(len(v)))
+    def r(x):
+        while par[x] != x: par[x] = par[par[x]]; x = par[x]
+        return x
+    key = {}
+    for k, p in enumerate(map(tuple, np.round(v, 4))):
+        if p in key: par[r(k)] = r(key[p])
+        else: key[p] = k
+    for a, b, c in t: par[r(b)] = r(a); par[r(c)] = r(a)
+    grupos = collections.defaultdict(list)
+    for k in range(len(v)): grupos[r(k)].append(k)
+    return [v[ix] for ix in grupos.values()]
 
 
 def agregar(e, ce):
@@ -164,7 +194,19 @@ for g in cambiados:
     if mv is None or mn is None: continue
     if mv[0].shape == mn[0].shape and np.allclose(np.sort(mv[0], 0), np.sort(mn[0], 0), atol=1e-4): continue
     ce = quitar(PV[g])
-    if ce: agregar(PN[g], ce)
+    if ce:
+        # la página puede tener la pieza triangulada distinto que el IFC: además de los centros, se sacan los triángulos
+        # de esa categoría que caen enteros en la caja vieja, si la pieza es chica (marcos, hojas, paneles, dinteles)
+        for vc in componentes(mv):
+            b = caja(vc, 0.003)
+            if min(b[1] - b[0], b[3] - b[2], b[5] - b[4]) <= 0.12: OUT['quitar'].append({'cat': ce[0], 'caja': b, 'nombre': PV[g].Name})
+        agregar(PN[g], ce)
+    elif mv[0].shape == mn[0].shape:
+        # pieza que la página no dibuja como malla (los ladrillos van como copias de una caja): si sólo se trasladó,
+        # se mueven las copias de ladrillo que caen en su lugar viejo
+        d = mn[0].mean(0) - mv[0].mean(0)
+        if np.allclose(np.sort(mv[0] + d, 0), np.sort(mn[0], 0), atol=2e-4):
+            OUT['mover_ladr'].append({'caja': caja(mv[0], 0.004), 'd': [round(float(x), 4) for x in d], 'nombre': PN[g].Name})
 sin_cat = []
 for e in agregados:
     m = malla(e)
@@ -178,4 +220,5 @@ for e in agregados:
 json.dump(OUT, open(salida, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('a la página: %d cajas para sacar, %d piezas para agregar' % (len(OUT['quitar']), len(OUT['agregar'])))
 print('por categoría:', dict(collections.Counter(a['cat'] for a in OUT['agregar'])))
+if OUT['mover_ladr']: print('piezas trasladadas que la página dibuja como ladrillos:', len(OUT['mover_ladr']))
 if sin_cat: print('SIN CATEGORÍA (no van a la página):', sin_cat)

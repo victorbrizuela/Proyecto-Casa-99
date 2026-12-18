@@ -5,6 +5,8 @@ Cada archivo de fuente/cambios/*.json lo escribe el script que cambió el IFC y 
   quitar:  [{cat, caja: [x0, x1, y0, y1, z0, z1]}]   triángulos de esa categoría que caen enteros en la caja
            [{cat, centros: [[x, y, z]...]}]          o justo esos triángulos (centro de cada uno, en cm), los que escribe ifc_a_pagina.py
   agregar: [{cat, et, nombre, v: [[x, y, z]...], t: [[a, b, c]...]}]   mallas nuevas (coordenadas del modelo)
+  mover_ladr: [{caja: [x0, x1, y0, y1, z0, z1], d: [dx, dy, dz]}]  traslada los ladrillos (copias de una caja, 'ladr')
+           cuyo punto de inserción cae en la caja
 Coordenadas del modelo: x del frente al fondo, y de costado, z para arriba (piso de PB = 0).
 
 Uso: python3 fuente/parche_modelo.py fuente/base/edificio_15-12-26.json edificio.json fuente/cambios/*.json
@@ -35,7 +37,7 @@ def escribir(g, q, i):
     g['i'] = base64.b64encode(i.astype(np.uint32 if big else np.uint16).tobytes()).decode()
     g['w'] = 4 if big else 2
 
-n_q = collections.Counter(); n_a = collections.Counter()
+n_q = collections.Counter(); n_a = collections.Counter(); n_m = collections.Counter()
 for fn in cambios:
     C = json.load(open(fn))
     por_cat = collections.defaultdict(list); centros = collections.defaultdict(set)
@@ -74,6 +76,17 @@ for fn in cambios:
         g = {'et': et, 'cat': cat, 'nivel': niv}
         escribir(g, v, t)
         D['grupos'].append(g)
+    # cada ladrillo se mueve una sola vez por tanda (una junta y su ladrillo pueden pedir lo mismo)
+    for g in D.get('ladr', []) if C.get('mover_ladr') else []:
+        o = np.frombuffer(base64.b64decode(g['o']), np.int16).reshape(-1, 3).copy()
+        mo = a_modelo(o / 1000.0); hecho = np.zeros(len(o), bool)
+        for m in C['mover_ladr']:
+            c = m['caja']; d = np.round(np.array([m['d'][0], m['d'][2], -m['d'][1]]) * 1000).astype(np.int16)   # a la página, en mm
+            sel = ~hecho & (mo[:, 0] >= c[0]) & (mo[:, 0] <= c[1]) & (mo[:, 1] >= c[2]) & (mo[:, 1] <= c[3]) & (mo[:, 2] >= c[4]) & (mo[:, 2] <= c[5])
+            o[sel] += d; hecho |= sel
+        if hecho.any():
+            g['o'] = base64.b64encode(o.tobytes()).decode(); n_m[g['cat']] += int(hecho.sum())
 json.dump(D, open(salida, 'w'), separators=(',', ':'))
 print('quitados:', dict(n_q))
 print('agregados:', dict(n_a))
+if n_m: print('ladrillos movidos:', dict(n_m))

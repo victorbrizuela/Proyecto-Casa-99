@@ -79,7 +79,7 @@ python3 -I fuente/ifc_a_pagina.py INSTALACIONES_viejo.ifc INSTALACIONES_nuevo.if
 python3 fuente/construir.py
 ```
 
-Así se hizo la V23 (`2026-12-18_V23.json`). Las tandas del 17-12 se escribieron a mano antes de tener esta herramienta; quedan como están.
+Así se hizo la V23 (`2026-12-18_V23.json`). El muro del baño A1 corrido 2 cm va en `2026-12-18_V23b_muro_bano_A1.json` (y su par en `fuente/cambios_det/` para las juntas de la vista de detalle). Si una pieza movida es un ladrillo, la página la dibuja como copia de una caja: `ifc_a_pagina.py` lo anota en `mover_ladr` y `parche_modelo.py` mueve esas copias. Las tandas del 17-12 se escribieron a mano antes de tener esta herramienta; quedan como están.
 
 `fuente/tanda2_pagina.py` arma lo que va solo en la página (puertas balcón del frente semiabiertas, toldo y mesitas del local): no va al IFC ni al cómputo.
 
