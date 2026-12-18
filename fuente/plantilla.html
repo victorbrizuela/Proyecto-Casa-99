@@ -51,6 +51,16 @@ details{margin-top:10px}.ettxt{font-size:13px;line-height:1.35;min-height:3.9em;
  input[type=range]{height:36px}.corte label{min-height:44px;font-size:15px}input[type=checkbox]{width:22px;height:22px}#sel button{min-height:44px}#tabs a{min-height:44px}}
 #paseo .pbar{position:fixed;top:calc(var(--tb) + 8px);left:8px;right:8px;max-width:640px;z-index:9;background:var(--pan);border:2px solid #1e88e5;border-radius:14px;padding:8px 10px;display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;backdrop-filter:blur(6px)}
 #paseo .pbar span{font-size:13px;color:var(--mut);flex:1 1 200px}
+/* en el celular la barra del recorrido es una sola fila chica; la ayuda y el giro aparecen con el botón ? */
+#p-ayuda{display:none}
+#paseo.cel .pbar{right:auto;max-width:calc(100vw - 16px);padding:4px 6px;gap:6px;flex-wrap:nowrap;opacity:.9}
+#paseo.cel .pbar strong,#paseo.cel .pbar span,#paseo.cel #psens{display:none}
+#paseo.cel:not(.ayuda) .pbar:hover span{display:none}
+#paseo.cel #p-ayuda{display:inline-block;min-width:34px}
+#paseo.cel .pbar button{padding:5px 10px;font-size:13px}
+#paseo.cel.ayuda .pbar{flex-wrap:wrap;opacity:1;right:8px;max-width:520px}
+#paseo.cel.ayuda .pbar span{display:block;flex:1 1 100%}
+#paseo.cel.ayuda #psens{display:inline-flex}
 #paseo.chica .pbar{padding:4px 8px;max-width:420px;opacity:.82}#paseo.chica .pbar span,#paseo.chica .pbar strong{display:none}#paseo .pbar:hover span{display:inline}
 #joy{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(30,136,229,.16);border:2px solid rgba(30,136,229,.55);z-index:9;touch-action:none;display:none;align-items:center;justify-content:center}
 #ppuerta{position:fixed;left:50%;top:calc(50% + 34px);transform:translateX(-50%);z-index:9;background:rgba(20,24,28,.78);color:#fff;border:2px solid #fff;border-radius:22px;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
@@ -127,7 +137,7 @@ ul.lista{padding-left:20px;max-width:860px}ul.lista li{margin:4px 0}
 <button id="ocultos">Mostrar todo (M)</button>
 <button id="tijera" title="Arrastrá hasta una pared o un piso para cortar ahí" aria-label="Corte: arrastrá hasta una pared o un piso">✂<small>Corte</small></button><button id="caminar" title="Recorrer a pie" aria-label="Recorrer a pie">🚶<small>A pie</small></button><div id="kfant">✂</div>
 <div id="kflot"><button id="kf-vuelta">⇄ Ver el otro lado</button><button id="kf-sacar" aria-label="Sacar el corte">✕</button></div>
-<div id="paseo" hidden><div class="pbar"><strong>Recorrido a pie</strong><span id="ptxt"></span><label id="psens">Giro <input type="range" id="psen" min="0.4" max="2.5" step="0.1" value="1" aria-label="Velocidad de giro"></label><button id="p-inst">Ver instalaciones</button><button id="p-salir">Salir del recorrido</button></div><button id="ppuerta" hidden></button><div id="paviso" hidden></div><div id="pmbox"><div class="pmh"><button id="pbaja" aria-label="Bajar un piso">▼</button><span id="pnivel"></span><button id="psube" aria-label="Subir un piso">▲</button></div><canvas id="pmapa" width="520" height="264" aria-label="Plano: tocá para ir ahí"></canvas></div><div id="pmira"></div><div id="joy" aria-label="Caminar"><div id="joyp"></div></div></div>
+<div id="paseo" hidden><div class="pbar"><strong>Recorrido a pie</strong><span id="ptxt"></span><label id="psens">Giro <input type="range" id="psen" min="0.4" max="2.5" step="0.1" value="1" aria-label="Velocidad de giro"></label><button id="p-ayuda" aria-label="Cómo se camina">?</button><button id="p-inst">Ver instalaciones</button><button id="p-salir">Salir del recorrido</button></div><button id="ppuerta" hidden></button><div id="paviso" hidden></div><div id="pmbox"><div class="pmh"><button id="pbaja" aria-label="Bajar un piso">▼</button><span id="pnivel"></span><button id="psube" aria-label="Subir un piso">▲</button></div><canvas id="pmapa" width="520" height="264" aria-label="Plano: tocá para ir ahí"></canvas></div><div id="pmira"></div><div id="joy" aria-label="Caminar"><div id="joyp"></div></div></div>
 <div id="panel">
  <div class="fila"><strong>Capas y cortes</strong><span><button id="tog">Ocultar</button></span></div>
  <div class="cuerpo">
@@ -752,7 +762,7 @@ let acT=null;function avisoCorto(t){const e=document.getElementById('paviso');e.
 mapa.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();const r=mapa.getBoundingClientRect();const x=MB.x0+(e.clientX-r.left)/r.width*(MB.x1-MB.x0),z=MB.z0+(e.clientY-r.top)/r.height*(MB.z1-MB.z0);
  if(!irA(x,z,NIVZ[nivelDe(PASEO.piso)]))avisoCorto('Ahí no hay piso para pararse');});
 document.getElementById('psube').onclick=e=>{e.stopPropagation();cambiarPiso(1);};document.getElementById('pbaja').onclick=e=>{e.stopPropagation();cambiarPiso(-1);};
-document.getElementById('p-inst').onclick=e=>{ASP.inst=!ASP.inst;e.currentTarget.classList.toggle('on',ASP.inst);e.currentTarget.textContent=ASP.inst?'Ocultar instalaciones':'Ver instalaciones';aplicar();};
+document.getElementById('p-inst').onclick=e=>{ASP.inst=!ASP.inst;e.currentTarget.classList.toggle('on',ASP.inst);e.currentTarget.textContent=tactil?(ASP.inst?'Sin instalaciones':'Instalaciones'):(ASP.inst?'Ocultar instalaciones':'Ver instalaciones');aplicar();};
 
 /* entrar y salir: se ve el edificio terminado completo, sin juntas, hierros ni instalaciones (salvo los artefactos) */
 function paseoEntra(){const ni=document.getElementById('niv'),et=document.getElementById('et');ASP.guard={niv:ni.value,et:et.value};ni.value=ni.max;et.value=et.max;
@@ -766,6 +776,11 @@ document.addEventListener('mousemove',e=>{if(!PASEO.on||document.pointerLockElem
  const k=.0019*PASEO.sens/(PASEO.zoom||1);PASEO.yaw+=mx*k;PASEO.pitch=Math.max(-1.3,Math.min(1.3,PASEO.pitch-my*k));});
 {const ps=document.getElementById('psen');try{const g=+localStorage.getItem('c99_giro');if(g>0){ps.value=g;PASEO.sens=g;}}catch(_){}ps.oninput=()=>{PASEO.sens=+ps.value;try{localStorage.setItem('c99_giro',ps.value);}catch(_){}};
  ps.addEventListener('keydown',e=>e.stopPropagation());if(tactil)document.getElementById('psens').hidden=false;}
+if(tactil){pdiv.classList.add('cel');document.getElementById('p-inst').textContent='Instalaciones';document.getElementById('p-salir').textContent='Salir';
+ const pa=document.getElementById('p-ayuda'),pg=document.getElementById('psens');
+ const ayuda=v=>{pdiv.classList.toggle('ayuda',v);pa.textContent=v?'✕':'?';pg.style.display=v?'':'none';};ayuda(false);
+ pa.onclick=e=>{e.stopPropagation();ayuda(!pdiv.classList.contains('ayuda'));};
+ cv.addEventListener('pointerdown',()=>{if(pdiv.classList.contains('ayuda'))ayuda(false);},{passive:true});}
 addEventListener('keydown',e=>{if(!PASEO.on)return;const k=e.key.toLowerCase();if(k==='escape'){if(document.pointerLockElement!==cv)salirPaseo();}else if(k==='e'){if(!e.repeat)abrirPuerta(pApunta);}else if(k==='pageup'){cambiarPiso(1);}else if(k==='pagedown'){cambiarPiso(-1);}else PASEO.teclas.add(k);if(k.startsWith('arrow')||k.startsWith('page')||'wasde'.includes(k)&&k.length===1)e.preventDefault();e.stopImmediatePropagation();},true);
 addEventListener('keyup',e=>{PASEO.teclas.delete(e.key.toLowerCase());if(e.key==='Shift')PASEO.teclas.delete('shift');});
 addEventListener('blur',()=>PASEO.teclas.clear());
