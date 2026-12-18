@@ -13,7 +13,7 @@ Diez pestañas:
 5. **Estructura**: la planilla de armaduras y la memoria de cálculo.
 6. **Eléctrica**: los materiales de la etapa 1, la potencia y los planos.
 7. **Aberturas**: las fichas.
-8. **Planos**: vista previa de todas las láminas (V18).
+8. **Planos**: vista previa de todas las láminas (V23).
 9. **Normativa**: el control contra el código de Posadas.
 10. **Pendientes**: lo que falta decidir y lo ya decidido.
 
@@ -81,7 +81,7 @@ Para cambiar algo chico (un texto, un color) también se puede editar directamen
 - Cómputo y flujo: "CASA 99 - COMPUTO.xlsx" del 17-12-26.
 - Estructura: la planilla de armaduras y la memoria de cálculo del 17-12-26.
 - Eléctrica: los materiales de la etapa 1 y la vista previa de IE-01, IE-02 y el unifilar del 15-12-26.
-- Planos: el juego completo V18 y las láminas sanitarias V18 del 17-12-26 (en el Drive vienen partidos en 7 y 4 PDF; `datos.py` los une).
+- Planos: el juego completo V23, las láminas sanitarias V23 y el juego municipal etapa 1 del 18-12-26 (en el Drive vienen partidos en 5 y 3 PDF; `datos.py` los une). La carátula municipal M-00 no se publica porque tiene la dirección del lote.
 - Las compras a adelantar y la decisión de comprar o alquilar equipos todavía vienen del flujo del 14-12-26.
 
 Los precios marcados FALTANTE suman $0, así que los totales reales van a ser más altos.

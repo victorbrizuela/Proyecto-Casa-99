@@ -99,4 +99,4 @@ Si llega un `edificio.json` nuevo armado entero desde el IFC, reemplazá el de `
 
 ## Versión
 
-Modelo 3D con los planos V23 del 18-12-26; láminas de la pestaña Planos y datos del 17-12-26 (V18).
+Modelo 3D y láminas de la pestaña Planos con los planos V23 del 18-12-26; cómputo y demás datos del 17-12-26.

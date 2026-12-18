@@ -182,17 +182,23 @@ def ver(f): return ('V%d' % vnum(f)) if vnum(f) else datetime.datetime.fromtimes
 # Desde el V18 (17-12-26) los planos vienen partidos: "CASA 99 - PLANOS - JUEGO COMPLETO n de 7 (...).pdf"
 # y "CASA 99 - PLANOS - SANITARIAS n de 4 (...).pdf". Si están, se unen en un solo PDF temporal.
 def partes(nombre):
-    c = sorted(glob.glob(PZ + 'CASA 99 - PLANOS - %s * de *.pdf' % nombre), key=lambda f: int(re.search(r' (\d+) de \d+', os.path.basename(f)).group(1)))
+    # desde el V23 (18-12-26) se llaman "CASA 99 - JUEGO COMPLETO n de 5.pdf" y "CASA 99 - SANITARIAS n de 3.pdf"
+    c = glob.glob(PZ + 'CASA 99 - PLANOS - %s * de *.pdf' % nombre) or glob.glob(PZ + 'CASA 99 - %s * de *.pdf' % nombre)
+    c = sorted(c, key=lambda f: int(re.search(r' (\d+) de \d+', os.path.basename(f)).group(1)))
     if not c: return None
-    u = os.path.join(tempfile.gettempdir(), 'CASA 99 - PLANOS - %s V18.pdf' % nombre)
+    u = os.path.join(tempfile.gettempdir(), 'CASA 99 - PLANOS - %s (partes unidas).pdf' % nombre)
     subprocess.run(['pdfunite'] + c + [u], check=True)
     os.utime(u, (max(os.path.getmtime(f) for f in c),) * 2)
     return u
 _jc = partes('JUEGO COMPLETO') or ult('CASA 99 - V* JUEGO COMPLETO DE LAMINAS*.pdf')
 _is = partes('SANITARIAS') or ult('CASA 99 - V* LAMINAS SANITARIAS*.pdf')
 juegos = [('jc', 'Juego completo de láminas %s (con las municipales M-00 a M-05)' % ver(_jc), _jc),
-          ('is', 'Láminas sanitarias %s (IS-01 a IS-08, IG-01 e IG-02)' % ver(_is), _is),
+          ('is', 'Láminas sanitarias %s (IS-01 a IS-08)' % ver(_is), _is),
           ('ie', 'Eléctrica etapa 1: IE-01, IE-02 y unifilar (vista previa)', sorted(glob.glob(PF + '/casa99-instalaciones/electrica/etapa1/*VISTA PREVIA*.pdf'), key=os.path.getmtime)[-1])]
+# Juego municipal (desde el V23 es un PDF aparte). Su carátula M-00 tiene la dirección del lote:
+# esa lámina no se publica (se borran sus imágenes y no entra en la galería).
+_mu = glob.glob(PZ + 'CASA 99 - MUNICIPAL ETAPA 1*.pdf')
+if _mu: juegos.append(('mu', 'Juego municipal etapa 1 (M-01 a M-05)', max(_mu, key=os.path.getmtime)))
 # vistas previas: se rehacen solo si cambió el PDF de origen
 os.makedirs(os.path.join(OUT, 'planos'), exist_ok=True)
 _stf = os.path.join(OUT, 'planos', 'origen.json')
@@ -223,6 +229,10 @@ for k, tit, f in juegos:
         img = 'planos/%s-%s.jpg' % (k, str(i).zfill(nn))
         th = 'planos/t-%s-%s.jpg' % (k, str(i).zfill(nn))
         its.append({'src': img, 'thumb': th, 'tit': ('Lámina %d' % i) + (' · ' + nombre if nombre else '') + (' · ' + desc[:70] if desc else '')})
+    if k == 'mu':
+        for v in (its[0]['src'], its[0]['thumb']):
+            if os.path.exists(os.path.join(OUT, v)): os.remove(os.path.join(OUT, v))
+        its = its[1:]
     gal[k] = (tit, its)
 
 # ---------------- decisiones del modelo ----------------
@@ -352,8 +362,8 @@ P['aberturas'] = [
     {'t': 'galeria', 'items': [{'src': 'aberturas/a%d.jpg' % i, 'thumb': 'aberturas/a%d.jpg' % i, 'tit': t} for i, t in enumerate(['Vista desde adentro', 'Cortes horizontales: jamba y encuentro de hojas', 'Cortes verticales: umbral y dintel', 'Cómo se arma el repartido'], 1)]},
 ]
 P['planos'] = [{'t': 'h1', 'x': 'Planos ' + ver(_jc)}, {'t': 'p', 'x': 'Vista previa de cada lámina. Tocá una para verla grande; los PDF originales están en la carpeta de planos del Drive.', 'c': 'mut'}]
-for k in ('jc', 'is'):
-    P['planos'] += [{'t': 'h2', 'x': gal[k][0]}, {'t': 'galeria', 'items': gal[k][1]}]
+for k in ('jc', 'is', 'mu'):
+    if k in gal: P['planos'] += [{'t': 'h2', 'x': gal[k][0]}, {'t': 'galeria', 'items': gal[k][1]}]
 P['normativa'] = [
     {'t': 'h1', 'x': 'Normativa'},
     {'t': 'p', 'x': 'Resumen del control contra el código de Posadas (zona AU2.61), del documento de normativa del proyecto.', 'c': 'mut'},
