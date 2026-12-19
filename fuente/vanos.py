@@ -260,7 +260,7 @@ limpiar_grupos(E, ('mortero', 'ladrillo', 'ladrillo_picar', 'revoque', 'mesada')
 limpiar_ladr(D, 'detalle.json')
 limpiar_grupos(D, ('mortero',), 'detalle.json')
 hormigon_visto(E)
-cenefas_cielo(E)
+# cenefas_cielo(E)   # desde el 19-12 las cenefas vienen del IFC (c99_cocina_a1_cenefas_1912.py), solo donde el cielorraso no toca un muro
 revoque_exterior(E)
 json.dump(E, open(f_edif, 'w'), separators=(',', ':'))
 json.dump(D, open(f_det, 'w'), separators=(',', ':'))
