@@ -181,24 +181,28 @@ def ult(*pats):
 def ver(f): return ('V%d' % vnum(f)) if vnum(f) else datetime.datetime.fromtimestamp(os.path.getmtime(f)).strftime('%d-%m-%y')
 # Desde el V18 (17-12-26) los planos vienen partidos: "CASA 99 - PLANOS - JUEGO COMPLETO n de 7 (...).pdf"
 # y "CASA 99 - PLANOS - SANITARIAS n de 4 (...).pdf". Si están, se unen en un solo PDF temporal.
-def partes(nombre):
-    # desde el V23 (18-12-26) se llaman "CASA 99 - JUEGO COMPLETO n de 5.pdf" y "CASA 99 - SANITARIAS n de 3.pdf"
-    c = glob.glob(PZ + 'CASA 99 - PLANOS - %s * de *.pdf' % nombre) or glob.glob(PZ + 'CASA 99 - %s * de *.pdf' % nombre)
+PDFS = PF + '/casa99/manes/salidas/PDF/'   # desde el 19-12-26 los PDF vigentes del CAD están acá, con nombre simple
+def partes(nombre, sin=None, solo=None):
+    # 19-12-26: "CASA 99 - PLANOS - JUEGO COMPLETO n de 7 (...).pdf" en casa99/manes/salidas/PDF
+    # V23 (18-12-26): "CASA 99 - JUEGO COMPLETO n de 5.pdf" en piezas
+    c = glob.glob(PDFS + 'CASA 99 - PLANOS - %s * de *.pdf' % nombre) or glob.glob(PZ + 'CASA 99 - PLANOS - %s * de *.pdf' % nombre) or glob.glob(PZ + 'CASA 99 - %s * de *.pdf' % nombre)
+    if sin: c = [f for f in c if sin not in os.path.basename(f).lower()]
+    if solo: c = [f for f in c if solo in os.path.basename(f).lower()]
     c = sorted(c, key=lambda f: int(re.search(r' (\d+) de \d+', os.path.basename(f)).group(1)))
     if not c: return None
-    u = os.path.join(tempfile.gettempdir(), 'CASA 99 - PLANOS - %s (partes unidas).pdf' % nombre)
-    subprocess.run(['pdfunite'] + c + [u], check=True)
+    u = os.path.join(tempfile.gettempdir(), 'CASA 99 - PLANOS - %s%s (partes unidas).pdf' % (nombre, ' ' + solo if solo else ''))
+    subprocess.run(['pdfunite'] + c + [u] if len(c) > 1 else ['cp', c[0], u], check=True)
     os.utime(u, (max(os.path.getmtime(f) for f in c),) * 2)
     return u
-_jc = partes('JUEGO COMPLETO') or ult('CASA 99 - V* JUEGO COMPLETO DE LAMINAS*.pdf')
+_jc = partes('JUEGO COMPLETO', sin='municipales') or ult('CASA 99 - V* JUEGO COMPLETO DE LAMINAS*.pdf')
 _is = partes('SANITARIAS') or ult('CASA 99 - V* LAMINAS SANITARIAS*.pdf')
-juegos = [('jc', 'Juego completo de láminas %s (con las municipales M-00 a M-05)' % ver(_jc), _jc),
-          ('is', 'Láminas sanitarias %s (IS-01 a IS-08)' % ver(_is), _is),
+juegos = [('jc', 'Juego completo de láminas %s (arquitectura, estructura e instalaciones)' % ver(_jc), _jc),
+          ('is', 'Láminas sanitarias %s (IS-01 a IS-08, IG-01 e IG-02)' % ver(_is), _is),
           ('ie', 'Eléctrica etapa 1: IE-01, IE-02 y unifilar (vista previa)', sorted(glob.glob(PF + '/casa99-instalaciones/electrica/etapa1/*VISTA PREVIA*.pdf'), key=os.path.getmtime)[-1])]
-# Juego municipal (desde el V23 es un PDF aparte). Su carátula M-00 tiene la dirección del lote:
+# Juego municipal: su carátula M-00 tiene la dirección y los datos catastrales del lote:
 # esa lámina no se publica (se borran sus imágenes y no entra en la galería).
-_mu = glob.glob(PZ + 'CASA 99 - MUNICIPAL ETAPA 1*.pdf')
-if _mu: juegos.append(('mu', 'Juego municipal etapa 1 (M-01 a M-05)', max(_mu, key=os.path.getmtime)))
+_mu = [x for x in [partes('JUEGO COMPLETO', solo='municipales')] if x] or glob.glob(PZ + 'CASA 99 - MUNICIPAL ETAPA 1*.pdf')
+if _mu: juegos.append(('mu', 'Juego municipal (M-01 a M-05; la carátula M-00 no se publica)', max(_mu, key=os.path.getmtime)))
 # vistas previas: se rehacen solo si cambió el PDF de origen
 os.makedirs(os.path.join(OUT, 'planos'), exist_ok=True)
 _stf = os.path.join(OUT, 'planos', 'origen.json')
@@ -212,6 +216,15 @@ for k, tit, f in juegos:
         subprocess.run(['convert', v, '-resize', '420x', '-quality', '70', os.path.join(OUT, 'planos', 't-' + os.path.basename(v))], check=True)
     _st[k] = firma
 json.dump(_st, open(_stf, 'w'), indent=1)
+# Nombres de las láminas cuando el PDF no trae texto (los del CAD del 19-12 salen como dibujo): mismo orden que el índice 00.
+_JC = ['00 · Índice de láminas', 'AR-01 · Muros: planta tipo', 'AR-02 · Muros: planta baja', 'AR-03 · Cortes A-A y B-B', 'AR-04 · Fachada de frente',
+       'AR-05 · Planta de techos', 'ES-01 · Fundaciones, encadenado y columnas', 'ES-02 · Losa tipo: vigas y viguetas',
+       'IS-01 · Desagües cloacales y ventilación 1:50', 'IS-02 · Desagües cloacales y ventilación 1:20', 'IS-03 · Agua fría y caliente 1:50',
+       'IS-04 · Agua fría y caliente 1:20', 'IS-05 · Planta baja: cloacal, biodigestores y pozo', 'IS-06 · Vistas de los núcleos B1 y B2',
+       'IS-07 · Vistas de los núcleos A1 y A2', 'IS-08 · Losa tipo: pases sanitarios', 'IG-01 · Gas envasado (solo cocina)',
+       'IG-02 · Gas envasado: gabinetes de garrafas', 'IE-01 · Instalación eléctrica', 'IE-02 · Losa tipo: cañería eléctrica y bocas', 'ET-01 · Etapas de obra']
+NOMBRES = {'jc': _JC, 'is': _JC[8:18], 'mu': ['M-00 · Carátula', 'M-01 · Planta baja', 'M-02 · Planta 1º piso, bloque A', 'M-03 · Techo provisorio +5,60, bloque A',
+                                             'M-04 · Corte A-A', 'M-05 · Fachada de frente hasta +5,60']}
 gal = {}
 for k, tit, f in juegos:
     fuente(f)
@@ -228,6 +241,7 @@ for k, tit, f in juegos:
         nn = len(str(n))
         img = 'planos/%s-%s.jpg' % (k, str(i).zfill(nn))
         th = 'planos/t-%s-%s.jpg' % (k, str(i).zfill(nn))
+        if not nombre and not desc and len(NOMBRES.get(k, [])) == n: desc = NOMBRES[k][i - 1]
         its.append({'src': img, 'thumb': th, 'tit': ('Lámina %d' % i) + (' · ' + nombre if nombre else '') + (' · ' + desc[:70] if desc else '')})
     if k == 'mu':
         for v in (its[0]['src'], its[0]['thumb']):
