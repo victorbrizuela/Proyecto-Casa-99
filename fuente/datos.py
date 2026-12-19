@@ -171,83 +171,18 @@ for r in filas(E['Potencia'], 4):
     else: pot_et.append([t[0]] + [num(x) for x in r[1:6]])
 
 # ---------------- planos ----------------
-PZ = PF + '/casa99-instalaciones/piezas/'
-def vnum(f):
-    m = re.search(r'V(\d+)', os.path.basename(f)); return int(m.group(1)) if m else 0
-def ult(*pats):
-    c = []
-    for pat in pats: c = c or glob.glob(PZ + pat) or glob.glob(PZ + 'SUPERADOS/' + pat)   # si otro trabajo movió la última versión a SUPERADOS mientras arma la nueva
-    return max(c, key=lambda f: (vnum(f), os.path.getmtime(f)))
-def ver(f): return ('V%d' % vnum(f)) if vnum(f) else datetime.datetime.fromtimestamp(os.path.getmtime(f)).strftime('%d-%m-%y')
-# Desde el V18 (17-12-26) los planos vienen partidos: "CASA 99 - PLANOS - JUEGO COMPLETO n de 7 (...).pdf"
-# y "CASA 99 - PLANOS - SANITARIAS n de 4 (...).pdf". Si están, se unen en un solo PDF temporal.
-PDFS = PF + '/casa99/manes/salidas/PDF/'   # desde el 19-12-26 los PDF vigentes del CAD están acá, con nombre simple
-def partes(nombre, sin=None, solo=None):
-    # 19-12-26: "CASA 99 - PLANOS - JUEGO COMPLETO n de 7 (...).pdf" en casa99/manes/salidas/PDF
-    # V23 (18-12-26): "CASA 99 - JUEGO COMPLETO n de 5.pdf" en piezas
-    c = glob.glob(PDFS + 'CASA 99 - PLANOS - %s * de *.pdf' % nombre) or glob.glob(PZ + 'CASA 99 - PLANOS - %s * de *.pdf' % nombre) or glob.glob(PZ + 'CASA 99 - %s * de *.pdf' % nombre)
-    if sin: c = [f for f in c if sin not in os.path.basename(f).lower()]
-    if solo: c = [f for f in c if solo in os.path.basename(f).lower()]
-    c = sorted(c, key=lambda f: int(re.search(r' (\d+) de \d+', os.path.basename(f)).group(1)))
-    if not c: return None
-    u = os.path.join(tempfile.gettempdir(), 'CASA 99 - PLANOS - %s%s (partes unidas).pdf' % (nombre, ' ' + solo if solo else ''))
-    subprocess.run(['pdfunite'] + c + [u] if len(c) > 1 else ['cp', c[0], u], check=True)
-    os.utime(u, (max(os.path.getmtime(f) for f in c),) * 2)
-    return u
-_jc = partes('JUEGO COMPLETO', sin='municipales') or ult('CASA 99 - V* JUEGO COMPLETO DE LAMINAS*.pdf')
-_is = partes('SANITARIAS') or ult('CASA 99 - V* LAMINAS SANITARIAS*.pdf')
-juegos = [('jc', 'Juego completo de láminas %s (arquitectura, estructura e instalaciones)' % ver(_jc), _jc),
-          ('is', 'Láminas sanitarias %s (IS-01 a IS-08, IG-01 e IG-02)' % ver(_is), _is),
-          ('ie', 'Eléctrica etapa 1: IE-01, IE-02 y unifilar (vista previa)', sorted(glob.glob(PF + '/casa99-instalaciones/electrica/etapa1/*VISTA PREVIA*.pdf'), key=os.path.getmtime)[-1])]
-# Juego municipal: su carátula M-00 tiene la dirección y los datos catastrales del lote:
-# esa lámina no se publica (se borran sus imágenes y no entra en la galería).
-_mu = [x for x in [partes('JUEGO COMPLETO', solo='municipales')] if x] or glob.glob(PZ + 'CASA 99 - MUNICIPAL ETAPA 1*.pdf')
-if _mu: juegos.append(('mu', 'Juego municipal (M-01 a M-05; la carátula M-00 no se publica)', max(_mu, key=os.path.getmtime)))
-# vistas previas: se rehacen solo si cambió el PDF de origen
-os.makedirs(os.path.join(OUT, 'planos'), exist_ok=True)
-_stf = os.path.join(OUT, 'planos', 'origen.json')
-_st = json.load(open(_stf)) if os.path.exists(_stf) else {}
-for k, tit, f in juegos:
-    firma = os.path.basename(f) + '|' + str(int(os.path.getmtime(f)))
-    if _st.get(k) == firma: continue
-    for v in glob.glob(os.path.join(OUT, 'planos', k + '-*.jpg')) + glob.glob(os.path.join(OUT, 'planos', 't-' + k + '-*.jpg')): os.remove(v)
-    subprocess.run(['pdftoppm', '-jpeg', '-jpegopt', 'quality=72', '-r', '90', f, os.path.join(OUT, 'planos', k)], check=True)
-    for v in glob.glob(os.path.join(OUT, 'planos', k + '-*.jpg')):
-        subprocess.run(['convert', v, '-resize', '420x', '-quality', '70', os.path.join(OUT, 'planos', 't-' + os.path.basename(v))], check=True)
-    _st[k] = firma
-json.dump(_st, open(_stf, 'w'), indent=1)
-# Nombres de las láminas cuando el PDF no trae texto (los del CAD del 19-12 salen como dibujo): mismo orden que el índice 00.
-_JC = ['00 · Índice de láminas', 'AR-01 · Muros: planta tipo', 'AR-02 · Muros: planta baja', 'AR-03 · Cortes A-A y B-B', 'AR-04 · Fachada de frente',
-       'AR-05 · Planta de techos', 'ES-01 · Fundaciones, encadenado y columnas', 'ES-02 · Losa tipo: vigas y viguetas',
-       'IS-01 · Desagües cloacales y ventilación 1:50', 'IS-02 · Desagües cloacales y ventilación 1:20', 'IS-03 · Agua fría y caliente 1:50',
-       'IS-04 · Agua fría y caliente 1:20', 'IS-05 · Planta baja: cloacal, biodigestores y pozo', 'IS-06 · Vistas de los núcleos B1 y B2',
-       'IS-07 · Vistas de los núcleos A1 y A2', 'IS-08 · Losa tipo: pases sanitarios', 'IG-01 · Gas envasado (solo cocina)',
-       'IG-02 · Gas envasado: gabinetes de garrafas', 'IE-01 · Instalación eléctrica', 'IE-02 · Losa tipo: cañería eléctrica y bocas', 'ET-01 · Etapas de obra']
-NOMBRES = {'jc': _JC, 'is': _JC[8:18], 'mu': ['M-00 · Carátula', 'M-01 · Planta baja', 'M-02 · Planta 1º piso, bloque A', 'M-03 · Techo provisorio +5,60, bloque A',
-                                             'M-04 · Corte A-A', 'M-05 · Fachada de frente hasta +5,60']}
-gal = {}
-for k, tit, f in juegos:
-    fuente(f)
-    n = int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', f], capture_output=True, text=True).stdout).group(1))
-    its = []
-    for i in range(1, n + 1):
-        t = subprocess.run(['pdftotext', '-f', str(i), '-l', str(i), '-layout', f, '-'], capture_output=True, text=True).stdout
-        cods = re.findall(r'\b((?:M|A|E|IS|IE|IG|IC|D|S|C|T|ES|CT|PL|DS)-\d{2}[A-Z]?)\b', t)
-        lin = [l.strip() for l in t.splitlines() if len(l.strip()) > 8]
-        nombre = cods[0] if cods else ''
-        # nombre de la lámina: la línea más larga en mayúsculas que no sea el título del proyecto
-        tl = [re.sub(r'\s{2,}', ' · ', l) for l in lin if l.upper() == l and 'CASA 99' not in l and len(l) < 90 and re.search('[A-Z]{4}', l)]
-        desc = tl[0] if tl else ''
-        nn = len(str(n))
-        img = 'planos/%s-%s.jpg' % (k, str(i).zfill(nn))
-        th = 'planos/t-%s-%s.jpg' % (k, str(i).zfill(nn))
-        if not nombre and not desc and len(NOMBRES.get(k, [])) == n: desc = NOMBRES[k][i - 1]
-        its.append({'src': img, 'thumb': th, 'tit': ('Lámina %d' % i) + (' · ' + nombre if nombre else '') + (' · ' + desc[:70] if desc else '')})
-    if k == 'mu':
-        for v in (its[0]['src'], its[0]['thumb']):
-            if os.path.exists(os.path.join(OUT, v)): os.remove(os.path.join(OUT, v))
-        its = its[1:]
-    gal[k] = (tit, its)
+# La pestaña Planos sale de fuente/planos.py, con el juego vigente de la carpeta PDF del Drive (nombre simple).
+# Copiá esa carpeta y poné su ruta en CASA99_PDF (por defecto PF/casa99-planos-pdf).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import planos
+PDF_DIR = os.environ.get('CASA99_PDF', PF + '/casa99-planos-pdf')
+PLANOS, _pdfs = planos.pestana(PDF_DIR, OUT)
+for _f in _pdfs: fuente(_f)
+# Eléctrica etapa 1: sus láminas van en la pestaña Eléctrica (cifrada)
+_ie = sorted(glob.glob(PF + '/casa99-instalaciones/electrica/etapa1/*VISTA PREVIA*.pdf'), key=os.path.getmtime)[-1]
+fuente(_ie)
+planos.vistas('ie', _ie, OUT)
+gal = {'ie': ('Eléctrica etapa 1: IE-01, IE-02 y unifilar (vista previa)', planos.laminas('ie', _ie, OUT))}
 
 # ---------------- decisiones del modelo ----------------
 dec = []
@@ -375,9 +310,7 @@ P['aberturas'] = [
         {'h': 'Lo que falta', 'li': ['Precios: la ficha no los tiene (no se inventan).', 'Bisagras, cerrojos y herrajes de la plegadiza del fondo.', 'El tipo de vidrio: está pendiente verificar si hace falta vidrio de seguridad.']}]},
     {'t': 'galeria', 'items': [{'src': 'aberturas/a%d.jpg' % i, 'thumb': 'aberturas/a%d.jpg' % i, 'tit': t} for i, t in enumerate(['Vista desde adentro', 'Cortes horizontales: jamba y encuentro de hojas', 'Cortes verticales: umbral y dintel', 'Cómo se arma el repartido'], 1)]},
 ]
-P['planos'] = [{'t': 'h1', 'x': 'Planos ' + ver(_jc)}, {'t': 'p', 'x': 'Vista previa de cada lámina. Tocá una para verla grande; los PDF originales están en la carpeta de planos del Drive.', 'c': 'mut'}]
-for k in ('jc', 'is', 'mu'):
-    if k in gal: P['planos'] += [{'t': 'h2', 'x': gal[k][0]}, {'t': 'galeria', 'items': gal[k][1]}]
+P['planos'] = PLANOS
 P['normativa'] = [
     {'t': 'h1', 'x': 'Normativa'},
     {'t': 'p', 'x': 'Resumen del control contra el código de Posadas (zona AU2.61), del documento de normativa del proyecto.', 'c': 'mut'},

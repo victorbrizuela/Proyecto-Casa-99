@@ -13,7 +13,7 @@ Diez pestañas:
 5. **Estructura**: la planilla de armaduras y la memoria de cálculo.
 6. **Eléctrica**: los materiales de la etapa 1, la potencia y los planos.
 7. **Aberturas**: las fichas.
-8. **Planos**: vista previa de todas las láminas (V23).
+8. **Planos**: vista previa de todas las láminas del juego vigente (V23 unificada, 19-12-26).
 9. **Normativa**: el control contra el código de Posadas.
 10. **Pendientes**: lo que falta decidir y lo ya decidido.
 
@@ -68,6 +68,8 @@ Ojo: la página tiene costos, nombres y datos de la obra. Si la publicás en una
 
 Los datos no se escriben a mano: salen de las planillas del proyecto con dos scripts de Python que están en `fuente/`.
 
+- `fuente/planos.py` arma la pestaña Planos y sus imágenes desde una copia de la carpeta PDF del Drive (un solo juego con nombre simple: "CASA 99 - JUEGO COMPLETO n de m.pdf", "CASA 99 - SANITARIAS n de m.pdf" y "CASA 99 - MUNICIPAL ETAPA 1.pdf"). Se puede correr solo, sin la contraseña: `python3 -I fuente/planos.py CARPETA_PDF`. `datos.py` usa la misma función.
+- `fuente/construir.py` arma el 3D de una vez (edificio, detalle, instalaciones e `index.html`) aplicando las tandas de `fuente/cambios*/` en orden. Para pasar un IFC nuevo: `fuente/ifc_a_pagina.py IFC_VIEJO IFC_NUEVO PAGINA.json TANDA.json` y después `construir.py`. Regla: una tanda por versión del IFC, comparada contra la versión anterior; si una versión se reemplaza, se borra su tanda en vez de apilar otra encima.
 - `fuente/datos.py` lee las planillas y escribe `datos.json`, los CSV y las imágenes de `planos/`. Uso: `python3 fuente/datos.py CARPETA_DE_LA_PAGINA`. Necesita `openpyxl` y, para los planos, `pdftoppm`, `pdftotext` (poppler) y `convert` (ImageMagick). Las rutas de las planillas están arriba de todo del script; hoy apuntan a la carpeta del proyecto (`/mnt/project-files/...`) y hay que cambiarlas si las planillas están en otro lado. Siempre toma la versión más nueva de cada planilla.
 - `fuente/tanda2_pagina.py` (con `fuente/geo.py`) arma lo que es solo de la página: las 9 puertas balcón del frente redibujadas según la ficha DISEÑO 1 con algunas hojas abiertas hacia adentro, el toldo rebatible del local y 2 mesitas con sillas (ambientación, en el grupo Entorno).
 - `fuente/parche_modelo.py` aplica a `edificio.json` los cambios del IFC posteriores al 15-12 (`fuente/cambios/*.json`: qué sacar por caja y categoría, y las mallas nuevas con su etapa) sobre `fuente/base/edificio_15-12-26.json`.
@@ -81,7 +83,9 @@ Para cambiar algo chico (un texto, un color) también se puede editar directamen
 - Cómputo y flujo: "CASA 99 - COMPUTO.xlsx" del 17-12-26.
 - Estructura: la planilla de armaduras y la memoria de cálculo del 17-12-26.
 - Eléctrica: los materiales de la etapa 1 y la vista previa de IE-01, IE-02 y el unifilar del 15-12-26.
-- Planos: el juego completo V23, las láminas sanitarias V23 y el juego municipal etapa 1 del 18-12-26 (en el Drive vienen partidos en 5 y 3 PDF; `datos.py` los une). La carátula municipal M-00 no se publica porque tiene la dirección del lote.
+- Planos: el juego único del 19-12-26 (V23 unificada con los cambios de la otra IA): juego completo en 5 PDF, sanitarias en 3 y municipal etapa 1 (`planos.py` los une). La carátula municipal M-00 no se publica porque tiene la dirección del lote.
+- 3D (19-12-26): IFC de edificio e instalaciones V23 unificados. Tanda `2026-12-19_V23_unificada` en `fuente/cambios` y `fuente/cambios_inst`, contra los IFC V23 del 18-12; reemplaza las tres tandas sueltas de la otra IA de esa mañana (baño A1, lavatorio A1, cocina A1), que se sacaron.
+- Pestañas cifradas (Etapas, Cómputo, Flujo, Eléctrica): quedaron con el cómputo de las 14:34 del 19-12 ($246,60 M). El cómputo unificado da $246,61 M; para pasarlo hace falta volver a cifrar con la contraseña (`fuente/cifrar_datos.py`).
 - Las compras a adelantar y la decisión de comprar o alquilar equipos todavía vienen del flujo del 14-12-26.
 
 Los precios marcados FALTANTE suman $0, así que los totales reales van a ser más altos.
